@@ -125,18 +125,28 @@ def prepare_final_guidance(prepared: base.PreparedDonorField) -> base.PreparedDo
     )
 
 
-def final_guidance_metadata() -> dict[str, object]:
+def final_guidance_metadata(prepared=()) -> dict[str, object]:
+    """Report installed text when final donors are provided; keep old callers."""
+    from modules.soylent_system.tools import surface_soylent_canonical_dialogue as wording
+
+    donors = {item.identity.scene: item for item in prepared}
+
+    def installed(scene):
+        if scene not in donors:
+            return TEXT[scene]
+        return wording.installed_text(scene, parse_dialogue(donors[scene].components[7]).blocks, TEXT[scene])
+
     return {
         "script_changes": False,
         "progression_changes": False,
         "service_closure": {
             "field": 565, "entity": 7, "dialogue_id": DIALOGUE_IDS[565],
-            "permanently_sealed": True, "text": TEXT[565],
+            "permanently_sealed": True, "text": installed(565),
             "service_directory": True,
         },
         "resonance_clue": {
             "field": 589, "entity": 9, "dialogue_id": DIALOGUE_IDS[589],
-            "native_pattern": list(NATIVE_PATTERN), "text": TEXT[589],
+            "native_pattern": list(NATIVE_PATTERN), "text": installed(589),
             "authorization_source": "native field-565 input panel only",
         },
     }

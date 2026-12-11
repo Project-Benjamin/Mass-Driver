@@ -30,14 +30,14 @@ class KnownBugAuditTests(unittest.TestCase):
                 self.assertFalse(any(x["correction_bytes_present"] for x in result["implemented_corrections"]))
                 self.assertEqual(retail[2746][0xC22:0xC26], bytes.fromhex("01 00 01 00"))
 
-    def test_three_existing_fixes_do_not_pass_remaining_bug_checks(self):
+    def test_mechanics_repairs_do_not_claim_deus_or_billy_gameplay_certification(self):
         retail = self.discs[0][1]
         replacements, _ = mechanics.build_mechanics_replacements(retail.__getitem__)
         current = retail | replacements
         result = bug_audit.audit_resources(retail.__getitem__, current.__getitem__)
         self.assertTrue(all(x["correction_bytes_present"] for x in result["implemented_corrections"]))
         self.assertEqual([x["status"] for x in result["known_issues"]],
-                         ["inspected_correction_absent"] * 2)
+                         ["inspected_correction_absent", "modified_requires_validation"])
         self.assertTrue(all(x["retail_bytes_retained"] for x in result["status_effect_investigation"]["probes"]))
         self.assertFalse(result["all_bugs_fixed_verified"])
 

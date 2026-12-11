@@ -1,0 +1,218 @@
+{
+  "format": "xenogears-golgoda-departure-contract-v1",
+  "source_status": "qualified_native_pending",
+  "runtime_status": "untested",
+  "owned_resources": [
+    846,
+    847,
+    1840
+  ],
+  "target_field": 120,
+  "persistent_state": null,
+  "donor_disc_sha256": "39c547a9afc6da15d847ef81a2c6cea1a6516bdfa562cf13b0999b04e8598bda",
+  "donor_bundle": {
+    "resource": 1480,
+    "size": 65824,
+    "sha256": "419d3e715c8a49cf5087672ea8abff3d2b0e72df94ca9ae68e860f2fa6145704"
+  },
+  "donor_graphics": {
+    "resource": 1481,
+    "size": 243712,
+    "sha256": "e8aa9277dfb7434f7dae7c5481090ecc0e9cee51a8fc46cf0ab0e01a5b6d133e"
+  },
+  "target_resources": [
+    {
+      "resource": 846,
+      "size": 24,
+      "sha256": "aafefb97ceb8e4667c719b99c4250b286e03087315b61848d196300140a95a2c"
+    },
+    {
+      "resource": 847,
+      "size": 24,
+      "sha256": "aafefb97ceb8e4667c719b99c4250b286e03087315b61848d196300140a95a2c"
+    }
+  ],
+  "runtime_resources": [
+    {
+      "resource": 36,
+      "size": 125304,
+      "sha256": "7735f4e2f204b7afd053d95f2812053b56eb03306c7d2de38c08b2d78ba392dd"
+    },
+    {
+      "resource": 492,
+      "size": 4640,
+      "sha256": "79dbb4dc3504c018a4f268bf7bf43f10cc17e8e9b48a811ae42da3974f12ec78"
+    }
+  ],
+  "story": {
+    "source": {
+      "resource": 1840,
+      "size": 71360,
+      "sha256": "8a0d976a4f8b8efb7388affa901bc2da87752b5c70c2c23d7d091e3adc7b4f42"
+    },
+    "allowed_prior_variants": [
+      {
+        "kind": "retail",
+        "resource": 1840,
+        "size": 71360,
+        "sha256": "8a0d976a4f8b8efb7388affa901bc2da87752b5c70c2c23d7d091e3adc7b4f42"
+      },
+      {
+        "kind": "mass_driver",
+        "resource": 1840,
+        "size": 71504,
+        "sha256": "0f6658a38dbba5cf7f364479ac06788f6164f340be8bcb724d388f680653701d"
+      },
+      {
+        "kind": "retail_evacuation",
+        "resource": 1840,
+        "size": 71576,
+        "sha256": "2c710e49c1a675bfd452bd3617447431c0bb28b1cbfebc98e5cbfe9ed25d2930"
+      },
+      {
+        "kind": "mass_driver_evacuation",
+        "resource": 1840,
+        "size": 71748,
+        "sha256": "1d48a00e0e9e5807d54a1d9884e717158de3905ceef9590a694dd28603db78df"
+      }
+    ],
+    "normal_entry": 5,
+    "blocking_child": {
+      "call_pc": 2494,
+      "raw": "091f2f",
+      "actor": 31,
+      "slot": 15,
+      "entry": 7076,
+      "terminal_stop": 7616,
+      "return": 2497
+    },
+    "hook": {
+      "pc": 2512,
+      "preimage": "9891820080",
+      "redirect": [
+        120,
+        0
+      ]
+    },
+    "native_caller_fade_wait_reset": [
+      2497,
+      2512
+    ],
+    "native_farewell_dialogue_ids": [
+      58,
+      59,
+      60,
+      61,
+      62,
+      63,
+      64,
+      65,
+      66,
+      67,
+      68,
+      69,
+      70,
+      71,
+      72,
+      73,
+      74,
+      75,
+      76,
+      77,
+      78,
+      79,
+      80,
+      81,
+      82,
+      83,
+      84
+    ],
+    "original657_and619_retained": true,
+    "direct_native_return": [
+      657,
+      0
+    ]
+  },
+  "donor": {
+    "entry0_native": {
+      "x": 0,
+      "z": 0,
+      "walkmesh": 0,
+      "camera_direction": 0,
+      "actor_direction": 4
+    },
+    "authored_arrival": {
+      "x": 0,
+      "z": 507,
+      "walkmesh": 0,
+      "camera_direction": 4,
+      "actor_direction": 4
+    },
+    "Elly_actor": 3,
+    "Elly_init_prefix": {
+      "pc": 885,
+      "raw": "160180fe0d0180"
+    },
+    "Elly_update": {
+      "pc": 896,
+      "raw": "a700"
+    },
+    "platform_actor": 19,
+    "platform_init": [
+      2289,
+      2307
+    ],
+    "static_platform_actor20_source_init": [
+      2522,
+      2556
+    ],
+    "static_platform_actor21_native_init": [
+      2708,
+      2712
+    ],
+    "active_actors": [
+      0,
+      3,
+      19,
+      20,
+      21
+    ],
+    "unchanged_components": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      6,
+      8
+    ],
+    "old_dynamic_Gear_and_plot_scripts_retired": true,
+    "native_human_scale": "Original437 dock and eleven PC roots; no rendered new scene claimed"
+  },
+  "music": {
+    "cue": 30,
+    "source_field": 617,
+    "normal_entry": 5,
+    "pc": 264,
+    "raw": "751e80",
+    "intent": "Carry unchanged farewell cue across authored boarding interval"
+  },
+  "camera": {
+    "authored": true,
+    "orbit": 4,
+    "distance": 3096,
+    "distance_source_field": 439,
+    "pc": 326,
+    "raw": "9d188c00",
+    "native_acceptance": "PENDING"
+  },
+  "party_policy": "Original617 removes all11 and freshly selects Elly alone/onfoot; original61732/6 assigns EllyGear2. Clone emits only native16/portrait1 and A7 ordinary update; no saved-record/roster/Gear imports.",
+  "prohibited": "No new persistent word, Save, member selector, encounter, fight, reward, healing, inventory/equipment/stat/ability write, invented lore, capture outcome or extra Omnigear.",
+  "native_pending": [
+    "Actual arrival/readable camera and platform static model",
+    "Normal walking/menu/FileSave disabled",
+    "Notyet repeated and final travel cut",
+    "Original657\u2192619 native rescue battle and capture unchanged"
+  ],
+  "authorship": "Authored connective departure, not recovered developer content"
+}

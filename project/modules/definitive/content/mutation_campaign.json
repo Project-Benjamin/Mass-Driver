@@ -1,0 +1,840 @@
+{
+  "format": "xenogears-mutation-campaign-contract-v1",
+  "donor_disc_sha256": "39c547a9afc6da15d847ef81a2c6cea1a6516bdfa562cf13b0999b04e8598bda",
+  "owned_resources": [
+    838,
+    839,
+    840,
+    841,
+    1842
+  ],
+  "state": {
+    "word": "03CE",
+    "odd_alias": "03CF",
+    "bits": {
+      "0": "Initial local incident briefing seen",
+      "1": "Patient agreed/help requested",
+      "2": "Transport committed to inn",
+      "3": "Attendant handoff and witness lead heard",
+      "4": "Departed to original273/9"
+    },
+    "policy": "Initialize no whole word; native initial0000 is qualified. Preserve upper bits, original story state, all other chapter banks and live records."
+  },
+  "fields": [
+    {
+      "source_field": 93,
+      "target_field": 116,
+      "source_bundle": {
+        "resource": 792,
+        "size": 194260,
+        "sha256": "45932e004840528ef4889c71821937b80de8bea4f8c1544e56a71eece03673ba"
+      },
+      "source_graphics": {
+        "resource": 793,
+        "size": 466944,
+        "sha256": "2f55ae99907dd81edb4ca78ae7650e37927a6441d2cbd774a1707da860d25e49"
+      },
+      "target_bundle": {
+        "resource": 838,
+        "size": 24,
+        "sha256": "aafefb97ceb8e4667c719b99c4250b286e03087315b61848d196300140a95a2c"
+      },
+      "target_graphics": {
+        "resource": 839,
+        "size": 24,
+        "sha256": "aafefb97ceb8e4667c719b99c4250b286e03087315b61848d196300140a95a2c"
+      },
+      "preserved_components": [
+        {
+          "index": 0,
+          "bytes": 4,
+          "sha256": "df3f619804a92fdb4057192dc43dd748ea778adc52bc498ce80524c014b81119"
+        },
+        {
+          "index": 1,
+          "bytes": 19940,
+          "sha256": "851b9262b7ce7501d0d0d8cafc6cfd90e575f756e2d41d6f7673ce0c0f5afff8"
+        },
+        {
+          "index": 2,
+          "bytes": 123704,
+          "sha256": "06f2370a9af2d437454772ce2380f945b46864535b9289e641c3dbacd11e6923"
+        },
+        {
+          "index": 3,
+          "bytes": 99100,
+          "sha256": "96aa83c30365d6476141c394cdb66212a94a122aa06f5666aeb143714bfe8a57"
+        },
+        {
+          "index": 4,
+          "bytes": 12564,
+          "sha256": "986e4576023d1dfcaa4c2f96754faf9502d740f812c1b7b4e9a8ba7d3cf17076"
+        },
+        {
+          "index": 5,
+          "bytes": 9884,
+          "sha256": "440de23617f2e6cb2606bd671d0e0a99d5a66bf3402114819dbfc98802480ff6"
+        },
+        {
+          "index": 6,
+          "bytes": 528,
+          "sha256": "2eab1befc3d660c39f69076e28f4c55412a7aa445c559ca2704101db430db566"
+        },
+        {
+          "index": 7,
+          "bytes": 12506,
+          "sha256": "8b6808f25f55d7a68c9d0c4ce76355b9c9617be8022d20d75210f748707db69e"
+        },
+        {
+          "index": 8,
+          "bytes": 288,
+          "sha256": "ac56ca771c3317f42886b48639ed7acf467852182c06f0b8fe0594b7e267129c"
+        }
+      ],
+      "actor_banks": [
+        {
+          "bank": 0,
+          "bytes": 2832,
+          "sha256": "26b1963c524d63daa43d0f076fee1f90a3ce07adefe7dc5d9541102291843cc1",
+          "nested": [
+            {
+              "index": 0,
+              "bytes": 100,
+              "sha256": "c89d0ba4f8cbba36617303614637175e40e84a335d4891a9920f1f50b4ba3f8f"
+            },
+            {
+              "index": 1,
+              "bytes": 2644,
+              "sha256": "101fd96325740060ef40b835c5ed7dca8b645a4027e13b436bcc188dc4909294"
+            },
+            {
+              "index": 2,
+              "bytes": 68,
+              "sha256": "305028425d665cb7eb0510ccb73bc1568b06de0236de9a38cba229c4ecddeff9"
+            }
+          ],
+          "animation_header": "0x3",
+          "animation_count": 3,
+          "animation_roots": [
+            8,
+            22,
+            36
+          ],
+          "native_vram_mapping": [
+            832,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "bank": 1,
+          "bytes": 3492,
+          "sha256": "dd01fc9fbdfbee0cfd9984df7e725767963a8c4cd08f45265aa996e330216d34",
+          "nested": [
+            {
+              "index": 0,
+              "bytes": 100,
+              "sha256": "b2bbc2a6118d87b596c8fe31742ce3f13b9fa57fa34d498834eb05b4f37480c7"
+            },
+            {
+              "index": 1,
+              "bytes": 3304,
+              "sha256": "15e68a0131cfce99514c4a14a80c32f384ae2bea1aef40b70ae8bcaf4d948167"
+            },
+            {
+              "index": 2,
+              "bytes": 68,
+              "sha256": "584ad905b1c9ee698d2169145e030209cd49def47d0be3d487baf04ad221ea38"
+            }
+          ],
+          "animation_header": "0x3",
+          "animation_count": 3,
+          "animation_roots": [
+            8,
+            22,
+            36
+          ],
+          "native_vram_mapping": [
+            832,
+            128,
+            0,
+            1
+          ]
+        },
+        {
+          "bank": 2,
+          "bytes": 4592,
+          "sha256": "daa95909c2ff99c4b3078009e6bc87b84ddd36051f936d188a12804bc73ffa05",
+          "nested": [
+            {
+              "index": 0,
+              "bytes": 140,
+              "sha256": "50e411e066edc39b801867872b45190bcfe3343ee4b2d1ec39f429cac3f28b4e"
+            },
+            {
+              "index": 1,
+              "bytes": 4364,
+              "sha256": "92dcfc13557602f7cbdb3c886a4b69a67e9a7d70de290013acf753d1593993a0"
+            },
+            {
+              "index": 2,
+              "bytes": 68,
+              "sha256": "cdfa75667158d09ec9aea3aca0d255e5de66432c932a075b783f23a08d918d15"
+            }
+          ],
+          "animation_header": "0x4",
+          "animation_count": 4,
+          "animation_roots": [
+            12,
+            26,
+            40,
+            54
+          ],
+          "native_vram_mapping": [
+            896,
+            0,
+            0,
+            1
+          ]
+        },
+        {
+          "bank": 3,
+          "bytes": 5524,
+          "sha256": "f1bbd522aa3b6354773266f41be56dc1709c465e2c6526c966a47d842c3726b4",
+          "nested": [
+            {
+              "index": 0,
+              "bytes": 132,
+              "sha256": "b46e4e77f4116f2f0993a08376d781aaab68e5a2bfef7dcd2ce8734bf398d739"
+            },
+            {
+              "index": 1,
+              "bytes": 5304,
+              "sha256": "6eec89a5f3b14309bb7ea0990eb4d550e7caac2100a41b48f14e38da17e40c6f"
+            },
+            {
+              "index": 2,
+              "bytes": 68,
+              "sha256": "60eb8cd48e0744d2e76bbc9896a7edf9050044293c569e17de2e098334f141d6"
+            }
+          ],
+          "animation_header": "0xb",
+          "animation_count": 11,
+          "animation_roots": [
+            24,
+            44,
+            64,
+            24,
+            24,
+            24,
+            24,
+            24,
+            24,
+            24,
+            24
+          ],
+          "native_vram_mapping": [
+            960,
+            0,
+            0,
+            1
+          ]
+        },
+        {
+          "bank": 4,
+          "bytes": 6080,
+          "sha256": "4bf17ee4eeac4f64e1d2795975c636fb444ff3137d515a426dbdb6c6ea6523bb",
+          "nested": [
+            {
+              "index": 0,
+              "bytes": 128,
+              "sha256": "05ffd8cc9f6e2fa39746165d9c7363ea5c257a1aca747dc7ed94db32437757cf"
+            },
+            {
+              "index": 1,
+              "bytes": 5832,
+              "sha256": "4c3cd8219740c31db3a76d83bef1b53d8665aa18fd3c6102b441e9fc5d12bddb"
+            },
+            {
+              "index": 2,
+              "bytes": 100,
+              "sha256": "bbaf4a7fede3f77f8db6b1d8af8eb62181612d10bc946ec5b633af4fe0e40948"
+            }
+          ],
+          "animation_header": "0x4",
+          "animation_count": 4,
+          "animation_roots": [
+            12,
+            26,
+            40,
+            54
+          ],
+          "native_vram_mapping": [
+            320,
+            256,
+            0,
+            1
+          ]
+        },
+        {
+          "bank": 5,
+          "bytes": 6088,
+          "sha256": "d4645da3736470d5b2a991823ac047a7330bc7caac6ea7b2e86b223872ab6299",
+          "nested": [
+            {
+              "index": 0,
+              "bytes": 168,
+              "sha256": "aed6be3711c3af5119bbdf041ca1744c87f038e3535cafaea8808dce4813ad2f"
+            },
+            {
+              "index": 1,
+              "bytes": 5832,
+              "sha256": "006e9891bbe1c1379588a7fafb88c40f10fb173dc871d3c2c605c751711d308d"
+            },
+            {
+              "index": 2,
+              "bytes": 68,
+              "sha256": "86dac56663ff6ecd90035d4926f599ae19526aa0ef68fa05688a0ce93193e545"
+            }
+          ],
+          "animation_header": "0xb",
+          "animation_count": 11,
+          "animation_roots": [
+            24,
+            44,
+            64,
+            86,
+            24,
+            24,
+            24,
+            24,
+            24,
+            24,
+            24
+          ],
+          "native_vram_mapping": [
+            384,
+            256,
+            0,
+            1
+          ]
+        },
+        {
+          "bank": 6,
+          "bytes": 58280,
+          "sha256": "4d3a30a9904b0f1915c0e61c19f2802141f025e6babc87450542e11889dd46e2",
+          "nested": [
+            {
+              "index": 0,
+              "bytes": 204,
+              "sha256": "e586bfabf7020fa269f913a0920f24700073edb8052f0f9280caadc0fe0c969b"
+            },
+            {
+              "index": 1,
+              "bytes": 57988,
+              "sha256": "7e802048055bfa8142816aafa93a411d106dee78cf7ef0dcc398e8f20380ba1b"
+            },
+            {
+              "index": 2,
+              "bytes": 68,
+              "sha256": "c655cb6a459d49d591eb57768d760d74cdbf2c2720cc0acd0f38d34078d33560"
+            }
+          ],
+          "animation_header": "0xb",
+          "animation_count": 11,
+          "animation_roots": [
+            24,
+            44,
+            64,
+            82,
+            24,
+            24,
+            24,
+            24,
+            24,
+            24,
+            24
+          ],
+          "native_vram_mapping": [
+            448,
+            256,
+            0,
+            1
+          ]
+        },
+        {
+          "bank": 7,
+          "bytes": 2472,
+          "sha256": "cb790bcdf58f596c896c75c3219a1d805df7f76af57ea998989a4d840b8c9d59",
+          "nested": [
+            {
+              "index": 0,
+              "bytes": 128,
+              "sha256": "3300913341781cbff020982d00ae73e29fc30f70ea31420ab2596492956f7545"
+            },
+            {
+              "index": 1,
+              "bytes": 2288,
+              "sha256": "2bdfe71a180204be5811558bdfdb41a8dd962aae15d227391a6470c601ab060a"
+            },
+            {
+              "index": 2,
+              "bytes": 36,
+              "sha256": "c544ed31b7c55b5a9dc99257aaa2e78bb07a3d69cb20ee6b31f81375c1bb8705"
+            }
+          ],
+          "animation_header": "0x3",
+          "animation_count": 3,
+          "animation_roots": [
+            8,
+            28,
+            48
+          ],
+          "native_vram_mapping": [
+            512,
+            256,
+            0,
+            1
+          ]
+        },
+        {
+          "bank": 8,
+          "bytes": 9276,
+          "sha256": "a4e1496fbce81a7d0e2d53c58653583bdec192cba75b884bbdc4d4b862ac6c14",
+          "nested": [
+            {
+              "index": 0,
+              "bytes": 264,
+              "sha256": "d746756e71cbe3c27a56e19342c213070539d0ea14b7a5fbdde0579346043822"
+            },
+            {
+              "index": 1,
+              "bytes": 8956,
+              "sha256": "1f5cde029ae777585c616056ef12603811f2ef10acd4ba2e70b77a20050050bd"
+            },
+            {
+              "index": 2,
+              "bytes": 36,
+              "sha256": "90ebd2bf58bedee35f0be1aa2506599b1173a312b957a237d61a001b8f852bec"
+            }
+          ],
+          "animation_header": "0x8",
+          "animation_count": 8,
+          "animation_roots": [
+            20,
+            34,
+            76,
+            90,
+            62,
+            48,
+            104,
+            118
+          ],
+          "native_vram_mapping": [
+            576,
+            256,
+            0,
+            1
+          ]
+        },
+        {
+          "bank": 9,
+          "bytes": 420,
+          "sha256": "045f1004a9a96b9f4793bba4d9a41a893c8c506391eb26eb6fc54d09da718d4d",
+          "nested": [
+            {
+              "index": 0,
+              "bytes": 40,
+              "sha256": "edb0fe6ce5094503c719432a3feeec0acf44ba13d465ab4b95a6b17c4b3c69a4"
+            },
+            {
+              "index": 1,
+              "bytes": 324,
+              "sha256": "eb120978ce3e1ed138e0c8f5013b8397cea4f96d26284e0aa1362a9a36028913"
+            },
+            {
+              "index": 2,
+              "bytes": 36,
+              "sha256": "35d064af7f31675b18c500a8abf3adab36f95a2e6b40e789da3c4df241dee9a5"
+            }
+          ],
+          "animation_header": "0x2",
+          "animation_count": 2,
+          "animation_roots": [
+            8,
+            8
+          ],
+          "native_vram_mapping": [
+            768,
+            0,
+            0,
+            1
+          ]
+        }
+      ],
+      "points": {
+        "arrival": [
+          555,
+          -1077
+        ],
+        "patient": [
+          620,
+          -1000
+        ],
+        "patient_approach": [
+          560,
+          -1000
+        ],
+        "witness": [
+          700,
+          -1000
+        ],
+        "witness_approach": [
+          760,
+          -1000
+        ],
+        "transport_stage": [
+          600,
+          -1040
+        ],
+        "door_approach": [
+          555,
+          -1077
+        ]
+      }
+    },
+    {
+      "source_field": 87,
+      "target_field": 117,
+      "source_bundle": {
+        "resource": 780,
+        "size": 52108,
+        "sha256": "d6fa830d96e6aee82027f6ebc043e0b1f456859b4add6f1c7ac0b3e98a17f549"
+      },
+      "source_graphics": {
+        "resource": 781,
+        "size": 364544,
+        "sha256": "a20da50e4bca7267cdfc152e4ae3656753c01a0dfab3ed83316059cde8667e2f"
+      },
+      "target_bundle": {
+        "resource": 840,
+        "size": 24,
+        "sha256": "aafefb97ceb8e4667c719b99c4250b286e03087315b61848d196300140a95a2c"
+      },
+      "target_graphics": {
+        "resource": 841,
+        "size": 24,
+        "sha256": "aafefb97ceb8e4667c719b99c4250b286e03087315b61848d196300140a95a2c"
+      },
+      "preserved_components": [
+        {
+          "index": 0,
+          "bytes": 4,
+          "sha256": "df3f619804a92fdb4057192dc43dd748ea778adc52bc498ce80524c014b81119"
+        },
+        {
+          "index": 1,
+          "bytes": 3316,
+          "sha256": "88e68c824476ccf8017d69e238f932e0068c5565ca919a4029bd46db0f8caa06"
+        },
+        {
+          "index": 2,
+          "bytes": 54492,
+          "sha256": "443ab410ca62550d95d530759fb66d6718cf72e75ae96b2d5287abe1e35cb5b4"
+        },
+        {
+          "index": 3,
+          "bytes": 17728,
+          "sha256": "c9aa37a18f227bc340c56c77e74d8c18be4dd82f109703264d75957957c229a6"
+        },
+        {
+          "index": 4,
+          "bytes": 4,
+          "sha256": "df3f619804a92fdb4057192dc43dd748ea778adc52bc498ce80524c014b81119"
+        },
+        {
+          "index": 5,
+          "bytes": 2456,
+          "sha256": "1faa7ba6d58e45f1943a5070c235e4569e3e20609c5f0bd36e2b6adc7d3b7dd0"
+        },
+        {
+          "index": 6,
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "index": 7,
+          "bytes": 866,
+          "sha256": "c7edee7d7c2593e747116874d8d68bbe34f816d5ad9e101d6270016bc6625e40"
+        },
+        {
+          "index": 8,
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      ],
+      "actor_banks": [
+        {
+          "bank": 0,
+          "bytes": 4592,
+          "sha256": "daa95909c2ff99c4b3078009e6bc87b84ddd36051f936d188a12804bc73ffa05",
+          "nested": [
+            {
+              "index": 0,
+              "bytes": 140,
+              "sha256": "50e411e066edc39b801867872b45190bcfe3343ee4b2d1ec39f429cac3f28b4e"
+            },
+            {
+              "index": 1,
+              "bytes": 4364,
+              "sha256": "92dcfc13557602f7cbdb3c886a4b69a67e9a7d70de290013acf753d1593993a0"
+            },
+            {
+              "index": 2,
+              "bytes": 68,
+              "sha256": "cdfa75667158d09ec9aea3aca0d255e5de66432c932a075b783f23a08d918d15"
+            }
+          ],
+          "animation_header": "0x4",
+          "animation_count": 4,
+          "animation_roots": [
+            12,
+            26,
+            40,
+            54
+          ],
+          "native_vram_mapping": [
+            832,
+            0,
+            0,
+            1
+          ]
+        },
+        {
+          "bank": 1,
+          "bytes": 1760,
+          "sha256": "3a2334a668b07efe3394c513ae9a426c9bc3cb152b52afab964b4db0ef8d7997",
+          "nested": [
+            {
+              "index": 0,
+              "bytes": 128,
+              "sha256": "5e796efbd7b79226b901736b0e12ff81645d7417012baa599d40622ac71b9e24"
+            },
+            {
+              "index": 1,
+              "bytes": 1512,
+              "sha256": "5757bb0cc3018b5aea41c53274535c394f46ec1378fe98c476c556085be197fc"
+            },
+            {
+              "index": 2,
+              "bytes": 100,
+              "sha256": "afe59ddb956134b0a3628160e9e6af3859eb57e9fb354a252bbbc569d479f09c"
+            }
+          ],
+          "animation_header": "0x4",
+          "animation_count": 4,
+          "animation_roots": [
+            12,
+            26,
+            40,
+            54
+          ],
+          "native_vram_mapping": [
+            896,
+            0,
+            0,
+            1
+          ]
+        },
+        {
+          "bank": 2,
+          "bytes": 11360,
+          "sha256": "0edbf371ef9c2f67487e25ee3f44921083a6ff4b0f35edd6d2a6aded335e0dfe",
+          "nested": [
+            {
+              "index": 0,
+              "bytes": 128,
+              "sha256": "03b03936452b86084ff2341be82ea9b901560a4e4f7b9e56ddee28c6d354281a"
+            },
+            {
+              "index": 1,
+              "bytes": 11144,
+              "sha256": "863048abc77b916dacf2a2a6af57402d529a50b185c0276b8acb168906acac00"
+            },
+            {
+              "index": 2,
+              "bytes": 68,
+              "sha256": "a07882cd8afa277298f2d311f6e6e6bde7d389e28efcb9621dea525912d7eb16"
+            }
+          ],
+          "animation_header": "0x3",
+          "animation_count": 3,
+          "animation_roots": [
+            8,
+            28,
+            48
+          ],
+          "native_vram_mapping": [
+            960,
+            0,
+            0,
+            1
+          ]
+        }
+      ],
+      "points": {
+        "arrival": [
+          164,
+          0
+        ],
+        "patient": [
+          80,
+          80
+        ],
+        "patient_approach": [
+          140,
+          80
+        ],
+        "attendant": [
+          60,
+          -100
+        ],
+        "attendant_approach": [
+          120,
+          -100
+        ],
+        "door_approach": [
+          157,
+          -38
+        ]
+      }
+    }
+  ],
+  "runtime_resources": [
+    {
+      "resource": 36,
+      "size": 125304,
+      "sha256": "7735f4e2f204b7afd053d95f2812053b56eb03306c7d2de38c08b2d78ba392dd"
+    },
+    {
+      "resource": 492,
+      "size": 4640,
+      "sha256": "79dbb4dc3504c018a4f268bf7bf43f10cc17e8e9b48a811ae42da3974f12ec78"
+    },
+    {
+      "resource": 498,
+      "size": 4640,
+      "sha256": "d52fa09296c79983028cae39f517b0c7383e882a83775329c6e2e4afcc0e25e4"
+    },
+    {
+      "resource": 509,
+      "size": 4640,
+      "sha256": "1c94bbfc0703581cc604ae506c81e6b96059e7ff26311fb0c8149b199eaf79c4"
+    }
+  ],
+  "native_portraits": {
+    "logical_to_file": {
+      "0": 492,
+      "1": 498,
+      "2": 509,
+      "9": 509
+    },
+    "mapping_address": "800AE1E0",
+    "get_character": "8008CF3C",
+    "set_portrait": "8008CF9C",
+    "party_policy": "Keep live0/9/1; source93 Citan9 explicitly uses logical portrait2. No captured records."
+  },
+  "source_corrections": {
+    "native_93_to_87": {
+      "actor": 42,
+      "pc": "1177",
+      "hex": "470157800080"
+    },
+    "native_87_to_93": {
+      "actor": 18,
+      "pc": "031E",
+      "hex": "47005d800680"
+    },
+    "patient_packet_match": "D1field93 actorbank2 exactly equals D1field87 actorbank0; both native mappings prebacked"
+  },
+  "story": {
+    "source": {
+      "resource": 1842,
+      "size": 71412,
+      "sha256": "5f37c668086d6f59339ffeee009e5eb4f56ef0428978130a1831323ef5f3dd44"
+    },
+    "hook_pc": "06D9",
+    "hook_hex": "9811810980",
+    "cleanup_sha256": "2dd324c03210afc1f15b00833120f88d46698cdaa8df00584d0c8595a2bb680e",
+    "allowed_prior_variants": [
+      {
+        "kind": "native",
+        "size": 71412,
+        "sha256": "5f37c668086d6f59339ffeee009e5eb4f56ef0428978130a1831323ef5f3dd44"
+      },
+      {
+        "kind": "nisan",
+        "size": 71528,
+        "sha256": "5d14a1afbd2fffc017ef529e30c380d4c5d9d2d52f78a26716ae420c5bef0855"
+      },
+      {
+        "kind": "merkava",
+        "size": 71292,
+        "sha256": "63dee0be884bcce25af003f686f2313cea6a84aed3a436a5271c6ddd57a9020c"
+      },
+      {
+        "kind": "nisan_merkava",
+        "size": 71456,
+        "sha256": "d974f118a7d298888522500a9a88a933c1521a93b2b87edde5b75dd07202d546"
+      },
+      {
+        "kind": "native_nortune",
+        "size": 71404,
+        "sha256": "adcdffa98583459cbcf3885a4ef1eb13e117d5e058b628a48baa0f3727d464b5"
+      },
+      {
+        "kind": "nisan_nortune",
+        "size": 71568,
+        "sha256": "1238193287ed781be55e05d4ec14375d8b0b785e8fada35f8ea36146ea354d5d"
+      },
+      {
+        "kind": "merkava_nortune",
+        "size": 71332,
+        "sha256": "1aec1d256fe096cb5ca71127ffd98b3af6c8bb767b2a0408df8f5d1685994e44"
+      },
+      {
+        "kind": "nisan_merkava_nortune",
+        "size": 71488,
+        "sha256": "3880c17435c58f019c1689daa77c40f80d4f749a8b58a5a30b7cc25c9cf5c03f"
+      }
+    ],
+    "return": [
+      273,
+      9
+    ],
+    "native_gp": "0102",
+    "native_party": [
+      0,
+      9,
+      1
+    ],
+    "native_final_bart_gear": 12
+  },
+  "design": {
+    "location": "Authored Nisan emergency shelter, not a source-established first-response location or the later treatment clinic",
+    "lead": "Witness reports hearsay that the old facility could help; no efficacy, private cause, coercion or operator knowledge",
+    "current_soylent_check": "623 arrival says people think treatment will stop changes;620/625 deeper facts remain discoveries",
+    "combat": "No new battle or item reward. Ordinary Soylent investigation/combat follows the original private chain.",
+    "camera": {
+      "116": 4,
+      "117": 6,
+      "qualification": "R12 originalNo06 native pad-only eight-angle matrices at inn entry, patient, attendant and exit approaches select6; exterior4 retained. Fresh r13 automatic-arrival framing still required."
+    }
+  },
+  "qualification_receipts": {
+    "allocation": "13fa21b9137a7f04e11b62b19ba55933d0b4bee11aa2cfb042f210faa2ab5a61",
+    "boundary": "ad373be2ff0974d1670157fd8d93fdef91d927f362375d6afbd4188eea5e6e0a",
+    "donors": "21c692e7a61eda20c46c131da5c716f3e3cd8cf8759f3fd2ce859b66ae71b06e"
+  }
+}

@@ -55,14 +55,14 @@
       "width": 58,
       "height": 5,
       "manual_wrap": true,
-      "text": "MATERIALS CONTROL\nPAYLOAD TRANSFER RECORD /\n6079<New>University weather package:\nremoved from launch queue.\nNext survey carrier: removed\nfrom launch queue.<New>Replacement cargo: sealed.\nReceiving authority:\nStrategic Command.\nTransfer ordered by the\nAdviser's Office.<New>MANIFEST CORRECTION<New>The public schedule still\nlists the survey carrier. Its\ncradle has been removed.\nRetain both schedules with\nthis transfer record.<New>LAUNCH CREDENTIAL REGISTER\nDIRECTIVE 0320\nA-2 B-5 C-8 D-4<New>Payload, Guidance, Safety,\nand Accelerator Control each\nhold one authority code. No\noffice may hold more than\none.<New>EMERGENCY HANDOVER<New>The Executive Office may\nappoint replacements for\nunavailable personnel.\nDuplicate credentials are\nheld at Defense Archive.<New>SAFETY POST / 09:10\nMara recorded as unavailable.\nReplacement: Strategic\nCommand officer.\nAuthorization signed.<New>ATTACHED CORRECTION / MARA\nI was at my post at 09:10. I\ndid not authorize a\nreplacement. Please correct\nthe duty record.<New>Correction request: closed.\nReceipt and closure times are\nidentical.<New>DEFENSE ARCHIVE TERMINAL\nEnter 0320 first. Then enter\nA-2, B-5, C-8, and D-4\nseparately.<Close>"
+      "text": "MATERIALS CONTROL\nTRANSFER RECORD / 6079\nWeather satellite: removed\nfrom the launch queue.<New>Replacement: nuclear\nwarheads, for Strategic\nCommand. Ordered by the\nAdviser's Office.\nInitialed: M.H.<New>CODE HOLDERS / 09:10\nOne code per office. Mara\n(Payload Safety) marked\nabsent. Her code handed to\nStrategic Command.<New>ATTACHED / MARA\nI was at my post at 09:10.\nI authorized no one.\nCorrect this record.<New>Correction request: closed.\nReceived and closed in the\nsame minute.<Close>"
     },
     {
       "id": 9,
       "width": 58,
       "height": 5,
       "manual_wrap": true,
-      "text": "LAUNCH CREDENTIAL REGISTER\nA-2 B-5 C-8 D-4<New>At the Defense Archive\nterminal, enter Directive\n0320 first. Then enter each\nauthority code separately.<Close>"
+      "text": "LAUNCH CREDENTIAL REGISTER\nDirective 0320\nA-2  B-5  C-8  D-4<New>At the Defense Archive\nterminal, enter 0320 first.\nThen enter each code on its\nown.<Close>"
     },
     {
       "id": 10,

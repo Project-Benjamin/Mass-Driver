@@ -7,14 +7,14 @@
       "width": 58,
       "height": 5,
       "manual_wrap": true,
-      "text": "LAUNCH DUTY STATION\nARCHIVED FINAL SHIFT / 6083\nOPERATOR: ARON<New>Release order received. Bank\nFour opened. Local\nabort refused. Request for\nrecall sent to Central\nControl.<New>STAFF MESSAGE\nFROM: ARON / TO: LENA<New>Mira is in Shelter Four. If\nyou can reach her, stay with\nher. Don't come back here for\nme.<New>UNSENT / LENA\nMira, it's Lena. Are you\nthere? Please answer.<New>TRANSMISSION LOST\nNo later entry recovered.<New><Emeralda>\n\"What happened to Mira...?\"<New><Elly>\n\"I don't know...\"<Close>"
+      "text": "LAUNCH DUTY STATION\nARCHIVED FINAL SHIFT / 6083\nOPERATOR: ARON\nRelease order received. Bank\nFour open. Abort refused.<New>ARON / TO: LENA\nMira's in Shelter Four. Go\nto her. Stay with her. Don't\ncome back for me.<New>UNSENT / LENA\nMira, it's Mom. Are you\nthere? Please answer.\nTRANSMISSION LOST<New><Emeralda>\n\"Did Mira's mom find her?\"<New><Elly>\n\"I don't know...\"<New><Emeralda>\n\"Emeralda think yes. Waiting\nalone in the dark is too\nsad.\"<New><Elly>\n\"...Yes. I think so too.\"<Close>"
     },
     {
       "id": 1,
       "width": 58,
       "height": 5,
       "manual_wrap": true,
-      "text": "LAUNCH CONTROL DESK\nARCHIVED RECALL RECORD / 6083\nDIRECTIVE 0320\nRecall requested.<New>Executive response:\nnot authorized.\nStrategic release confirmed.\nCommand link lost.\nReserve magazines sealed.<Close>"
+      "text": "LAUNCH CONTROL DESK\nARCHIVED RECALL RECORD / 6083\nDirective 0320\nRecall requested by Aron.\nExecutive Office: denied.<New>Strategic release confirmed.\nCommand link lost.\nReserve magazines sealed.<Close>"
     }
   ]
 }

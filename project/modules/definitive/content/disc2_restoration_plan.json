@@ -1,0 +1,2331 @@
+{
+  "format": "xenogears-campaign-restoration-plan-v1",
+  "date": "2026-10-23",
+  "scope": "Source-backed restoration coverage and continuity constraints; implementation and native acceptance are separate.",
+  "source": {
+    "disc_sha256": "5eab85c683d4d7087d345b587472db9c44df29b35ce66553c2626d26018b947e",
+    "field_inventory": "work/campaign-20261023/retail-disc2-field-dialogue.json",
+    "field_slots": 768,
+    "statuses": {
+      "extracted": 180,
+      "disc_placeholder": 525,
+      "no_dialogue": 25,
+      "empty": 38
+    },
+    "stored_dialogue_blocks": 6154,
+    "supporting_reading": "docs/research/xenogears-five-pass-2026-09-16/disc2-and-revelations.md"
+  },
+  "limits": [
+    "Stored text is not proof of reachability or audiovisual execution.",
+    "Some major scenes also use battle-event/movie scripts outside field dialogue; those require separate extraction/validation.",
+    "Scene names from the community field-name table are convenience labels, not official specifications.",
+    "Existing standalone module runtime acceptance does not certify campaign integration.",
+    "Narrative adaptation choices are authored reconstructions, not claims about unreleased intended dungeons."
+  ],
+  "major_sequence": [
+    "Taura/recovery and split missions",
+    "Mass Driver and parallel Ignas mobile weapon",
+    "first mutation",
+    "surface Soylent and Nisan relief",
+    "Anima1 and Anima2",
+    "Cain assassination/Gaetia Key/Mahanon",
+    "Mahanon and Golgoda",
+    "first Merkava/Ramsus/Miang",
+    "Fei identity and Wave/Grahf",
+    "Snowfield/coalition assault and optional cleanup",
+    "final Deus and ending"
+  ],
+  "entries": [
+    {
+      "id": "ramsus_chase",
+      "title": "Ramsus pursuit and Amphysvena interception (end of Disc 1)",
+      "chapters": [
+        56
+      ],
+      "status": "retail_disc1_closing_battle_and_disc_transition_preserved",
+      "retail_presentation": "Original Disc1 chase, scripted Amphysvena encounter, injury, native end-disc Save and actual disc change precede the Disc2 dream/recovery opening.",
+      "native_locators": [
+        {
+          "field_id": 613,
+          "canonical_resource_id": 1832,
+          "block_ids": [
+            0,
+            1,
+            2
+          ],
+          "role": "Ramsus catches up",
+          "bundle_sha256": "84239a9cfa33cbec61109026d81966175dbcf94194fb4304808c12380edcf88f",
+          "dialogue_sha256": "686b41a3fa4396dc063354c0c8985022f6cac4a32d8ff231e50787a26f25bd88"
+        },
+        {
+          "field_id": 612,
+          "canonical_resource_id": 1830,
+          "block_ids": [
+            0,
+            1,
+            2
+          ],
+          "role": "aftermath injury",
+          "bundle_sha256": "40b9cc078fea0f7c48b181f0e3481b6dae5b7fb2e34a3eacc45469700710923b",
+          "dialogue_sha256": "0e6a77b4d748511b16e02587a10a23ff6e357a3378a9794884599377952eb869"
+        }
+      ],
+      "work_remaining": [
+        "Retest preserved original interception, native injury/end-disc Save and actual disc change on the final composed candidate; historical r6 evidence is separate."
+      ],
+      "knowledge_order_constraints": [
+        "Do not give Ramsus later origin exposition here."
+      ],
+      "existing_project_evidence": [],
+      "chronological_position": "before taura_recovery",
+      "scope_note": "Cross-disc regression anchor, not an unimplemented Disc2 dungeon.",
+      "source_coverage_review": {
+        "classification": "chronology_and_title_correction",
+        "evidence": "work/campaign-20261023/remaining-gap-primary-r1/classification-review.json",
+        "scope": "Bounded source classification; historical native evidence retains its exact media identity."
+      }
+    },
+    {
+      "id": "taura_recovery",
+      "title": "Taura recovery and mission preparation",
+      "chapters": [
+        56
+      ],
+      "status": "retail_playable_hub_native_recovery_save_and_split_passed",
+      "retail_presentation": "Original waking, forest, living room, Cube and laboratory already form a playable recovery/preparation hub between dream, care, briefing and split-mission scenes. Preserve it without a mandatory replacement hub.",
+      "native_locators": [
+        {
+          "field_id": 612,
+          "canonical_resource_id": 1830,
+          "block_ids": [
+            0,
+            2,
+            7
+          ],
+          "role": "injury/recovery",
+          "bundle_sha256": "40b9cc078fea0f7c48b181f0e3481b6dae5b7fb2e34a3eacc45469700710923b",
+          "dialogue_sha256": "0e6a77b4d748511b16e02587a10a23ff6e357a3378a9794884599377952eb869"
+        },
+        {
+          "field_id": 614,
+          "canonical_resource_id": 1834,
+          "block_ids": [
+            0,
+            1,
+            18,
+            47
+          ],
+          "role": "outside and mission departure",
+          "bundle_sha256": "32b16755a588622592d82d8251c1296330edbe2faf2a72e3233a763069e88eb5",
+          "dialogue_sha256": "25ed325879a3097f92991f221279f4c5221a837006f3ca7947c10ec81ca56366"
+        },
+        {
+          "field_id": 615,
+          "canonical_resource_id": 1836,
+          "block_ids": [
+            24,
+            25,
+            26,
+            27,
+            30
+          ],
+          "role": "Citan/Taura assignment",
+          "bundle_sha256": "aff96d477b92b0ff3af8fc2e3233d04f47661302a6e05e3d06f97e8a0cb7d0bd",
+          "dialogue_sha256": "755fc6b817c1051f7df1d1532b39b262b0a28ce46f3e0b77e43a4489bc1bec2e"
+        },
+        {
+          "field_id": 616,
+          "canonical_resource_id": 1838,
+          "block_ids": [
+            17,
+            18,
+            19,
+            23,
+            29,
+            30,
+            31,
+            32
+          ],
+          "role": "nanoassembler and Mass Driver brief",
+          "bundle_sha256": "1a9fc413b52d0ea0a64fe39b4e01e407b1f73f068f479644d819ad75280f9c29",
+          "dialogue_sha256": "48b02050ba6fc64328909c402d99a1662f34107ccf662b1db3cce9f266c643f9"
+        },
+        {
+          "field_id": 617,
+          "canonical_resource_id": 1840,
+          "block_ids": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13
+          ],
+          "role": "opening dream narration",
+          "bundle_sha256": "8a0d976a4f8b8efb7388affa901bc2da87752b5c70c2c23d7d091e3adc7b4f42",
+          "dialogue_sha256": "51b842e7aa7d073c8b2a8caa0ce02c441333a03e1408d7e5a3377baf0db46a5a"
+        }
+      ],
+      "work_remaining": [
+        "Preserve and retest the original recovery, forest/living-room/lab routes, Cube Save3/cold Continue, briefing and split scenes on the final composed candidate; exact r8 acceptance is historical.",
+        "Retain original private dream knowledge, early roster, Weltall-2/ability grants, Elly volunteering and the Elly/Citan/Emeralda decision. No mandatory replacement hub or free supplies are required."
+      ],
+      "knowledge_order_constraints": [
+        "Fei/Elly have dream fragments, not final Contact/Wave Existence answers.",
+        "Elly and Emeralda take delivery mission; Fei responds to Ignas threat; Citan follows."
+      ],
+      "existing_project_evidence": [
+        "work/campaign-20261023/taura-primary-research/recovery-preparation-audit.json (checked retail scripts and bounded native-handler CPU evidence)",
+        "work/campaign-20261023/native-r6-disc-swap/disc-swap-native-verification.json (historical native end-disc Save and actual disc change)",
+        "work/campaign-20261023/native-disc2-route/native-qa/native-md-entry-route-ledger.json (historical r2 postbrief-to-mission route)",
+        "work/campaign-20261023/native-r8-taura-acceptance.json (two completed fresh Sony native runs,37 hashed captures)"
+      ],
+      "source_coverage_review": {
+        "classification": "existing_playable_content_preserve",
+        "evidence": "work/campaign-20261023/remaining-gap-primary-r1/classification-review.json",
+        "scope": "Bounded source classification; historical native evidence retains its exact media identity."
+      },
+      "native_acceptance": {
+        "scope": "Finite exact r8 native recovery, Cube Save/cold Continue, briefing and split; stops at original273/8 before Dora/Mass Driver.",
+        "evidence": "work/campaign-20261023/native-r8-taura-acceptance.json"
+      }
+    },
+    {
+      "id": "ignas_mobile_weapon",
+      "title": "Ignas mobile weapon and Yggdrasil IV",
+      "chapters": [
+        56,
+        57
+      ],
+      "status": "bounded_native_routes_and_r13_automatic_street_views_passed",
+      "retail_presentation": "Original defense account/preparation now leads through an authored human-scale Nortune street and escort to the Yggdrasil before the unchanged transformation and normal mobile-weapon battle.",
+      "native_locators": [
+        {
+          "field_id": 618,
+          "canonical_resource_id": 1842,
+          "block_ids": [
+            0,
+            1,
+            2,
+            3
+          ],
+          "role": "mobile weapon, victory, peace, launch association",
+          "bundle_sha256": "5f37c668086d6f59339ffeee009e5eb4f56ef0428978130a1831323ef5f3dd44",
+          "dialogue_sha256": "47b80f142c97e2f1c4ebdd0ef6721c0c401b8757dfc473a4f7a28a44f616cb56"
+        },
+        {
+          "field_id": 198,
+          "canonical_resource_id": 1002,
+          "block_ids": [
+            39,
+            40,
+            41,
+            42
+          ],
+          "role": "native Nortune transformation and Yggdrasil IV combat activation; entry8",
+          "bundle_sha256": "cc08315d5d0fab091c45dd53adbe9801aa11172057dcb8cf9c5e227cb0d72150",
+          "dialogue_sha256": "8acf82eaf348a5cb43f650df74f17fb770430ab68ea7c872a14956e75dfe8388"
+        }
+      ],
+      "work_remaining": [
+        "Retest the full route on the final composed candidate; exact r13 independently passes automatic114/0 and114/1 camera4 without camera input, with records and older chapter banks intact.",
+        "Retain distinct normal first-story0740 and genuine coldSave11 0DC4 routes; r12 fresh native Mass Driver continuation and separate Save11/rescue runs provide exact-media evidence.",
+        "Deliberate battle-loss handling and complete final-candidate campaign remain separate; original event and normal victory/cleanup are preserved."
+      ],
+      "knowledge_order_constraints": [
+        "Runs in parallel with Mass Driver.",
+        "No mutation before the successful launch."
+      ],
+      "existing_project_evidence": [
+        "modules/definitive/nortune_campaign.py: two checked native-asset clones114/115, both original handoffs, original Save11 checkpoint and isolated03CC bits.",
+        "modules/definitive/tests/test_nortune_campaign.py: both-disc allocation qualification, complete prior-story composition, choice/resume preservation and native representation/encounter-scheduler CPU proofs.",
+        "work/campaign-20261023/ignas-source-audit/nortune-approach-design.md: bounded authored reconstruction; no recovered developer layout claimed.",
+        "work/campaign-20261023/native-r10-nortune-boundary-verification.json: genuine Save11 route, both cancellations, bridge return, normal battle victory, final native cleanup and Soylent entry pass; city presentation fails.",
+        "work/campaign-20261023/native-r11-response-failure-verification.json: readable cast but miniature city proportions fail original-game fit; normal battle/cleanup reaches116.",
+        "work/campaign-20261023/native-r12-post-md-response-verification.json:58captures/93220frames; street/bridge choices, normal battle, full rescue/private/Soylent and priorMD bank preservation pass after native camera rotations; automatic street1 and inn4 fail.",
+        "work/campaign-20261023/native-r12-md-first-story/native-first-story-acceptance.json:119130uninterruptedSonyframes from genuineCube725, normalGuardian36000victory/bothGears alive, protected728/fullfilm/recovery/618entry0/114control. ActualCALLreturn0736 versuscoldSave11return0DBA proves distinct0740/0DC4 callers; automaticcamera1fails.",
+        "work/campaign-20261023/native-r13-street-verification.json:12880freshSonyframes, genuinepostMD Save11, automatic114/0 and114/1 camera4 clear withoutL1/R1, ordinaryboarding/bridge return/walking/menu and exact records/banks.",
+        "work/campaign-20261023/campaign-r13-built-camera-delta.json:265canonicalpreparedresources compared, exactly two834camera bytes and one840camera byte differ; full1842 remains exact."
+      ],
+      "source_coverage_review": {
+        "classification": "narrated_approach_gap_with_existing_native_battle",
+        "evidence": "work/campaign-20261023/remaining-gap-primary-r1/classification-review.json",
+        "scope": "Bounded source classification; historical native evidence retains its exact media identity."
+      }
+    },
+    {
+      "id": "mass_driver",
+      "title": "Mass Driver atmospheric delivery",
+      "chapters": [
+        57
+      ],
+      "status": "campaign_adapter_native_primary_and_media_passed",
+      "retail_presentation": "The 33-room campaign adapter has finite original-story, normal-combat, native Save/Continue, launch/recovery and optional-image acceptance on exact r2/r3/r5 media.",
+      "native_locators": [
+        {
+          "field_id": 617,
+          "canonical_resource_id": 1840,
+          "block_ids": [
+            14,
+            15,
+            16,
+            17,
+            18
+          ],
+          "role": "complete original Mass Driver account",
+          "bundle_sha256": "8a0d976a4f8b8efb7388affa901bc2da87752b5c70c2c23d7d091e3adc7b4f42",
+          "dialogue_sha256": "51b842e7aa7d073c8b2a8caa0ce02c441333a03e1408d7e5a3377baf0db46a5a"
+        },
+        {
+          "field_id": 615,
+          "canonical_resource_id": 1836,
+          "block_ids": [
+            30
+          ],
+          "role": "departure assignment",
+          "bundle_sha256": "aff96d477b92b0ff3af8fc2e3233d04f47661302a6e05e3d06f97e8a0cb7d0bd",
+          "dialogue_sha256": "755fc6b817c1051f7df1d1532b39b262b0a28ce46f3e0b77e43a4489bc1bec2e"
+        },
+        {
+          "field_id": 616,
+          "canonical_resource_id": 1838,
+          "block_ids": [
+            29
+          ],
+          "role": "operational plan",
+          "bundle_sha256": "1a9fc413b52d0ea0a64fe39b4e01e407b1f73f068f479644d819ad75280f9c29",
+          "dialogue_sha256": "48b02050ba6fc64328909c402d99a1662f34107ccf662b1db3cce9f266c643f9"
+        }
+      ],
+      "work_remaining": [
+        "Verify preservation in the final composed campaign candidate; earlier exact-media evidence is retained separately."
+      ],
+      "knowledge_order_constraints": [
+        "Mission succeeds and remains hopeful.",
+        "No Krelian virus disclosure to Elly/Emeralda/Citan.",
+        "Keep child Emeralda before Lighthouse growth.",
+        "Preserve protected Miang scene and later recoverable rockets."
+      ],
+      "existing_project_evidence": [
+        "modules/mass_driver",
+        "modules/definitive/mass_driver_campaign.py (adapter implemented; native acceptance separate)",
+        "docs/research/xenogears-five-pass-2026-09-16/disc2-and-revelations.md"
+      ],
+      "native_acceptance": {
+        "scope": "Finite exact-media observations; not a full-game or next-candidate certification.",
+        "evidence": "work/campaign-20261023/native-mass-driver-acceptance.json"
+      },
+      "source_coverage_review": {
+        "classification": "implemented_adapter_finite_native_evidence",
+        "evidence": "work/campaign-20261023/remaining-gap-primary-r1/classification-review.json",
+        "scope": "Bounded source classification; historical native evidence retains its exact media identity."
+      }
+    },
+    {
+      "id": "first_mutation",
+      "title": "First mutation wave and relief response",
+      "chapters": [
+        57
+      ],
+      "status": "bounded_native_full_response_and_r13_automatic_inn_views_passed",
+      "retail_presentation": "Chair account reports victory, mutation and initial response.",
+      "native_locators": [
+        {
+          "field_id": 618,
+          "canonical_resource_id": 1842,
+          "block_ids": [
+            3,
+            4,
+            5,
+            6,
+            7
+          ],
+          "role": "launch aftermath and uncertain observed cause",
+          "bundle_sha256": "5f37c668086d6f59339ffeee009e5eb4f56ef0428978130a1831323ef5f3dd44",
+          "dialogue_sha256": "47b80f142c97e2f1c4ebdd0ef6721c0c401b8757dfc473a4f7a28a44f616cb56"
+        },
+        {
+          "field_id": 673,
+          "canonical_resource_id": 1952,
+          "block_ids": [
+            25,
+            26,
+            27,
+            28,
+            29,
+            30
+          ],
+          "role": "private villain explanation",
+          "bundle_sha256": "b242f3f94a358de1f859e69844e8caf6e347723f66e636ed4794441ba40437d1",
+          "dialogue_sha256": "d02d22244e28dbd53a12992773bb1493e2b3418b60f63b697b61d07fa5b3e04a"
+        }
+      ],
+      "work_remaining": [
+        "Retest the full response on the final composed candidate; exact r13 independently passes automatic117/0 camera6 at firstentry/reentry, patient/attendant/menu/exit/Stay/Yes2739 with complete records intact and noL1/R1 input.",
+        "Retain r12 originalNo06 and genuine post-MD Save11 complete response, choices/backtracking/record preservation and2739/6731/Soylent evidence under their exact media identity.",
+        "A full final-candidate campaign remains separate from these bounded episode checks."
+      ],
+      "knowledge_order_constraints": [
+        "Observed timing does not make Taura knowingly responsible for Krelian's virus.",
+        "The later Gaetia Key event is distinct.",
+        "Keep the villain-only cause private; no cure, later successful treatment or first-response facility-location claim is imported."
+      ],
+      "existing_project_evidence": [
+        "modules/definitive/mutation_campaign.py and content/mutation_campaign.json: checked93/87 clones116/117, exact eight prior story compositions, private03CE and original273/9 handoff.",
+        "modules/definitive/tests/test_mutation_campaign.py: source/control preservation, native portrait/state-consumer checks, original door geometry and ordinary routes.",
+        "work/campaign-20261023/mutation-scene-design/source-freeze.json: focused source tests pass; exact-media native acceptance remains pending.",
+        "work/campaign-20261023/native-r11-response-failure-verification.json: fresh native postMD Save11 victory/cleanup reaches116 but director STOP restarts slot1 and locks movement; failedcandidate retained.",
+        "work/campaign-20261023/mutation-scene-design/source-freeze-r12.json: bothdirectors now FE53 then native wait/jump idle;11focusedtests pass including bothmaps/all35CEstates/fullkernel/4096decodedidle steps; newmedia native acceptance pending.",
+        "work/campaign-20261023/native-r12-mutation-compat/mutation-native-verification.json: originalNo06,89probes/86670frames, complete normal response/private/Soylent route, all choices and exact records; initialinn4fails, four8-angle matricesqualify6.",
+        "work/campaign-20261023/native-r12-post-md-response-verification.json: genuine postMD state survives the full response and original private chain into Soylent.",
+        "work/campaign-20261023/mutation-scene-design/source-freeze-r13.json: sole117entry4-to6 byte regression and12focusedtests pass; the subsequent exactr13 native receipt supplies automatic-arrival acceptance.",
+        "work/campaign-20261023/native-r13-mutation-compat/mutation-native-verification.json:25probes/51320freshSonyframes from originalNo06, normalbattle/fullcleanup, automatic114/0camera4 and117first/reentry6, patient/menu/attendant/Stay/Yes2739, exactfullrecords/banks and unchangedcard; noL1/R1."
+      ],
+      "source_coverage_review": {
+        "classification": "narrated_response_gap",
+        "evidence": "work/campaign-20261023/remaining-gap-primary-r1/classification-review.json",
+        "scope": "Bounded source classification; historical native evidence retains its exact media identity."
+      }
+    },
+    {
+      "id": "surface_soylent",
+      "title": "Surface Soylent liberation and Sufal",
+      "chapters": [
+        57
+      ],
+      "status": "campaign_adapter_native_route_passed",
+      "retail_presentation": "The 18-room adapter has finite original-story entry, normal clinic/patrol/Sufal victories, Ward Save/cold Continue and full mercy/Sophia aftermath acceptance on exact r3.",
+      "native_locators": [
+        {
+          "field_id": 621,
+          "canonical_resource_id": 1848,
+          "block_ids": [
+            0,
+            1
+          ],
+          "role": "facility identity",
+          "bundle_sha256": "8ec3039e9eb31bb7f3f6a5f48af25a06cf98e903f22ac149d7d6dc7a1129bd3d",
+          "dialogue_sha256": "28dc1344da7a9fcce433c1427768139fbafa8bb59ec972bf957eab048e5c66a6"
+        },
+        {
+          "field_id": 620,
+          "canonical_resource_id": 1846,
+          "block_ids": [
+            0,
+            1,
+            2,
+            3
+          ],
+          "role": "mutated population",
+          "bundle_sha256": "14a5a8154e12508b3080ca64d8fccebfa588beea4cf52e7f6b0ee3880fa717d4",
+          "dialogue_sha256": "7ce24a8e731c60b53198216b19cf22654f05ea578428b7c79a56b51c0f260557"
+        },
+        {
+          "field_id": 623,
+          "canonical_resource_id": 1852,
+          "block_ids": [
+            0
+          ],
+          "role": "division/merging",
+          "bundle_sha256": "89f13cc6dc639bed255c8ece26a1a3f5c7534b06aa58f9e8f3f721c34b60c83a",
+          "dialogue_sha256": "ad2f12b719035a1718df61394c4f678fb6420d8cf108b0e4bc9e794c8b1435be"
+        },
+        {
+          "field_id": 624,
+          "canonical_resource_id": 1854,
+          "block_ids": [
+            0
+          ],
+          "role": "weapon production",
+          "bundle_sha256": "de371ba4d1de2f58f34d52c57754cad6b560df1d75c8b69f8c0ed678b989384e",
+          "dialogue_sha256": "a9bc71480c8c391b71a14e1afceb02d341f237dbe2b73eab20cb893cab8a144f"
+        },
+        {
+          "field_id": 625,
+          "canonical_resource_id": 1856,
+          "block_ids": [
+            0,
+            1,
+            2
+          ],
+          "role": "promise and destruction",
+          "bundle_sha256": "b7e8c25744156e277f3a4c8b6af6f9762f26587968a2d48c3fdc9d5e1915e74a",
+          "dialogue_sha256": "e5dccfcc01ce6a17f5ed75492d73b13ac61088aa4ea5623fd0f1dff3fd852547"
+        },
+        {
+          "field_id": 626,
+          "canonical_resource_id": 1858,
+          "block_ids": [
+            0
+          ],
+          "role": "M Plan",
+          "bundle_sha256": "824dcd1acc499735912f822f02185218040e50334f42276b3955db8d1145c96e",
+          "dialogue_sha256": "2354e23fcd86ff67c3e3ee85debbf50ffcbcfd294a53a79469af02558e54b03b"
+        },
+        {
+          "field_id": 622,
+          "canonical_resource_id": 1850,
+          "block_ids": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14,
+            15,
+            16,
+            17
+          ],
+          "role": "Sufal and Elly response",
+          "bundle_sha256": "67f010f8ee89749a7f6694bfb437219ab0a635eb7f59b39c3e4de8bb6953d39c",
+          "dialogue_sha256": "10d85a57661e4175ff2dd8da3cf33f40fbe3c51519483fcbcb4b58e814a92a48"
+        },
+        {
+          "field_id": 618,
+          "canonical_resource_id": 1842,
+          "block_ids": [
+            8,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14
+          ],
+          "role": "worldwide cleanup and Nisan relief",
+          "bundle_sha256": "5f37c668086d6f59339ffeee009e5eb4f56ef0428978130a1831323ef5f3dd44",
+          "dialogue_sha256": "47b80f142c97e2f1c4ebdd0ef6721c0c401b8757dfc473a4f7a28a44f616cb56"
+        }
+      ],
+      "work_remaining": [
+        "Verify preservation in the final composed campaign candidate; earlier exact-media evidence is retained separately."
+      ],
+      "knowledge_order_constraints": [
+        "Elly offers practical aid and her own blood; preserve original moral action.",
+        "Do not export standalone flags/party bootstrap into retail campaign.",
+        "This follows first mutation and precedes Anima search."
+      ],
+      "existing_project_evidence": [
+        "modules/soylent_system",
+        "builds/current.json: soylent-v241-normal-final-20261020 (local standalone runtime passed)",
+        "docs/soylent-system-v241.md",
+        "modules/definitive/soylent_campaign.py (adapter implemented; native acceptance separate)",
+        "modules/definitive/docs/soylent-campaign.md"
+      ],
+      "native_acceptance": {
+        "scope": "Finite exact-media observations; not a full-game or next-candidate certification.",
+        "evidence": "work/campaign-20261023/native-r3-soylent/soylent-native-entry-clinic-ledger.json"
+      },
+      "source_coverage_review": {
+        "classification": "implemented_adapter_finite_native_evidence",
+        "evidence": "work/campaign-20261023/remaining-gap-primary-r1/classification-review.json",
+        "scope": "Bounded source classification; historical native evidence retains its exact media identity."
+      }
+    },
+    {
+      "id": "nisan_relief_hub",
+      "title": "Nisan refugee treatment and recovery hub",
+      "chapters": [
+        57,
+        58,
+        60
+      ],
+      "status": "adapter_native_route_save_and_arrival_camera_passed",
+      "retail_presentation": "The five-map visit has finite r5 room/portrait/departure acceptance. R7 corrects the failed r6 entrance camera and verifies original Sufal aftermath entry, worker-first care, native Save/Finished and exact fresh Continue.",
+      "native_locators": [
+        {
+          "field_id": 618,
+          "canonical_resource_id": 1842,
+          "block_ids": [
+            9,
+            10,
+            11,
+            12,
+            13,
+            14
+          ],
+          "role": "relief and refugees",
+          "bundle_sha256": "5f37c668086d6f59339ffeee009e5eb4f56ef0428978130a1831323ef5f3dd44",
+          "dialogue_sha256": "47b80f142c97e2f1c4ebdd0ef6721c0c401b8757dfc473a4f7a28a44f616cb56"
+        },
+        {
+          "field_id": 617,
+          "canonical_resource_id": 1840,
+          "block_ids": [
+            19,
+            20
+          ],
+          "role": "Elly returns during second Anima search",
+          "bundle_sha256": "8a0d976a4f8b8efb7388affa901bc2da87752b5c70c2c23d7d091e3adc7b4f42",
+          "dialogue_sha256": "51b842e7aa7d073c8b2a8caa0ce02c441333a03e1408d7e5a3377baf0db46a5a"
+        },
+        {
+          "field_id": 493,
+          "canonical_resource_id": 1592,
+          "block_ids": [
+            0,
+            1,
+            11
+          ],
+          "role": "later Elly/Margie scene",
+          "bundle_sha256": "ecd7f1b4f1782c4ce07f77804e0ebd4f78935b4d1cf1afab1e90c49cbf164eaf",
+          "dialogue_sha256": "1c539521aff506aa5bf209beba52b9942f39f6de2fe45dc99d494a1b2437b996"
+        }
+      ],
+      "work_remaining": [
+        "Verify preservation in the final composed campaign candidate; earlier exact-media evidence is retained separately."
+      ],
+      "knowledge_order_constraints": [
+        "Taura therapy improves mild cases; some cannot return fully.",
+        "People seek Elly, but she later rejects a compulsory saintly identity.",
+        "No early resolution of Fei/Elly chapter60 relationship."
+      ],
+      "existing_project_evidence": [],
+      "native_acceptance": {
+        "scope": "Finite exact-media observations; not a full-game or next-candidate certification.",
+        "evidence": "work/campaign-20261023/native-nisan-acceptance.json",
+        "postcare_save": "work/campaign-20261023/native-r6-nisan-postcare-acceptance.json",
+        "corrected_first_arrival_and_native_save_continue": "work/campaign-20261023/native-r7-nisan-acceptance.json"
+      },
+      "source_coverage_review": {
+        "classification": "implemented_adapter_finite_native_evidence",
+        "evidence": "work/campaign-20261023/remaining-gap-primary-r1/classification-review.json",
+        "scope": "Bounded source classification; historical native evidence retains its exact media identity."
+      }
+    },
+    {
+      "id": "anima_search",
+      "title": "Zephyr records and two Anima expedition briefings",
+      "chapters": [
+        58
+      ],
+      "status": "r22_Afirst_original_account_Sitefirst_second_archive_real641_save_cold_pass",
+      "latest_native_evidence": "work/campaign-20261023/native-r22-evacuation-live/Afirst-641-verification.json;2179 checks;SHA7d1eea015ac9463f52bd9319c98661b4b40ee40af8ff5e620bd9949cbad4bea8.",
+      "retail_presentation": "Two narrated searches now have bounded playable Shevat historian visits; the original native expedition preparation and both actual dungeons remain intact.",
+      "native_locators": [
+        {
+          "field_id": 618,
+          "canonical_resource_id": 1842,
+          "block_ids": [
+            15,
+            16,
+            17,
+            18,
+            19,
+            20
+          ],
+          "role": "search, records, first alignment and second expedition",
+          "bundle_sha256": "5f37c668086d6f59339ffeee009e5eb4f56ef0428978130a1831323ef5f3dd44",
+          "dialogue_sha256": "47b80f142c97e2f1c4ebdd0ef6721c0c401b8757dfc473a4f7a28a44f616cb56"
+        }
+      ],
+      "work_remaining": [
+        "Retest the exactr15 firstarchive camera/choices/CubeSave/coldContinue on the final composed candidate; verify automatic secondentry3 and full first-to-second sequence through27311 and secondarchiveâ†’641. Preserve the historical r14 failures.",
+        "Complete original dungeon puzzles, normal encounters/bosses and genuine checkpoints without replacing them with new rooms or changing normal difficulty.",
+        "Qualify and test incoming foot/Gear representation at both handoffs; retain all records and original628/641 shops/repair/Cubes, normal puzzles/battles/rewards and absent-pilot Billy/Rico alignment behavior."
+      ],
+      "knowledge_order_constraints": [
+        "Relics appear as ancient power sources; their complete Deus parts function is revealed much later.",
+        "Billy aligns first, Rico second."
+      ],
+      "existing_project_evidence": [
+        "modules/definitive/anima_campaign.py and content/anima_campaign.json: checked Disc1 scholarroom465 clone118, exact16 priorstory compositions/four existing edits, separate03C8/C9 progress and original FE CF628/641 handoffs.",
+        "modules/definitive/tests/test_anima_campaign.py: all256 lowbyte states pervisit, readorders/repeats/decline/memberreload/unsupportedentries, originalassets and live-record preservation; source/VM tests are not native UI/card/GPU acceptance.",
+        "work/campaign-20261023/anima-search-design/freeze-owned-anima-sources.json: eight reviewed integratedfiles and34 canonical focused tests verified across initial32pass/two TEMPerrors and workspace-only two-test retryPASS.",
+        "work/campaign-20261023/anima-search-design/independent-voice-review.json: original618:15â€“20 and anonymous465 scholar register reviewed; three modest refinements applied without later revelation or Hammer leak.",
+        "work/campaign-20261023/native-r14-anima1-live/archive-native-verification.json:49checkedcaptures/3cleanSonyboots/86720frames. Firstvisit records/bothorders/menus/memberreload/native628handoff/services/CubeSave/coldContinue boundedPASS; automaticcamera/choicelabelsFAIL. Native8angles/approaches qualifycamera2; two Gear-menu deltas revert on coldload and remain unclassified.",
+        "work/campaign-20261023/anima-search-design/source-freeze-r15.json:fourfilecorrection/11focusedtestsPASS, exactly2supportedcamera bytes+4A9range bytes+oneblankdialoguerow.",
+        "work/campaign-20261023/native-r15-anima1-live/first-archive-progress.json:33captures/2cleanSonyboots/47560frames. Automaticfirstcamera2/memberreload/all3visiblechoices/records/menus/native628handoff/CubeSave/coldContinue PASS; all11chars/20Gears/inventory/28chapterwords exact. Complete bothdungeonroutes/secondarchive stillpending.",
+        "work/campaign-20261023/campaign-r15-freeze-completion.json:1325tests/2skips PASS1105.197s, all34frozenhashesexact; pairedbuild/preflight/configuredboot PASS."
+      ],
+      "source_coverage_review": {
+        "classification": "narrated_clue_and_travel_gap_existing_preparation_ui",
+        "evidence": "work/campaign-20261023/remaining-gap-primary-r1/classification-review.json",
+        "scope": "Bounded source classification; historical native evidence retains its exact media identity."
+      }
+    },
+    {
+      "id": "anima_one",
+      "title": "Anima Relic 1 native dungeon",
+      "chapters": [
+        58
+      ],
+      "status": "r22_normal_Elements_and_GElements_wins_Afirst_followup641_save_cold_pass",
+      "latest_native_evidence": "Genuine634 ordinary course: foot Elements and Gear GElements defeated with all three party members alive; A-first evacuation and native641 Save/cold completed. Native receipt7d1eea015ac9463f52bd9319c98661b4b40ee40af8ff5e620bd9949cbad4bea8.",
+      "retail_presentation": "Native fuse, code terminals, elevator puzzles and Relic acquisition already exist.",
+      "native_locators": [
+        {
+          "field_id": 629,
+          "canonical_resource_id": 1864,
+          "block_ids": [
+            0,
+            1,
+            2
+          ],
+          "role": "fuse repair",
+          "bundle_sha256": "e80118c6f4b30dc4778ad77c8b3ff2ec25d54db5fe282a539c053a375d5da974",
+          "dialogue_sha256": "8f1d77b44e4f45571781f01f9b2e63b3844d03ef40e519a69b6529382bcb7c32"
+        },
+        {
+          "field_id": 630,
+          "canonical_resource_id": 1866,
+          "block_ids": [
+            0,
+            1,
+            2
+          ],
+          "role": "main terminal",
+          "bundle_sha256": "5444e7b647aa43f750761af3040fcd643f46d163708cabc8cd26354adffc8032",
+          "dialogue_sha256": "7d20612c6713b69e0f8bfd8ca227a05c9c382f7a8a803ee6ff311ba1b6f97dd4"
+        },
+        {
+          "field_id": 631,
+          "canonical_resource_id": 1868,
+          "block_ids": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5
+          ],
+          "role": "elevator locks and puzzle instructions",
+          "bundle_sha256": "73645e466ba8b43d8f92d13f9924ecebd7931040008baa48965bb623298b83ca",
+          "dialogue_sha256": "842df84d49cb42f4ab4a3fb6926052feecdcac46fe03a923a72b2c968aa2650f"
+        },
+        {
+          "field_id": 635,
+          "canonical_resource_id": 1876,
+          "block_ids": [
+            0,
+            1,
+            2
+          ],
+          "role": "number-code release",
+          "bundle_sha256": "156841c8f2b528abead065ed579761a10e08028bfc64b7c88505df5c0e134e07",
+          "dialogue_sha256": "6b5b82c8b1e1e69b26c57175e0c9bc4535bc5d5d1eaee7e6cfb0482069615f43"
+        },
+        {
+          "field_id": 638,
+          "canonical_resource_id": 1882,
+          "block_ids": [
+            2,
+            4,
+            6,
+            7,
+            9
+          ],
+          "role": "Billy alignment",
+          "bundle_sha256": "dcbb0da76cd22f311cfd830d75793bab8ec1d1157cae9af6f5b02d53c2bb1b5b",
+          "dialogue_sha256": "e51ef30121fc42b3d4fcbeee71e7592064059066d8b8add754dff244e1c12691"
+        },
+        {
+          "field_id": 628,
+          "canonical_resource_id": 1862,
+          "block_ids": [
+            0,
+            1,
+            2
+          ],
+          "role": "Elements confrontation",
+          "bundle_sha256": "d03cb680e5f30aeea237c3385b5550cc3c4858cb509dfd80a003dcada37c557c",
+          "dialogue_sha256": "97e9d9f9c4e76b2332ae9769e13d5a46239dca2be572721b1854f9a2a96215a1"
+        }
+      ],
+      "work_remaining": [
+        "Fresh final-candidate replay through both normal victories and the corrected119 assistance, original617 confrontation and second archive118/3 to genuine641 Save/cold. Historical R16 victory and its later evacuation failure remain separately recorded."
+      ],
+      "knowledge_order_constraints": [
+        "Billy becomes Omnigear pilot before second expedition.",
+        "Do not recycle these occupied native rooms for new chapter content."
+      ],
+      "existing_project_evidence": [
+        "work/campaign-20261023/native-r16-anima1-historical-live/normal-bosses-progress.json",
+        "work/campaign-20261023/native-r16-anima1-long-live/evacuation-native-failure.json",
+        "work/campaign-20261023/battle-reward-deus-review/review.md"
+      ],
+      "source_coverage_review": {
+        "classification": "existing_native_dungeon_preserve",
+        "evidence": "work/campaign-20261023/remaining-gap-primary-r1/classification-review.json",
+        "scope": "Bounded source classification; historical native evidence retains its exact media identity."
+      }
+    },
+    {
+      "id": "ramsus_nisan",
+      "title": "Ramsus attacks Nisan while party searches",
+      "chapters": [
+        58
+      ],
+      "status": "r22_Afirst_fixed_guide_portraits_both_tasks_repeats_original617_handoff641_save_cold_pass",
+      "latest_native_evidence": "A-first guide portrait1/unnamedFF, both tasks and repeats, original617/3 and second archive Site-first completed. Combined with retained historical B-first course. Receipt7d1eea015ac9463f52bd9319c98661b4b40ee40af8ff5e620bd9949cbad4bea8.",
+      "retail_presentation": "Source-qualified Elly civilian assistance on the original Nisan lower road fits between original617 narration19â€“21 and unchanged22â€“50 confrontation, after Anima1 and before Anima2.",
+      "native_locators": [
+        {
+          "field_id": 617,
+          "canonical_resource_id": 1840,
+          "block_ids": [
+            19,
+            20,
+            21,
+            22,
+            23,
+            24,
+            25,
+            26,
+            27,
+            28,
+            29,
+            30,
+            31,
+            32,
+            33,
+            34,
+            35,
+            36,
+            37,
+            38,
+            39,
+            40,
+            41,
+            42,
+            43,
+            44,
+            45,
+            46,
+            47,
+            48,
+            49,
+            50
+          ],
+          "role": "Nisan assault and Ramsus/Elly dialogue",
+          "bundle_sha256": "8a0d976a4f8b8efb7388affa901bc2da87752b5c70c2c23d7d091e3adc7b4f42",
+          "dialogue_sha256": "51b842e7aa7d073c8b2a8caa0ce02c441333a03e1408d7e5a3377baf0db46a5a"
+        }
+      ],
+      "work_remaining": [
+        "Fresh candidate B-first and A-first assistance to the single endpoints(-174,1700)/(174,1700); verify actual clearance, progress and complete control release after each.",
+        "Verify ordinary Status/Items return, premature guide repeats, actual original617 confrontation/cleanup and second archive118/3 to original641 CubeSave/cold.",
+        "The room has no ordinary reentry door, Cube or member reload. If menus retain actors, reconstruction is source/VM-only; no warp or fabricated Save alias is permitted."
+      ],
+      "knowledge_order_constraints": [
+        "Fei is away searching for the last Relic.",
+        "Ramsus' own account is partial and emotionally distorted; later origin revelation still matters."
+      ],
+      "existing_project_evidence": [
+        "work/campaign-20261023/nisan-evacuation-source/private-prototype-freeze.json:24frozenprivatefiles,12focusedtestsPASS, checkedretail/MD1840wholevariants,119/844845and03CA/CBqualifiedwithoutDisc1/worldmapedits.",
+        "work/campaign-20261023/nisan-evacuation-source/supplement-native-init-gate.json:4096actualnativepostBCbranch/healcases and6BCentry/dependency-edge traces; fullkernel/VMpreserved. Spriteconstructor/return andrenderedscene explicitlyexcluded.",
+        "work/campaign-20261023/nisan-evacuation-source/proposal.md:primaryincoming/returnchain, original19â€“50knowledge/voice, checkedlower-roadgeometry and nativeparty/healing boundaries.",
+        "work/campaign-20261023/nisan-evacuation-integration/source-freeze-nisan-evacuation.json:8canonicalfiles/49focusedchecksPASS; exactsourceasset equivalence for bothretail/MD1840variants. Rootindependent49checksPASS11.412s and4096nativeCPUcases reproduceidenticald3d970receipt; BC/renderlimitsretained.",
+        "work/campaign-20261023/native-r16-anima1-long-live/evacuation-native-failure.json",
+        "work/campaign-20261023/evacuation-endpoint-review/source-freeze-r19.json",
+        "work/campaign-20261023/evacuation-endpoint-independent-review/independent-review.json",
+        "work/campaign-20261023/evacuation-endpoint-root-review/root-tests.log"
+      ],
+      "source_coverage_review": {
+        "classification": "existing_staged_scene_optional_civilian_agency_gap",
+        "evidence": "work/campaign-20261023/remaining-gap-primary-r1/classification-review.json",
+        "scope": "Bounded source classification; historical native evidence retains its exact media identity."
+      }
+    },
+    {
+      "id": "anima_two",
+      "title": "Anima Relic 2, Rico and Hammer",
+      "chapters": [
+        58
+      ],
+      "status": "historical_r14_original_puzzles_alignment_Hammer_escape_save_cold_compatibility_pass",
+      "retail_presentation": "Native traversable dungeon and Hammer encounter already exist.",
+      "native_locators": [
+        {
+          "field_id": 641,
+          "canonical_resource_id": 1888,
+          "block_ids": [
+            0,
+            1,
+            2
+          ],
+          "role": "entrance",
+          "bundle_sha256": "5710640f32709faede7f614bc1278b7d339b98ab54647e9d625a670ae4eac0fc",
+          "dialogue_sha256": "e242705b6922cdeacb27a97031c64ee12c9be0233f61abe2cd82e8152e70f64c"
+        },
+        {
+          "field_id": 643,
+          "canonical_resource_id": 1892,
+          "block_ids": [
+            0,
+            1,
+            2
+          ],
+          "role": "three-hole puzzle",
+          "bundle_sha256": "c7c2415b43bf6f0d2714d667dff3efdfd310e1ae7afd9958c13fa09939b78d40",
+          "dialogue_sha256": "0b62584a864f14e67de9d1d578df58469bb49a8881c5ced2e9b4898220fc504f"
+        },
+        {
+          "field_id": 648,
+          "canonical_resource_id": 1902,
+          "block_ids": [
+            0,
+            1,
+            2
+          ],
+          "role": "water controls",
+          "bundle_sha256": "0adffb48d8b82f1ab9d433d7c5223612d87de80223d59396f299f9ccf4fea97f",
+          "dialogue_sha256": "df200d78e35ab22fe92ead7a67c157534a016d7820a6a6f96e3bb73685316761"
+        },
+        {
+          "field_id": 640,
+          "canonical_resource_id": 1886,
+          "block_ids": [
+            0,
+            2,
+            4,
+            6,
+            9
+          ],
+          "role": "Rico alignment",
+          "bundle_sha256": "6bf563867ca68313fd1b4461740fa26d11e318c29865bc1c63650192f52d513a",
+          "dialogue_sha256": "68d672a96d3fc4c449fdd9e56338b3e42bcd74d0cda90bf533781c3e2fc7660d"
+        },
+        {
+          "field_id": 650,
+          "canonical_resource_id": 1906,
+          "block_ids": [
+            0,
+            1,
+            2
+          ],
+          "role": "Hammer ambush",
+          "bundle_sha256": "de65c7e9a02caa1bf6de11bbc1dfc03b57bec75a95e16d737f2bc83acd9abd30",
+          "dialogue_sha256": "2c8616a9d752a214a06faf7dc663d372390219c4470f912b402b4c8cc6dc29fb"
+        },
+        {
+          "field_id": 618,
+          "canonical_resource_id": 1842,
+          "block_ids": [
+            21,
+            22,
+            23
+          ],
+          "role": "Hammer aftermath and return",
+          "bundle_sha256": "5f37c668086d6f59339ffeee009e5eb4f56ef0428978130a1831323ef5f3dd44",
+          "dialogue_sha256": "47b80f142c97e2f1c4ebdd0ef6721c0c401b8757dfc473a4f7a28a44f616cb56"
+        }
+      ],
+      "work_remaining": [
+        "Retest on final composed candidate through new second archive; historical No10 compatibility does not exercise118/3.",
+        "Rare-item Hammer kill remains unverified; original normal escape and survival/aftermath are accepted within bounded historical scope."
+      ],
+      "knowledge_order_constraints": [
+        "Rico aligns second.",
+        "Do not give Hammer an alternate survival outcome without deliberately revising later continuity."
+      ],
+      "existing_project_evidence": [
+        "work/campaign-20261023/native-r14-anima2-reboot-live/anima2-r14-native-course-verification.json",
+        "work/campaign-20261023/anima-dungeon-qa-source/anima2-native-r14-addendum.md"
+      ],
+      "source_coverage_review": {
+        "classification": "existing_native_dungeon_preserve",
+        "evidence": "work/campaign-20261023/remaining-gap-primary-r1/classification-review.json",
+        "scope": "Bounded source classification; historical native evidence retains its exact media identity."
+      }
+    },
+    {
+      "id": "cain_gaetia",
+      "title": "Cain assassination and Gaetia Key catastrophe",
+      "chapters": [
+        59,
+        60
+      ],
+      "status": "retail_private_story_preserve",
+      "retail_presentation": "Villain scenes and narrated global transformation carry indispensable hidden causality.",
+      "native_locators": [
+        {
+          "field_id": 515,
+          "canonical_resource_id": 1636,
+          "block_ids": [
+            35,
+            36,
+            37,
+            38,
+            39,
+            40
+          ],
+          "role": "Cain/Ramsus/private scene text",
+          "bundle_sha256": "f8a0dfbc987053368c7589b82cffe660e11f9cab0b1a26737b9a2249a41df3e0",
+          "dialogue_sha256": "121d9fd010c0fa183cb7de33534a122be44ea2501802a9afcdf1018aed72fbac"
+        },
+        {
+          "field_id": 617,
+          "canonical_resource_id": 1840,
+          "block_ids": [
+            51,
+            52,
+            53,
+            54,
+            55,
+            56,
+            57
+          ],
+          "role": "key, howling, Mahanon and expedition",
+          "bundle_sha256": "8a0d976a4f8b8efb7388affa901bc2da87752b5c70c2c23d7d091e3adc7b4f42",
+          "dialogue_sha256": "51b842e7aa7d073c8b2a8caa0ce02c441333a03e1408d7e5a3377baf0db46a5a"
+        }
+      ],
+      "work_remaining": [
+        "Preserve private-scene order and native outcome.",
+        "Add consequences/evacuation or tactical response from party viewpoint, not playable control over Cain's death."
+      ],
+      "knowledge_order_constraints": [
+        "Key activation follows Cain's murder and both Anima expeditions.",
+        "Do not merge with Mass Driver nanomachine launch or first mutation."
+      ],
+      "existing_project_evidence": [],
+      "source_coverage_review": {
+        "classification": "private_story_preserve_observable_aftermath_only",
+        "evidence": "work/campaign-20261023/remaining-gap-primary-r1/classification-review.json",
+        "scope": "Bounded source classification; historical native evidence retains its exact media identity."
+      }
+    },
+    {
+      "id": "mahanon_preparation",
+      "title": "Mahanon expedition, Fei/Elly decision and Nisan farewell",
+      "chapters": [
+        60
+      ],
+      "status": "retail_playable_preparation_preserved_historical_native_route_passed",
+      "retail_presentation": "Original303 already supplies playable expedition preparation, Cube/menu and player-selected cabin continuation before the intact300 romance and672 farewell.",
+      "native_locators": [
+        {
+          "field_id": 617,
+          "canonical_resource_id": 1840,
+          "block_ids": [
+            54,
+            55,
+            56,
+            57
+          ],
+          "role": "Mahanon rises and dawn expedition",
+          "bundle_sha256": "8a0d976a4f8b8efb7388affa901bc2da87752b5c70c2c23d7d091e3adc7b4f42",
+          "dialogue_sha256": "51b842e7aa7d073c8b2a8caa0ce02c441333a03e1408d7e5a3377baf0db46a5a"
+        },
+        {
+          "field_id": 300,
+          "canonical_resource_id": 1206,
+          "block_ids": [
+            0,
+            1,
+            2
+          ],
+          "role": "native quarters scene",
+          "bundle_sha256": "098365e5e98dcff3089b10f9b6fff1d9b0791a07fac977a3b8a636ff800d9390",
+          "dialogue_sha256": "29c9ce61efc7dde91ae4e355dde633fad8a551ba6f0b19cf01b79648970deb88"
+        },
+        {
+          "field_id": 493,
+          "canonical_resource_id": 1592,
+          "block_ids": [
+            0,
+            1,
+            11
+          ],
+          "role": "Elly/Margie farewell",
+          "bundle_sha256": "ecd7f1b4f1782c4ce07f77804e0ebd4f78935b4d1cf1afab1e90c49cbf164eaf",
+          "dialogue_sha256": "1c539521aff506aa5bf209beba52b9942f39f6de2fe45dc99d494a1b2437b996"
+        },
+        {
+          "field_id": 303,
+          "canonical_resource_id": 1212,
+          "block_ids": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14,
+            15,
+            16,
+            17,
+            18,
+            19,
+            20,
+            21,
+            22,
+            23,
+            24,
+            25,
+            26,
+            27
+          ],
+          "role": "original playable preparation, Cube/menu and cabin departure",
+          "bundle_sha256": "25e5d8a3d575df787dfb6742c21f5f7a415c04e1a04d9a54fea5984721009c16",
+          "dialogue_sha256": "750eb2488a492bd0c2c43e2df9cc984642c95c6b55655de5de653bff1fb75030"
+        },
+        {
+          "field_id": 672,
+          "canonical_resource_id": 1950,
+          "block_ids": [
+            0,
+            1,
+            2
+          ],
+          "role": "original Nisan farewell and departure toward652",
+          "bundle_sha256": "777a17fd8664fe0e0ab4f2607202ffb9d8462bfccd3137845b850274a8ae2f4a",
+          "dialogue_sha256": "619bd0d2955ad1f73cdb1530b2cec1fc8ffe13b921bc82881bfed064328d2815"
+        }
+      ],
+      "work_remaining": [
+        "Retest original303 movement, Cube/menu, cabin continuation and intact300/672 romance/farewell chain on the final composed candidate; historical r5 evidence is separate."
+      ],
+      "knowledge_order_constraints": [
+        "Elly stays behind initially.",
+        "Keep relationship developments here rather than pre-resolving them at Mass Driver."
+      ],
+      "existing_project_evidence": [],
+      "source_coverage_review": {
+        "classification": "existing_playable_preparation_plan_omission",
+        "evidence": "work/campaign-20261023/remaining-gap-primary-r1/classification-review.json",
+        "scope": "Bounded source classification; historical native evidence retains its exact media identity."
+      }
+    },
+    {
+      "id": "mahanon_expedition",
+      "title": "Mahanon/Eldridge exploration and Razael",
+      "chapters": [
+        60,
+        61
+      ],
+      "status": "bounded_adapter_native_route_and_framing_passed",
+      "retail_presentation": "The two-room investigation has finite r5 native preparation, Save/Continue, Deus victory, records and original capture/Golgoda/Gazel continuation acceptance; r6 actual entries 0/1/2 have visible native framing.",
+      "native_locators": [
+        {
+          "field_id": 652,
+          "canonical_resource_id": 1910,
+          "block_ids": [
+            0,
+            1,
+            2
+          ],
+          "role": "Mahanon arrival",
+          "bundle_sha256": "c5654fd4c851520d055dd6b785bead89c2e2df4b5529245ad917e383e9702f3c",
+          "dialogue_sha256": "6f74a1c5f3f11a220eee97dd914330298da65c04ac2d7154a53c1debcce87811"
+        },
+        {
+          "field_id": 653,
+          "canonical_resource_id": 1912,
+          "block_ids": [
+            0,
+            1,
+            2,
+            3,
+            4
+          ],
+          "role": "wreck assessment and native save/continue",
+          "bundle_sha256": "be8b573666c1f55d24260b7bdeacad98ac6a3351ef6a733a4a1813bedf131a72",
+          "dialogue_sha256": "fdf15f427075afd9c1e1755c6f17d42ba2761b967891e91b774a8a4142e49c59"
+        },
+        {
+          "field_id": 654,
+          "canonical_resource_id": 1914,
+          "block_ids": [
+            0,
+            1,
+            2
+          ],
+          "role": "first Deus and aftermath",
+          "bundle_sha256": "e352793fc2872d50b4dc74e2b506d1a7159ddfb300b329cdd9cb16f7c7b69c58",
+          "dialogue_sha256": "1ddfd6e47cf8dbb8f25176ce34660a84aff1554539e30dd681f8dbedd57c1ff0"
+        },
+        {
+          "field_id": 655,
+          "canonical_resource_id": 1916,
+          "block_ids": [
+            8,
+            9,
+            10,
+            18,
+            19
+          ],
+          "role": "Razael and interruption",
+          "bundle_sha256": "932582e332efadfb5becc73edc4930f550dc28c581802ab9c2fb79f36cefcc10",
+          "dialogue_sha256": "74f6cfb7d74b5b262c3978e55c991f312cf747db5728d3f9b30e711ca7df09c5"
+        },
+        {
+          "field_id": 656,
+          "canonical_resource_id": 1918,
+          "block_ids": [
+            0,
+            1,
+            2,
+            13
+          ],
+          "role": "Grahf defeat and capture",
+          "bundle_sha256": "b357c6521c7826e8a773784e6bd41714652b36682958d5ade3962b008669621c",
+          "dialogue_sha256": "1f78acb18cd75d162b8970f78a4ac6e6d870e16f1a692423e9cec0689de6b18c"
+        },
+        {
+          "field_id": 619,
+          "canonical_resource_id": 1844,
+          "block_ids": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            9,
+            10,
+            11
+          ],
+          "role": "shared story staging",
+          "bundle_sha256": "c13bb1ba7caa7918d74cfd27ff64f9ed735426d51656007ac2d98cd7e20fea43",
+          "dialogue_sha256": "99d392bcc6deba98d61e7aa25cde04ab9ae32212be39b1a493ba1a000dfe5eac"
+        }
+      ],
+      "work_remaining": [
+        "Verify preservation in the final composed campaign candidate; earlier exact-media evidence is retained separately."
+      ],
+      "knowledge_order_constraints": [
+        "First Deus encounter precedes complete origin exposition.",
+        "Razael investigation is interrupted; no prior full Deus mastery."
+      ],
+      "existing_project_evidence": [
+        "modules/definitive/mahanon_campaign.py: bounded original653/655 investigation adapter",
+        "modules/definitive/docs/mahanon-campaign.md: preservation contract, authored scope and pending native acceptance"
+      ],
+      "native_acceptance": {
+        "scope": "Finite exact-media observations; not a full-game or next-candidate certification.",
+        "evidence": "work/campaign-20261023/native-r5-mahanon-live/mahanon-native-verification.json",
+        "framing": "work/campaign-20261023/native-r6-mahanon-live/mahanon-framing-native-verification.json",
+        "limits": "Native field 655 Save is disabled without a Cube. Only field 653 Save/Continue is established; power-first reading retains non-native case coverage."
+      },
+      "source_coverage_review": {
+        "classification": "implemented_adapter_finite_native_evidence",
+        "evidence": "work/campaign-20261023/remaining-gap-primary-r1/classification-review.json",
+        "scope": "Bounded source classification; historical native evidence retains its exact media identity."
+      }
+    },
+    {
+      "id": "golgoda_rescue",
+      "title": "Elly reaches Golgoda and is captured",
+      "chapters": [
+        62
+      ],
+      "status": "historical_r17_normal_Deus_departure_rescue_capture_save_cold_pass_source_preserved",
+      "retail_presentation": "Chair decision plus native rescue/capture staging, including the original confrontation.",
+      "native_locators": [
+        {
+          "field_id": 617,
+          "canonical_resource_id": 1840,
+          "block_ids": [
+            58,
+            59,
+            60,
+            61,
+            62,
+            63,
+            64,
+            65,
+            66,
+            67,
+            68,
+            69,
+            70,
+            71,
+            72,
+            73,
+            74,
+            75,
+            76,
+            77,
+            78,
+            79,
+            80,
+            81,
+            82,
+            83,
+            84
+          ],
+          "role": "Elly chooses rescue",
+          "bundle_sha256": "8a0d976a4f8b8efb7388affa901bc2da87752b5c70c2c23d7d091e3adc7b4f42",
+          "dialogue_sha256": "51b842e7aa7d073c8b2a8caa0ce02c441333a03e1408d7e5a3377baf0db46a5a"
+        },
+        {
+          "field_id": 619,
+          "canonical_resource_id": 1844,
+          "block_ids": [
+            31,
+            32,
+            33,
+            34,
+            35,
+            36,
+            37,
+            38,
+            39,
+            40,
+            41,
+            42,
+            43,
+            44,
+            45,
+            46,
+            47,
+            48,
+            49,
+            50,
+            51,
+            52,
+            53
+          ],
+          "role": "Golgoda trap, fight condition and capture",
+          "bundle_sha256": "c13bb1ba7caa7918d74cfd27ff64f9ed735426d51656007ac2d98cd7e20fea43",
+          "dialogue_sha256": "99d392bcc6deba98d61e7aa25cde04ab9ae32212be39b1a493ba1a000dfe5eac"
+        },
+        {
+          "field_id": 493,
+          "canonical_resource_id": 1592,
+          "block_ids": [
+            0,
+            1,
+            11
+          ],
+          "role": "private transmission before Elly departure",
+          "bundle_sha256": "ecd7f1b4f1782c4ce07f77804e0ebd4f78935b4d1cf1afab1e90c49cbf164eaf",
+          "dialogue_sha256": "1c539521aff506aa5bf209beba52b9942f39f6de2fe45dc99d494a1b2437b996"
+        },
+        {
+          "field_id": 657,
+          "canonical_resource_id": 1920,
+          "block_ids": [],
+          "role": "native scripted Gear flyover into619/3",
+          "bundle_sha256": "08c19244043ba67805c3937602d2de8bb88265c64fae7125ca97b696c3e5d0d4",
+          "dialogue_sha256": "687380bc4cdac998c23e03849077c84f556eeecb2b7c1b65d50b513e4ffd265a"
+        }
+      ],
+      "work_remaining": [
+        "Historical R17 bounds pass: automatic120 arrival, Elly walking, menu/Save-disabled, repeated Not yet/Yes, original657/619 rescue/capture, genuine619 Save and fresh Sony619/6 Continue; all11characters/20Gears/300inventorybytes/32chapterwords exactly preserved.",
+        "Regress the dock and original continuation on the final composed candidate; historical R17 does not establish latest-media or complete-game acceptance."
+      ],
+      "knowledge_order_constraints": [
+        "Elly knows it is a trap and acts for Fei/friends.",
+        "Preserve her rejection of compulsory holy-woman role.",
+        "Krelian takes Elly; the party survives."
+      ],
+      "existing_project_evidence": [
+        "modules/definitive/golgoda_departure.py",
+        "modules/definitive/docs/golgoda-departure.md",
+        "work/campaign-20261023/golgoda-departure-design/private-prototype-freeze.json",
+        "work/campaign-20261023/golgoda-departure-integration/canonical-byte-equivalence.json",
+        "work/campaign-20261023/native-r17-golgoda-course-progress.json"
+      ],
+      "source_coverage_review": {
+        "classification": "existing_native_story_and_battle_travel_agency_gap",
+        "evidence": "work/campaign-20261023/remaining-gap-primary-r1/classification-review.json",
+        "scope": "Bounded source classification; historical native evidence retains its exact media identity."
+      }
+    },
+    {
+      "id": "merkava_search",
+      "title": "Wiseman confrontation and two-week search",
+      "chapters": [
+        63
+      ],
+      "status": "historical_r20_both_report_orders_portraits_menus_declines_and_original108_pass_source_preserved",
+      "retail_presentation": "Native staged Wiseman confrontation is followed by narrated two-week search41 and native Elements meeting42..47; search agency is the actual remaining gap.",
+      "native_locators": [
+        {
+          "field_id": 618,
+          "canonical_resource_id": 1842,
+          "block_ids": [
+            24,
+            25,
+            26,
+            27,
+            28,
+            29,
+            30,
+            31,
+            32,
+            33,
+            34,
+            35,
+            36,
+            37,
+            38,
+            39,
+            40,
+            41
+          ],
+          "role": "Wiseman and search",
+          "bundle_sha256": "5f37c668086d6f59339ffeee009e5eb4f56ef0428978130a1831323ef5f3dd44",
+          "dialogue_sha256": "47b80f142c97e2f1c4ebdd0ef6721c0c401b8757dfc473a4f7a28a44f616cb56"
+        },
+        {
+          "field_id": 618,
+          "canonical_resource_id": 1842,
+          "block_ids": [
+            42,
+            43,
+            44,
+            45,
+            46,
+            47
+          ],
+          "role": "Elements encountered on approach",
+          "bundle_sha256": "5f37c668086d6f59339ffeee009e5eb4f56ef0428978130a1831323ef5f3dd44",
+          "dialogue_sha256": "47b80f142c97e2f1c4ebdd0ef6721c0c401b8757dfc473a4f7a28a44f616cb56"
+        }
+      ],
+      "work_remaining": [
+        "Historical R17 observes automatic121 arrival, walking, File Save-disabled, Sigurd-first report, first Not yet and Yes through original Elements to108; complete records exact across27 compared scenes.",
+        "Correct and verify actual Sigurd portrait failure: FC15 report/choices overwrite NPC12 portrait. The source correction remains under review; no final presentation acceptance.",
+        "Qualify operator-first, repeated Not yet and physical-door departure on the latest candidate. The attempted second Not yet selected Yes; the separate reverse-order follow-up remains pending at this receipt.",
+        "The authored bridge covers the final report/departure, not two weeks of reconstructed travel."
+      ],
+      "knowledge_order_constraints": [
+        "Fei has lost Elly after Golgoda.",
+        "Do not reveal Ramsus' final origin before native later presentation."
+      ],
+      "existing_project_evidence": [
+        "modules/definitive/merkava_search.py",
+        "modules/definitive/docs/merkava-search.md",
+        "work/campaign-20261023/merkava-search-design/canonical-byte-equivalence.json",
+        "work/campaign-20261023/merkava-search-independent-review/independent-review.json",
+        "work/campaign-20261023/native-r17-golgoda-course-progress.json"
+      ],
+      "source_coverage_review": {
+        "classification": "existing_wiseman_scene_narrated_search_gap",
+        "evidence": "work/campaign-20261023/remaining-gap-primary-r1/classification-review.json",
+        "scope": "Bounded source classification; historical native evidence retains its exact media identity."
+      }
+    },
+    {
+      "id": "first_merkava",
+      "title": "First Merkava infiltration and Ramsus/Miang",
+      "chapters": [
+        63,
+        64
+      ],
+      "status": "bounded_native_course_bosses_saves_and_optional_repair_passed",
+      "retail_presentation": "Approach through regenerating weapons is narrated; native core confrontations exist. Later final-dungeon traversal is a separate phase.",
+      "native_locators": [
+        {
+          "field_id": 618,
+          "canonical_resource_id": 1842,
+          "block_ids": [
+            48
+          ],
+          "role": "regenerating-defense infiltration",
+          "bundle_sha256": "5f37c668086d6f59339ffeee009e5eb4f56ef0428978130a1831323ef5f3dd44",
+          "dialogue_sha256": "47b80f142c97e2f1c4ebdd0ef6721c0c401b8757dfc473a4f7a28a44f616cb56"
+        },
+        {
+          "field_id": 710,
+          "canonical_resource_id": 2026,
+          "block_ids": [
+            0,
+            1,
+            2,
+            3,
+            4
+          ],
+          "role": "Ramsus encounter",
+          "bundle_sha256": "f8e1a7ecfa74b9cb7f22371f5f376d6c362d857651cee3e2ce4e7462b716f811",
+          "dialogue_sha256": "ecdf42c4465a0f9b6233377702ce2c3e3d0efbcdc55fc237f380e63166265f9a"
+        },
+        {
+          "field_id": 711,
+          "canonical_resource_id": 2028,
+          "block_ids": [
+            0,
+            1,
+            2
+          ],
+          "role": "origin revelation entry",
+          "bundle_sha256": "6db102d002ad0f458c7d9f802820fa8167e170acaa4423591efaa228cfdbb770",
+          "dialogue_sha256": "b737bed71616c7e252262d73b842c4a0d1e45c3244aa213342c8b9e2618171c1"
+        },
+        {
+          "field_id": 713,
+          "canonical_resource_id": 2032,
+          "block_ids": [
+            0,
+            1,
+            2,
+            3,
+            4
+          ],
+          "role": "Miang/Ramsus confrontation",
+          "bundle_sha256": "c7a2f7d981bcdc9db532d60ba1633016be0efb40e297e05f372976fc70ced072",
+          "dialogue_sha256": "14b28cc5e23e40e6c5c49121558852c0de7e0a2e00ac266048a1f90b71e14641"
+        },
+        {
+          "field_id": 712,
+          "canonical_resource_id": 2030,
+          "block_ids": [
+            3,
+            4,
+            13,
+            15,
+            32,
+            33
+          ],
+          "role": "Anima absorption",
+          "bundle_sha256": "74e3cc8fd43c4a8adc1b95a69349032646962131dfe1c0f2505456fb3e69995d",
+          "dialogue_sha256": "0c43ae7c4ee43fc0f8fd3d499097a1223186e87ec1df6ebdc0dfc92e409bc33a"
+        },
+        {
+          "field_id": 714,
+          "canonical_resource_id": 2034,
+          "block_ids": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            12,
+            17,
+            19
+          ],
+          "role": "Miang/Elly revelation",
+          "bundle_sha256": "7c0576df7a3a6ec34d8c266a3fe7d24d5b9c967ace57515d4a0b4fa7792eb971",
+          "dialogue_sha256": "4df5b6a29e901d65b9ae9a8f6f9b0acc1743ed601a641c892989007753e7410a"
+        }
+      ],
+      "work_remaining": [
+        "Retest the configured course, both Cube saves, normal bosses, aftermath and separately accepted historicalr13 optional repair94/gallery112 on the final composed candidate.",
+        "Retain exact two trailing Gear-byte cold-load differences and the original tactical-loss record; do not claim fullGearbyte equality or a full-film visualinspection.",
+        "Final-candidate fullcampaign regression remains separate from historicalr9 bounded route proofs."
+      ],
+      "knowledge_order_constraints": [
+        "Ramsus origin, Miang transmission and humans-as-Deus-parts are later revelations.",
+        "Normal Elly and Miang speaking through Elly are distinct voices."
+      ],
+      "existing_project_evidence": [
+        "modules/definitive/merkava_campaign.py: checked retail703–708 clones use reserved108–113 and private03D0/03D2/03D4; the original final dungeon remains separate.",
+        "modules/definitive/tests/test_merkava_campaign.py: source identity, complete operand remapping, physical transitions, preparation/save contexts, camera guards and protected original outcomes.",
+        "work/campaign-20261023/native-r7-merkava-live/native-bridge-staging-proof.json: bounded native model initialization and lift-state isolation; no GPU or complete-course acceptance.",
+        "work/campaign-merkava-research-20261023/native-route-guide.md: source-derived ordinary traversal and authentic No13 entry; corrected18 gate interaction invokes19 scripted controller.",
+        "work/campaign-20261023/native-r9-merkava-live/merkava-r9-native-course-verification.json:53 assertions/31 hashed captures, original No13 entry, normal combat, full configured course and both Cube card-only Continues; bosses and optional repair separate.",
+        "Original618 blocks41–47 and private673/2 scenes remain in order; only the retrospective48 call becomes a brief original-fact hazard statement before the new approach.",
+        "work/campaign-20261023/native-r9-merkava-live/merkava-r9-native-boss-aftermath-verification.json:55assertions/31captures; normal30000/25000HP bosses, original aftermath6185, nativeSave/coldContinue61813. Fullcharacters/inventory/chapterbanksexact; two trailingGearbytes0-to2 recorded, firstA0ofallGears exact.",
+        "work/campaign-20261023/native-r13-merkava-optional/native-optional-merkava-acceptance.json:29captures, genuine108CubeSave/coldContinue,5normalencounters, gallery112/native-lifts/repair94/reentry/repeat. All20Gears nativeHP/fuelmax, only12byteschangefirstrepair/zeroonrepeat; gold/characters/weights/inventory/protectedbanks exact. Earlierloss andhostabort retained separately."
+      ],
+      "source_coverage_review": {
+        "classification": "implemented_bounded_adapter_acceptance_pending",
+        "evidence": "work/campaign-20261023/remaining-gap-primary-r1/classification-review.json",
+        "scope": "Bounded source classification; historical native evidence retains its exact media identity."
+      }
+    },
+    {
+      "id": "devastation_retreat",
+      "title": "Merkava devastation, council and civilian refuge",
+      "chapters": [
+        64,
+        65
+      ],
+      "status": "r21_fixed_resident_repeats_all6orders_menus_and_original698_pass_r20_firststory_boss_route_retained",
+      "retail_presentation": "Complete618/5 account49..80 includes devastation, Fei retrieval/carbonite decision and the council/history; original698 then stages Dan/Midori and carbonite.",
+      "native_locators": [
+        {
+          "field_id": 618,
+          "canonical_resource_id": 1842,
+          "block_ids": [
+            49,
+            50,
+            51,
+            52,
+            53,
+            54,
+            55,
+            56,
+            57,
+            58,
+            59,
+            60,
+            61,
+            62,
+            63,
+            64,
+            65,
+            66,
+            67,
+            68,
+            69,
+            70,
+            71,
+            72,
+            73,
+            74,
+            75,
+            76,
+            77,
+            78,
+            79,
+            80
+          ],
+          "role": "Complete devastation/retrieval account and council/history, before the new refuge check",
+          "bundle_sha256": "5f37c668086d6f59339ffeee009e5eb4f56ef0428978130a1831323ef5f3dd44",
+          "dialogue_sha256": "47b80f142c97e2f1c4ebdd0ef6721c0c401b8757dfc473a4f7a28a44f616cb56"
+        },
+        {
+          "field_id": 696,
+          "canonical_resource_id": 1998,
+          "block_ids": [
+            0
+          ],
+          "role": "Adjacent Snowfield passage only; do not cite it as native retrieval gameplay.",
+          "bundle_sha256": "83286c1768f533e09d00acfec5ae81a69de754c44a113b533c474b7b157761e5",
+          "dialogue_sha256": "1537e114894f054bbe911dd6f1d5e22c52ec25e12c6795cd17e46fb6a1a1218e"
+        },
+        {
+          "field_id": 698,
+          "canonical_resource_id": 2002,
+          "block_ids": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14,
+            15,
+            16,
+            17
+          ],
+          "role": "actual native carbonite/Dan/Midori scene reached from618/5",
+          "bundle_sha256": "289be612ec0ffb309c1da7226b3830eb527bd00d19dbc6b3faaff0fc9b010503",
+          "dialogue_sha256": "4d468738d01f9f90616b6fff0073d8f9b63a599c7c4461f162a9b115617511f7"
+        }
+      ],
+      "work_remaining": [
+        "R19 earned cold13 boundedPASS: complete49..80/council/movie6, own native E7F cleanup, automatic122 Citan-only camera4/arrival, walking, all6 NPC orders, menu views/Save-disabled,3 Not yet/Yes and unchanged698/0. All11characters/20Gears/inventory/32chapterwords exact across49 snapshots;350 checks/48 captures, independently rerun.",
+        "Independently qualify original first-story618/5 after a genuine preboss course on the latest candidate. Capture actual B64/child21EE return/B67 cleanup/B82; the earned E7F course does not certify that incoming route.",
+        "Retain the single choice-panel capture discrepancy and final-composition regression limits in the native receipt; no persistent rendering bug or unobserved menu action is inferred.",
+        "The refuge covers the present-time civilian check after the council; original Fei retrieval remains narrated."
+      ],
+      "knowledge_order_constraints": [
+        "Public devastation follows Miang/Elly transformation.",
+        "Fei is missing, then unconscious, before carbonite and Id's escape.",
+        "The complete original49..80 and cleanup precede Citan entering the refuge; Fei has already been recovered and placed into carbonite.",
+        "No awake Fei actor, new cure, guaranteed safety or early secret is added."
+      ],
+      "existing_project_evidence": [
+        "modules/definitive/refuge_response.py",
+        "modules/definitive/docs/refuge-response.md",
+        "work/campaign-20261023/devastation-response-design/private-prototype-freeze.json",
+        "work/campaign-20261023/devastation-response-design/root-reviewed-tests.log",
+        "work/campaign-20261023/refuge-native-qa-plan/cold13-private-freeze.json",
+        "work/campaign-20261023/refuge-cold13-root-review/root-tests.log",
+        "work/campaign-20261023/native-r19-refuge-live/earned-cold13-refuge-native-verification.json"
+      ],
+      "source_coverage_review": {
+        "classification": "post_council_refuge_response_retrieval_narration_preserved",
+        "evidence": "work/campaign-20261023/devastation-response-design/source-review.json",
+        "scope": "Source/control and bounded CPU proof plus earned-cold13 R19 native loading/cleanup/camera/walking/NPC/menu/departure PASS. First-story B82 and latest-composition acceptance remain pending. Private07FF fixture scope was homogeneous low11bits; actual native fullframeword F7FF retains upper F000; strong canonical tests independently qualify literal character-bit consumers."
+      }
+    },
+    {
+      "id": "feis_identity",
+      "title": "Shevat testimony, Lacan history and Fei childhood",
+      "chapters": [
+        65
+      ],
+      "status": "retail_story_revelation_preserve_with_optional_agency_planned",
+      "retail_presentation": "Native long testimony/flashback sequence; exposition is not automatically a missing combat dungeon.",
+      "native_locators": [
+        {
+          "field_id": 618,
+          "canonical_resource_id": 1842,
+          "block_ids": [
+            55,
+            56,
+            57,
+            58,
+            59,
+            60,
+            61,
+            62,
+            63,
+            64,
+            65,
+            66,
+            67,
+            68,
+            69,
+            70,
+            71,
+            72,
+            73,
+            74,
+            75,
+            76,
+            77,
+            78,
+            79,
+            80,
+            81,
+            82
+          ],
+          "role": "Shevat confession and pursuit",
+          "bundle_sha256": "5f37c668086d6f59339ffeee009e5eb4f56ef0428978130a1831323ef5f3dd44",
+          "dialogue_sha256": "47b80f142c97e2f1c4ebdd0ef6721c0c401b8757dfc473a4f7a28a44f616cb56"
+        },
+        {
+          "field_id": 658,
+          "canonical_resource_id": 1922,
+          "block_ids": [
+            0,
+            1,
+            2,
+            3,
+            4
+          ],
+          "role": "Id/Fei memory framing",
+          "bundle_sha256": "4b63825a8f72e97121e96977ff3f971255ca80a05fa9731638e0341b53a3ef09",
+          "dialogue_sha256": "b46684e3c1633eecc33d39bfc00bd23624b2c1597ba9d2707a87ff93aac569f3"
+        },
+        {
+          "field_id": 662,
+          "canonical_resource_id": 1930,
+          "block_ids": [
+            0,
+            1,
+            2,
+            3,
+            4
+          ],
+          "role": "childhood framing",
+          "bundle_sha256": "7d177e7fcd195d3aa234d08d09e3b3e8fb3ceaebe2481b423a7f9c9d04ad8718",
+          "dialogue_sha256": "959b9255314197c1c4a0e83a108d3a6b0f02b7cf796c9d01813a43bb7f60605f"
+        },
+        {
+          "field_id": 663,
+          "canonical_resource_id": 1932,
+          "block_ids": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            10
+          ],
+          "role": "experiments",
+          "bundle_sha256": "ecde13ea6250141796920bf0f381fc026e044c02f7e3c87d11c84d83102f1296",
+          "dialogue_sha256": "a40e5272166a37a005787c02b6585fdeaec3e03e7721c35eb0a097fd5e1f0d09"
+        },
+        {
+          "field_id": 664,
+          "canonical_resource_id": 1934,
+          "block_ids": [
+            0,
+            1,
+            2,
+            3,
+            4
+          ],
+          "role": "Karen and Grahf context",
+          "bundle_sha256": "7cde1956f5f38e7cb9fb3ce7e9305d40fae5abb90c8b4dffc85987d124b2bd81",
+          "dialogue_sha256": "240bdffe99a0664533e4040d40b05b446f4a86cbe294228d090cbefdee249def"
+        },
+        {
+          "field_id": 665,
+          "canonical_resource_id": 1936,
+          "block_ids": [
+            0,
+            1,
+            2,
+            3,
+            4
+          ],
+          "role": "coward room",
+          "bundle_sha256": "6f8f723ce54bd6dc09aec83f322542489363fb34c45c1c8600e7860ed732ba40",
+          "dialogue_sha256": "28f7b364fbf75c1a4b73b94da90cf6ab357e0113f86b0248dba12035624fd703"
+        },
+        {
+          "field_id": 666,
+          "canonical_resource_id": 1938,
+          "block_ids": [
+            0,
+            1,
+            2,
+            3,
+            4
+          ],
+          "role": "integration and return",
+          "bundle_sha256": "337e01be608b3d68307687af34ad16497d280ddd6ee96e9c100c5599d05e5bfa",
+          "dialogue_sha256": "d51ca0756f4e15da0104f81c07ba04c055e15e0184e48bc7a103519b00cc1580"
+        }
+      ],
+      "work_remaining": [
+        "Preserve native revelations, memory ordering, viewpoints and noncombat stakes.",
+        "Any interactive memory traversal must be clearly original adaptation, keep irreversible past events and not introduce invented official plans.",
+        "Audit text controls/camera timing and avoid making sensitive childhood scenes combat puzzles."
+      ],
+      "knowledge_order_constraints": [
+        "Grahf/Lacan, Karen/Miang and Fei/Id/coward distinctions unfold here.",
+        "Historical dates do not permit those answers in earlier party dialogue."
+      ],
+      "existing_project_evidence": [],
+      "source_coverage_review": {
+        "classification": "existing_story_and_memory_chain_preserve",
+        "evidence": "work/campaign-20261023/remaining-gap-primary-r1/classification-review.json",
+        "scope": "Bounded source classification; historical native evidence retains its exact media identity."
+      }
+    },
+    {
+      "id": "wave_existence",
+      "title": "Contact, Wave Existence and Xenogears",
+      "chapters": [
+        66,
+        67
+      ],
+      "status": "retail_story_battle_preserve",
+      "retail_presentation": "Native Point of Sephirot/Wave scenes and Grahf resolution.",
+      "native_locators": [
+        {
+          "field_id": 659,
+          "canonical_resource_id": 1924,
+          "block_ids": [
+            0,
+            1,
+            2,
+            3
+          ],
+          "role": "party arrives at Sephirot",
+          "bundle_sha256": "7ad796d7804e0e9f17a648ec9c58fcb6d1dcfb26be4610899949f9ef713d7b0e",
+          "dialogue_sha256": "b961f830d28d552ec815a59ccc9fc58df6874f2e4b29ee8041bfe34f863b605f"
+        },
+        {
+          "field_id": 668,
+          "canonical_resource_id": 1942,
+          "block_ids": [
+            0,
+            1,
+            2,
+            3,
+            4
+          ],
+          "role": "Wave encounter",
+          "bundle_sha256": "3a13182169d6e220ebfff9fe8f017c837a6cdf37f04f6a03e7cf505dba3c1472",
+          "dialogue_sha256": "e53f25b3e5c42ef6842db35f9fcae06327098724d658457a74bbdd0e7641f0f1"
+        },
+        {
+          "field_id": 666,
+          "canonical_resource_id": 1938,
+          "block_ids": [
+            0,
+            1,
+            2,
+            3,
+            4
+          ],
+          "role": "integration frame",
+          "bundle_sha256": "337e01be608b3d68307687af34ad16497d280ddd6ee96e9c100c5599d05e5bfa",
+          "dialogue_sha256": "d51ca0756f4e15da0104f81c07ba04c055e15e0184e48bc7a103519b00cc1580"
+        },
+        {
+          "field_id": 669,
+          "canonical_resource_id": 1944,
+          "block_ids": [
+            3,
+            4,
+            43
+          ],
+          "role": "Kadomony return/recollection",
+          "bundle_sha256": "e274f696a51ccca6a15bf8cce7e056b88b9e66f9edc160b1313481108e59dcdc",
+          "dialogue_sha256": "a0da44743c7c4b4766e8bfda4c14ba03671df04bf2ca7e39862866e80510a5af"
+        },
+        {
+          "field_id": 660,
+          "canonical_resource_id": 1926,
+          "block_ids": [],
+          "role": "native Id/memory and battle-chain bridge; script has unknown handler warning",
+          "bundle_sha256": "dd9bb9167c4494f0a24f18929b0c6a69c738f0e5e43f1ef5b4d4ab128990ec3d",
+          "dialogue_sha256": "d14e0ab13285c5dbe1aa04d573a3630b356797794ff59da7abe0609401f593d7"
+        },
+        {
+          "field_id": 661,
+          "canonical_resource_id": 1928,
+          "block_ids": [],
+          "role": "native continuation back to660; partial checked graph",
+          "bundle_sha256": "af5ed157afa7ea54a6317f5cd558434df9a9551179bd2a2d39699143beea4b1a",
+          "dialogue_sha256": "5885d7078133a4a8c526a04d2ffcb2759e2b54baa169436efe6ebd0b7385f826"
+        }
+      ],
+      "work_remaining": [
+        "Keep original metaphysical explanation, Grahf/Khan resolution and Xenogears transformation.",
+        "Add traversal only where it preserves the episode's pace and knowledge boundaries; no extra lore answers invented as fact."
+      ],
+      "knowledge_order_constraints": [
+        "Contact/Antitype/Zohar account belongs after Fei integration.",
+        "Kadomony explanation follows these discoveries."
+      ],
+      "existing_project_evidence": [],
+      "source_coverage_review": {
+        "classification": "existing_story_and_native_battles_preserve",
+        "evidence": "work/campaign-20261023/remaining-gap-primary-r1/classification-review.json",
+        "scope": "Bounded source classification; historical native evidence retains its exact media identity."
+      }
+    },
+    {
+      "id": "assault_preparation",
+      "title": "Final coalition plan, rocket recovery and angel screening",
+      "chapters": [
+        67
+      ],
+      "status": "r22_normal_formation_camera_story_save_cold_pass_console_repair_and_screening_native_pending",
+      "latest_native_evidence": "R22 native541 checks/42captures: all three Shellbelles defeated normally; automatic124 camera4 and menu pass; original294/618/7/290/7 secondary explosion to687 Save/fresh Sony Continue pass. Console still gray in four cardinal views. Receipt2c5b59cc6cdb75678453c7965d787c65c44879083f15a1190c71562b60f4f5e5. Reviewed geometry and separately gated screening require new-media acceptance.",
+      "retail_presentation": "Native briefing gives precise tactical plan; narrated assault surrounds late combat.",
+      "native_locators": [
+        {
+          "field_id": 294,
+          "canonical_resource_id": 1194,
+          "block_ids": [
+            18,
+            19,
+            20,
+            21,
+            22,
+            23,
+            24,
+            25,
+            26,
+            27,
+            28,
+            29,
+            30,
+            31,
+            32,
+            33,
+            34,
+            35,
+            36,
+            37,
+            38,
+            39,
+            40,
+            41,
+            42,
+            43,
+            44,
+            45,
+            46,
+            47,
+            48,
+            49,
+            50,
+            51,
+            52,
+            53,
+            54,
+            55,
+            56,
+            57,
+            58,
+            59,
+            60,
+            61,
+            62,
+            63
+          ],
+          "role": "coalition, disassemblers, barriers and plan",
+          "bundle_sha256": "84749ea5f2df9de587b8a1c8f4426299e7372cb24bb1d961fe9e4172684c8e8c",
+          "dialogue_sha256": "cbe2d9bfc9a433d284415993397b12c3a76679bc56f9ba2e2d12c7d03d77625a"
+        },
+        {
+          "field_id": 618,
+          "canonical_resource_id": 1842,
+          "block_ids": [
+            83,
+            84,
+            85
+          ],
+          "role": "assault, Deus final form and return",
+          "bundle_sha256": "5f37c668086d6f59339ffeee009e5eb4f56ef0428978130a1831323ef5f3dd44",
+          "dialogue_sha256": "47b80f142c97e2f1c4ebdd0ef6721c0c401b8757dfc473a4f7a28a44f616cb56"
+        },
+        {
+          "field_id": 290,
+          "canonical_resource_id": 1186,
+          "block_ids": [],
+          "role": "original postassault290/7 handoff; checked graph remains partial",
+          "bundle_sha256": "ec2a4cc8e8f056b4344c552493b9f2f6de6323558a330ec08ecdb1a9520b7ec2",
+          "dialogue_sha256": "184a8ca263941dee8326bcdc0d92e23fcdf7143ca94cd0bebda535615d2aaced"
+        }
+      ],
+      "work_remaining": [
+        "Build a new immutable candidate and traverse authentic669\u2192123/124 recovery\u2192unchanged294/618/7 using ordinary controls and genuine earned cards.",
+        "Verify automatic cameras, visible complete rockets/console, ordinary floor/colliders and reciprocal doors, all choices/repeats, menus/Saveoff, real random encounter and escape/battle return.",
+        "Qualify incoming held Bart/Citan balance at GP014A; original403F1 encounter is originally accessible later, without claiming recovered developer placement.",
+        "Verify unchanged coalition timing, complete original movies, native Gear upgrades/availability/roster and surrounding real Save/cold continuation.",
+        "The two-room recovery covers rocket salvage before the briefing; original angel screening/assault narration remains a separate agency gap."
+      ],
+      "knowledge_order_constraints": [
+        "Taura disassembler upgrades require Xenogears data, so cannot be given at early Mass Driver.",
+        "Mass Driver rockets survive for retrieval (294 block51).",
+        "Two barriers and limited firing window remain original tactical logic."
+      ],
+      "existing_project_evidence": [
+        "modules/definitive/docs/assault-preparation.md",
+        "work/campaign-20261023/assault-independent-review/independent-review.json"
+      ],
+      "source_coverage_review": {
+        "classification": "existing_staged_coalition_plan_narrated_operation_gap",
+        "evidence": "work/campaign-20261023/remaining-gap-primary-r1/classification-review.json",
+        "scope": "Bounded source classification; historical native evidence retains its exact media identity."
+      }
+    },
+    {
+      "id": "snowfield_hub",
+      "title": "Snowfield Hideout, services, refugees and final preparation",
+      "chapters": [
+        67
+      ],
+      "status": "r22_original687_genuine_Save_cold_pass_full_optional_hub_audit_pending",
+      "latest_native_evidence": "Native687 reached after the original failed assault, actual Cube Save and fresh Continue pass. All11characters/inventory/32chapterwords exact; only Gear12+A2 and13+A1 trailing bytes reset2to0. Full optional hub remains outside this bounded course.",
+      "retail_presentation": "Existing visitable late hub has shops/rest, NPCs, prison, command, optional closure and swordsmith access.",
+      "native_locators": [
+        {
+          "field_id": 685,
+          "canonical_resource_id": 1976,
+          "block_ids": [
+            0,
+            1,
+            2
+          ],
+          "role": "Chu-Chu room",
+          "bundle_sha256": "b16fb679b60d38996aec4b19548572712eca6425c4ccd4c40c18cb2b55bf8098",
+          "dialogue_sha256": "b437e8915bc73aa1f72d5132a3ccc92d53000a51ff46c0000b258ffec802fabd"
+        },
+        {
+          "field_id": 686,
+          "canonical_resource_id": 1978,
+          "block_ids": [
+            0,
+            1,
+            2,
+            16
+          ],
+          "role": "command center",
+          "bundle_sha256": "da9e9909a95bb89aab19caad47b71a9130cca296665849714f72a799a9e9685d",
+          "dialogue_sha256": "7bd0a9537ac6717f7c59faa88c7d4e548a45c930ee20be03d68cf1ac2a8b7041"
+        },
+        {
+          "field_id": 687,
+          "canonical_resource_id": 1980,
+          "block_ids": [
+            0
+          ],
+          "role": "rest",
+          "bundle_sha256": "118d04af7a76adf7df2906fddbca822ce67c696efe9c2d3186b194f44ba76d86",
+          "dialogue_sha256": "01a2cb88f1cef37c0cbac5d29173e62cb16345e089b22e9ca82540dd8ec6ca90"
+        },
+        {
+          "field_id": 695,
+          "canonical_resource_id": 1996,
+          "block_ids": [
+            0,
+            1,
+            2,
+            7
+          ],
+          "role": "services/refugees",
+          "bundle_sha256": "ee00cb8ac9f841c291db5e8413239c25d36cc435fa0d7010354a08e073278561",
+          "dialogue_sha256": "3c0b86b6c7a86aab2368540fc39de230f531a9184e11f74215ecc627bd814ada"
+        },
+        {
+          "field_id": 697,
+          "canonical_resource_id": 2000,
+          "block_ids": [
+            0,
+            1,
+            2
+          ],
+          "role": "Dan/Midori closure",
+          "bundle_sha256": "801806cb6261eaf41df4814d2fb42a8bf287480f49367eebde39155e2d001d59",
+          "dialogue_sha256": "dbbaf4a9119f04bc899446872728ef9911a5954686570baa746d4b7594e22622"
+        },
+        {
+          "field_id": 700,
+          "canonical_resource_id": 2006,
+          "block_ids": [
+            0,
+            1,
+            2,
+            9
+          ],
+          "role": "Zephyr and departure",
+          "bundle_sha256": "a30fdd4ed9132b6a1329035a7862f63a8aadfdca56c9856882e0b5b6cbdff112",
+          "dialogue_sha256": "3ff2772b1269161ebf69c8c29a33fad2d13b4ca34f157582a27af8af3fafeb62"
+        },
+        {
+          "field_id": 701,
+          "canonical_resource_id": 2008,
+          "block_ids": [
+            0,
+            1,
+            2
+          ],
+          "role": "swordsmith route",
+          "bundle_sha256": "eb1ed2ec57a7892444196aabb183393fbe4b500f2bef78318a97ec8afe1088c9",
+          "dialogue_sha256": "4c65afb10ac9bf586031ed76546ff7af34f5167189d3188a96d54c7b0b3c6347"
+        }
+      ],
+      "work_remaining": [
+        "Preserve existing rooms685–701, services and optional conversations.",
+        "Audit final-return route, crafting/equipment, party variants, save/disc continuation and any new mission states."
+      ],
+      "knowledge_order_constraints": [
+        "Do not replace ordinary grief, humor and professional work with uniformly solemn lore terminals.",
+        "Fei is integrated and Elly is captive."
+      ],
+      "existing_project_evidence": [],
+      "source_coverage_review": {
+        "classification": "existing_native_hub_preserve",
+        "evidence": "work/campaign-20261023/remaining-gap-primary-r1/classification-review.json",
+        "scope": "Bounded source classification; historical native evidence retains its exact media identity."
+      }
+    },
+    {
+      "id": "late_optional",
+      "title": "Lighthouse, Emeralda growth, Duneman and Battling",
+      "chapters": [
+        67
+      ],
+      "status": "retail_playable_optional_preserve_audit_pending",
+      "retail_presentation": "Existing optional late exploration and rewards; not missing replacement dungeons.",
+      "native_locators": [
+        {
+          "field_id": 394,
+          "canonical_resource_id": 1394,
+          "block_ids": [
+            6
+          ],
+          "role": "Mass Driver missile callback",
+          "bundle_sha256": "9fbc9b6cbf63cd830c503d747438bb5d935e7ed0d282a4abc3607298edfc4ef8",
+          "dialogue_sha256": "6f1c64945aced6e232383b16ab57635d861fa0687c5064b1cfa28178b9129fba"
+        },
+        {
+          "field_id": 396,
+          "canonical_resource_id": 1398,
+          "block_ids": [
+            0,
+            1,
+            2
+          ],
+          "role": "Emeralda/Zeboim recognition",
+          "bundle_sha256": "6a0c93e2046241871e6201a229957c4eaaad50f07cc0eae0897c9167e9ba358d",
+          "dialogue_sha256": "7687aaabac494c4290b7c407529143da1f2b95610c5cf28915860d15a638d793"
+        },
+        {
+          "field_id": 400,
+          "canonical_resource_id": 1406,
+          "block_ids": [
+            0,
+            1,
+            2
+          ],
+          "role": "Christmas memory",
+          "bundle_sha256": "446f9956e7f6f4e6e15ae2ec804ee294ba9222fefb53af16f25cae56f8d2e62c",
+          "dialogue_sha256": "bee358269f066a85e1094e82cc277021500ca3aa21e4d9ee49e7b9aca853a8d9"
+        },
+        {
+          "field_id": 401,
+          "canonical_resource_id": 1408,
+          "block_ids": [
+            0,
+            1,
+            2
+          ],
+          "role": "Kim/Elly memory",
+          "bundle_sha256": "bbc9ce69559f5f0016e19202ed5040bf18aa29d719cda48912c611fa0edb8f4c",
+          "dialogue_sha256": "2de0e176a1951dd5c375fcaa4065697cc0a8b8e02d22294390c7fb82024e9f9b"
+        },
+        {
+          "field_id": 402,
+          "canonical_resource_id": 1410,
+          "block_ids": [
+            0,
+            2,
+            3
+          ],
+          "role": "Lighthouse access",
+          "bundle_sha256": "313ddf591e11a881e24d29159b28bbf274f53ddffcf030f677920b59c45db109",
+          "dialogue_sha256": "b5ea07b52d967c60fb304e4c7ab0c18cc92d791334cb18e152ba330174855152"
+        },
+        {
+          "field_id": 46,
+          "canonical_resource_id": 698,
+          "block_ids": [
+            0,
+            1,
+            2
+          ],
+          "role": "Duneman cliff approach",
+          "bundle_sha256": "63c2fb79845118d376432ed9adf614caeb526f7752fe8a14567ab2950d899e1e",
+          "dialogue_sha256": "dcd3564643fde15ddd3083f458e703ce078436537bf711c2422cc961fa43377c"
+        },
+        {
+          "field_id": 47,
+          "canonical_resource_id": 700,
+          "block_ids": [
+            0,
+            1,
+            2
+          ],
+          "role": "Duneman lower area",
+          "bundle_sha256": "9db673acae0e4b2020c92fab3f361c483b03c6efe4f42620221ab40f743f1376",
+          "dialogue_sha256": "41794c4ed211dafe6f818877cfa7b0a93d90fa6d1fe3bbe78e50d9eb387dae3b"
+        },
+        {
+          "field_id": 222,
+          "canonical_resource_id": 1050,
+          "block_ids": [
+            0,
+            1,
+            2
+          ],
+          "role": "Battling reception",
+          "bundle_sha256": "dcf7a11820c2b83c713b79237dae4396f73638b44d62301d3cd8ba6f0ae151f0",
+          "dialogue_sha256": "d79e26e2ba4daed706a41de5ae8a585e1761760706e854154c9a53b364d0b3c1"
+        }
+      ],
+      "work_remaining": [
+        "Preserve native Lighthouse389–404, optional growth, shops and treasure/encounter routes.",
+        "Check Duneman and arena rewards/menus individually; stored text alone does not prove every variant is reachable."
+      ],
+      "knowledge_order_constraints": [
+        "Emeralda identity/growth remains a late optional payoff.",
+        "Mass Driver must not prematurely resolve Kim/Fei or missile history."
+      ],
+      "existing_project_evidence": [],
+      "source_coverage_review": {
+        "classification": "existing_native_optional_content_preserve",
+        "evidence": "work/campaign-20261023/remaining-gap-primary-r1/classification-review.json",
+        "scope": "Bounded source classification; historical native evidence retains its exact media identity."
+      }
+    },
+    {
+      "id": "final_deus",
+      "title": "Playable final Deus dungeon, supports and ending",
+      "chapters": [
+        68
+      ],
+      "status": "r22_original_final_route_genuine709_Save_cold_pass_supports_Deus_ending_pending",
+      "latest_native_evidence": "R22 native final dungeon reached709 via original gates and E6AC. Genuine SaveNo05 and fresh Sony Continue preserve all11character/all20Gear records exactly. Receipt d940a1e35976dcef11661ac6305a234756e18419965db871e44d41ffc9dd8c0a. Normal paid maintenance and preparedNo06 also saved; supports, Deus and ending remain a separate active native course.",
+      "retail_presentation": "Existing final maze, repairbot, support/core strategy, final bosses and ending.",
+      "native_locators": [
+        {
+          "field_id": 703,
+          "canonical_resource_id": 2012,
+          "block_ids": [
+            0,
+            1,
+            2
+          ],
+          "role": "entry/return prompt",
+          "bundle_sha256": "cc23a7655912b29facc84830a3530a0fa6c92cb6b0e796c30aca7f042cbc0fc3",
+          "dialogue_sha256": "a4abb8cb1b81d1d164890bb63c294a99e856a4e9cb0a70ef2bc5a96eefd3d6c8"
+        },
+        {
+          "field_id": 716,
+          "canonical_resource_id": 2038,
+          "block_ids": [
+            0,
+            1,
+            2,
+            3
+          ],
+          "role": "exit and repairbot",
+          "bundle_sha256": "fba48385720a0ed9e5241df8eeaaf294e0650a53ecd70b40debdf3675266de43",
+          "dialogue_sha256": "ee48cd78e3b32b39cdc1ca2c44c294b76bbf2fcabbbc4f5aa296c2759e251c5a"
+        },
+        {
+          "field_id": 717,
+          "canonical_resource_id": 2040,
+          "block_ids": [
+            0,
+            1,
+            2,
+            3
+          ],
+          "role": "supports/core and final confrontation",
+          "bundle_sha256": "a1273b93c18f67ff18ba5ea53f0696bd6bbb29c78c0357982c59e1d51a10218d",
+          "dialogue_sha256": "c21dd7ad38962a86caf7287de647ca4cbf732a43ebe65801fb87caac9d4d3c28"
+        },
+        {
+          "field_id": 718,
+          "canonical_resource_id": 2042,
+          "block_ids": [
+            0
+          ],
+          "role": "pursuit",
+          "bundle_sha256": "4c4f8af666659fd2d44127430aa4b7fd5414fa5215775724d54aa9761782d630",
+          "dialogue_sha256": "538fb9b6a372191a51e954bfc9073481493e8fba397fdf594ec9a56369ab1577"
+        },
+        {
+          "field_id": 719,
+          "canonical_resource_id": 2044,
+          "block_ids": [
+            0,
+            1,
+            2,
+            3,
+            4
+          ],
+          "role": "Krelian ending discussion",
+          "bundle_sha256": "f00ebb22804b968fe956d7cf633967a193448373a28a21a2f95c40da44d2df3e",
+          "dialogue_sha256": "e4d0b686beaf1a70d9d5631ea962bcadca114d7072899648334e1da39240a199"
+        }
+      ],
+      "work_remaining": [
+        "Preserve existing702–709 and715–719 traversal/finale resources; do not overwrite them with new chapter maps.",
+        "Audit support boss optionality, losses of Gear/Ether power, equipment/items, final save/return and credits."
+      ],
+      "knowledge_order_constraints": [
+        "Final rescue and Krelian debate remain the ending; new content must not pre-resolve them."
+      ],
+      "existing_project_evidence": [],
+      "source_coverage_review": {
+        "classification": "existing_native_final_dungeon_preserve",
+        "evidence": "work/campaign-20261023/remaining-gap-primary-r1/classification-review.json",
+        "scope": "Bounded source classification; historical native evidence retains its exact media identity."
+      }
+    }
+  ],
+  "whole_disc2_restoration_complete": false
+}

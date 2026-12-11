@@ -77,7 +77,7 @@ class RetailMechanicsTests(unittest.TestCase):
                 expected = bytearray(self.decoded)
                 for fix in mechanics.BATTLE_FIXES:
                     if fix.id in ids:
-                        expected[fix.offset:fix.offset + 4] = fix.after
+                        expected[fix.offset:fix.offset + len(fix.after)] = fix.after
                 self.assertEqual(patched, bytes(expected))
                 self.assertEqual(len(patched), len(self.decoded))
 
@@ -117,7 +117,7 @@ class RetailMechanicsTests(unittest.TestCase):
                 self.assertEqual(decoded[:len(expected)], expected)
                 self.assertEqual(decoded[len(expected):], bytes(declared - len(expected)))
                 self.assertEqual(receipt["runtime_validation"], "not tested in emulator")
-                self.assertEqual(len(receipt["fixes"]), 2)
+                self.assertEqual(len(receipt["fixes"]), 4)
                 json.dumps(receipt)
 
     def test_repatch_and_unrelated_modified_inputs_are_rejected(self):
@@ -142,7 +142,7 @@ class RetailMechanicsTests(unittest.TestCase):
                 with self.assertRaises(mechanics.MechanicsPatchError):
                     mechanics.patch_gear_shop_resource(patched)
 
-    def test_builder_reads_canonical_resources_and_returns_three_fixes(self):
+    def test_builder_reads_canonical_resources_and_returns_five_fixes(self):
         disc, path = _retail_sources()[0]
         image = Mode2Image(path)
         index = image.read_index()

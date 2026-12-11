@@ -208,8 +208,8 @@ class InnerAccessZeboimStationTests(unittest.TestCase):
         self.assertEqual(
             (len(prepared.bundle), _sha256(prepared.bundle)),
             (
-                44_052,
-                "e7fc02e7c4b1f061729bebb4aa439b1717acc05f8e7e9fa5d11b2d01f86bf124",
+                43908,
+                "73884643226a5cf548a16618b2a8c67b781b31a036269206964232a3b307697d",
             ),
         )
         editor = AtelScript(prepared.components[SCRIPT_INDEX])
@@ -286,9 +286,8 @@ class InnerAccessZeboimStationTests(unittest.TestCase):
             "PERSONNEL DESK",
             "STORED SHIFT NOTICE",
             "Clock in before reporting to your section.",
-            "Record your departure at the end of the shift.",
-            "contact the shift supervisor.",
-            "Do not leave an operating control station unattended.",
+            "Never leave a live console unattended.",
+            "SUPERVISOR'S NOTE",
             "Do not lend access badges.",
         ):
             self.assertIn(phrase, notice)

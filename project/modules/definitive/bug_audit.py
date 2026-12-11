@@ -136,7 +136,7 @@ def audit_resources(read_retail: Callable[[int], bytes], read_current: Callable[
         "format": "xenogears-definitive-known-bug-audit-v1",
         "all_bugs_fixed_verified": False,
         "runtime_status": "not tested",
-        "scope": "Three implemented corrections and two further known issues; not an exhaustive bug catalogue.",
+        "scope": "Four implemented mechanics corrections and two bounded issue probes; not an exhaustive bug catalogue.",
         "resource_hashes": [{"canonical_id": n, "retail_sha256": _sha(packed_retail[n]),
                              "current_sha256": _sha(packed_current[n])} for n in expected],
         "implemented_corrections": implemented,

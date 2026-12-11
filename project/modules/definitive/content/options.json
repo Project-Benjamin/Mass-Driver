@@ -1,11 +1,17 @@
 {
   "bug_fixes": true,
   "yellow_names": false,
+  "green_names": true,
+  "mass_driver": false,
+  "soylent": false,
+  "nisan": false,
+  "assault_preparation": false,
+  "assault_screening": false,
   "double_xp": false,
   "encounters": "normal",
   "hd_portraits": false,
   "retranslation": false,
   "story_mode": false,
   "max_gold": false,
-  "weight_fix": false
+  "weight_fix": true
 }

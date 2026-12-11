@@ -25,8 +25,9 @@ RESERVED_NAMES = {"CON", "PRN", "AUX", "NUL"} | {
 }
 ADAPTER_SOURCES = {
     "definitive": {"retail_disc1", "retail_disc2"},
+    "campaign": {"retail_disc1", "retail_disc2", "pw_disc2", "pw_disc1", "mass_driver_base"},
     "mass_driver": {"pw_disc2"},
-    "soylent_system": {"pw_disc1", "mass_driver_base"},
+    "soylent_system": {"pw_disc1", "mass_driver_base", "retail_disc2"},
     "rico": {"retail_disc1", "retail_disc2"},
     "combined": {"pw_disc1", "pw_disc2", "retail_disc1"},
 }
@@ -161,15 +162,24 @@ def validate_registry(root: Path, registry: dict[str, Any], *, check_files: bool
         required = ADAPTER_SOURCES[profile["adapter"]]
         if not required.issubset(profile["source_ids"]):
             raise ProjectError(f"Profile {profile_name} omits adapter sources: {sorted(required)}")
-        expected_modules = (
-            {"mass_driver", "soylent_system", "rico"}
-            if profile["adapter"] == "combined" else {profile["adapter"]}
-        )
+        expected_modules = ({"mass_driver", "soylent_system", "rico"}
+            if profile["adapter"] == "combined" else
+            {"definitive", "mass_driver", "soylent_system"} if profile["adapter"] == "campaign" else
+            {profile["adapter"]})
         if set(selected) != expected_modules:
             raise ProjectError(f"Profile {profile_name} module list disagrees with its builder adapter")
         builder = _project_path(root, profile.get("builder"))
         if check_files and not builder.is_file():
             raise ProjectError(f"Profile {profile_name} builder is missing: {builder}")
+        if "emulator_tool" in profile:
+            tool = profile["emulator_tool"]
+            if not isinstance(tool, str) or MODULE_PATTERN.fullmatch(tool) is None:
+                raise ProjectError(f"Profile {profile_name} emulator_tool must be a declared tool name")
+            if tool not in registry["tools"]:
+                raise ProjectError(f"Profile {profile_name} selects unknown emulator tool: {tool}")
+            configured = registry["tools"][tool]
+            if configured is not None and (not isinstance(configured, str) or not configured.strip()):
+                raise ProjectError(f"Emulator tool {tool} must be a path string or null")
 
 
 def _validate_source_ids(value: Any, sources: dict[str, Any], label: str,
@@ -301,14 +311,14 @@ def build_plan(root: Path, registry: dict[str, Any], profile_name: str,
         if path == destination or path.is_relative_to(destination):
             raise ProjectError(f"Source {source_id} is inside the build destination: {path}")
     adapter = profile["adapter"]
-    if patch_options is not None and adapter != "definitive":
-        raise ProjectError("--patch-options is supported only by the definitive profile")
+    if patch_options is not None and adapter not in ("definitive", "campaign"):
+        raise ProjectError("--patch-options is supported only by the definitive and campaign profiles")
     builder = _project_path(root, profile["builder"])
     entrypoint = ".".join(builder.relative_to(root).with_suffix("").parts)
     command = [sys.executable, "-m", entrypoint]
     disc_output = destination / f"Xenogears_Reimagined_{profile_name}_{release}_CD2.bin"
     module = registry["modules"]
-    if adapter in ("mass_driver", "combined"):
+    if adapter in ("mass_driver", "combined", "campaign"):
         input_root = configured_path(root, registry["tools"].get("input_root"), "tools.input_root")
         if input_root == destination or input_root.is_relative_to(destination):
             raise ProjectError("Extracted input_root must not be inside the build destination")
@@ -320,13 +330,16 @@ def build_plan(root: Path, registry: dict[str, Any], profile_name: str,
             command += ["--source-disc", str(source_paths["pw_disc2"])]
     elif adapter == "soylent_system":
         command += ["--source-disc", str(source_paths["mass_driver_base"]),
-                    "--donor-disc", str(source_paths["pw_disc1"]), "--output", str(stage)]
+                    "--donor-disc", str(source_paths["pw_disc1"]),
+                    "--retail-disc2", str(source_paths["retail_disc2"]),
+                    "--output", str(stage)]
     elif adapter == "combined":
         command += ["--disc2-source", str(source_paths["pw_disc2"]),
                     "--disc1-donor", str(source_paths["pw_disc1"]),
                     "--rico-disc1", str(source_paths["retail_disc1"]), "--output", str(stage)]
-    elif adapter == "definitive":
-        options_path = _project_path(root, module["definitive"]["content"]) / "options.json"
+    elif adapter in ("definitive", "campaign"):
+        options_name = "campaign_options.json" if adapter == "campaign" else "options.json"
+        options_path = _project_path(root, module["definitive"]["content"]) / options_name
         if patch_options is not None:
             options_path = _project_path(root, patch_options)
             content_root = _project_path(root, module["definitive"]["content"])
@@ -336,6 +349,10 @@ def build_plan(root: Path, registry: dict[str, Any], profile_name: str,
                     "--disc2", str(source_paths["retail_disc2"]),
                     "--options", str(options_path),
                     "--output", str(destination)]
+        if adapter == "campaign":
+            command += ["--soylent-donor", str(source_paths["pw_disc1"]),
+                        "--soylent-base", str(source_paths["mass_driver_base"]),
+                        "--nisan-donor", str(source_paths["retail_disc1"])]
         if prepare_only:
             command.append("--prepare-only")
     else:
@@ -350,7 +367,7 @@ def build_plan(root: Path, registry: dict[str, Any], profile_name: str,
         # The shared wrapper supplies short ASCII aliases to legacy Xenoiso;
         # real project/source/tool paths remain correctly quoted argv entries.
         command += ["--xenoiso", str(xenoiso)]
-        if adapter not in ("rico", "definitive"):
+        if adapter not in ("rico", "definitive", "campaign"):
             command += ["--build-disc", "--disc-output", str(disc_output)]
     if force:
         command.append("--force")
@@ -362,7 +379,7 @@ def build_plan(root: Path, registry: dict[str, Any], profile_name: str,
             if slug not in profile["modules"]
         ],
         "build_root": str(build_root), "output": str(destination), "stage": str(stage),
-        "disc_output": None if adapter in ("rico", "definitive") or prepare_only else str(disc_output),
+        "disc_output": None if adapter in ("rico", "definitive", "campaign") or prepare_only else str(disc_output),
         "builder": profile["builder"], "command": command,
     }
 
@@ -495,7 +512,7 @@ def execute_build(root: Path, registry: dict[str, Any], plan: dict[str, Any]) ->
     sources, warnings = inspect_sources(root, registry, plan["source_ids"])
     for warning in warnings:
         print(f"Note: {warning}", flush=True)
-    if registry["profiles"][plan["profile"]]["adapter"] in ("mass_driver", "combined"):
+    if registry["profiles"][plan["profile"]]["adapter"] in ("mass_driver", "combined", "campaign"):
         input_root = configured_path(root, registry["tools"].get("input_root"), "tools.input_root")
         if not input_root.is_dir():
             raise ProjectError(f"Extracted input directory is missing: {input_root}")
@@ -701,12 +718,15 @@ def play_release(root: Path, registry: dict[str, Any], profile: str, *,
                  allow_stale: bool = False) -> dict[str, Any]:
     from shared.project_releases import play_plan
     plan = play_plan(root, registry, profile, release, allow_stale=allow_stale)
-    emulator = configured_path(root, registry["tools"].get("duckstation"), "tools.duckstation")
+    emulator_tool = registry["profiles"][profile].get("emulator_tool", "duckstation")
+    emulator = configured_path(root, registry["tools"].get(emulator_tool), f"tools.{emulator_tool}")
     if not emulator.is_file():
         raise ProjectError(f"Configured DuckStation is missing: {emulator}")
+    plan["emulator_tool"] = emulator_tool
     plan["command"] = [str(emulator), "-batch", "-fastboot", "--", str(plan["media"])]
     print(f"{profile} / {plan['release']}: {plan.get('label') or 'development candidate'}", flush=True)
     print(f"Disc: {plan['media']}", flush=True)
+    print(f"Emulator: {emulator}", flush=True)
     print(f"Gameplay status: {plan.get('runtime_status', 'untested')}", flush=True)
     if allow_stale and not plan.get("fresh", True):
         print("Historical build explicitly selected; it does not match current working files.", flush=True)

@@ -1,0 +1,558 @@
+{
+  "format": "xenogears-soylent-canonical-dialogue-v1",
+  "basis": {
+    "revision": "V240",
+    "baseline_export_sha256": "aa40c3af4e3cbaf6d4a72311d12a9e221ae9ab0e9eddbb40485f2879d0392630",
+    "scope": "Authored live interactions only; retained native story and menus excluded",
+    "original_script": "https://xenogears.us/static/media/57_Break_the_Seal.91e3ac4d1441388af9b9.txt",
+    "original_timing": "Chapter57 Soylent facility1850: former Solaris friends, unequal suffering, the barrier rupture, Elly tending the afflicted; no future cure or evacuation is promised here."
+  },
+  "fields": {
+    "550": [
+      {
+        "id": 53,
+        "width": 58,
+        "height": 5,
+        "expected_text_sha256": "18304bbe48df61854db3bc3c022a3812758f030f551fbdf75f7f1b0dd5105e7b",
+        "expected_text": "Doctor\n\"Take a seat. We will begin\nwith bloodwork, followed by\na standard injection series.\"<New>Fei\n\"Injections? What are they\nfor?\"<New>Doctor\n\"Nutrient tracers, immune\nresponse, and nanomachine\ncompatibility. You may feel\nsome pressure.\"<Close>",
+        "text": "Doctor\n\"Sit down. We will start with\na blood sample.\"<New>Fei\n\"A blood sample? What for?\"<New>Doctor\n\"To check your response to\nthe injections. It will not\ntake long.\"<Close>"
+      },
+      {
+        "id": 55,
+        "width": 58,
+        "height": 5,
+        "expected_text_sha256": "92510ad1ea584530ec40ec54ea24bd92914a0459bd868b296e632bb9c3e01281",
+        "expected_text": "Doctor\n\"Roll up your sleeve. We are\nready to draw the sample.\"<New>Fei\n\"No. I will not take an\ninjection until you tell me\nwhat is in it.\"<Close>",
+        "text": "Doctor\n\"Roll up your sleeve. We are\nready to begin.\"<New>Fei\n\"No. First tell me what's in\nthose injections.\"<Close>"
+      },
+      {
+        "id": 56,
+        "width": 58,
+        "height": 5,
+        "expected_text_sha256": "a630528c12631929fb01c74bdbe892719f9fda161643a4313a0f93bed50baa2c",
+        "expected_text": "Doctor\n\"The contents are not open to\ndiscussion. Sit down.\"<New>Fei\n\"Then my answer is no.\"<New>Doctor\n\"Refusal is not permitted.\nSecurity, report to the\nexamination room.\"<Close>",
+        "text": "Doctor\n\"That is no concern of yours.\nSit down.\"<New>Fei\n\"Then I'm not taking them.\"<New>Doctor\n\"You will do as you are told.\nSecurity!\"<Close>"
+      },
+      {
+        "id": 58,
+        "width": 58,
+        "height": 5,
+        "expected_text_sha256": "320c812dbd9f2ee5460d2c03dd1b4685f3631ecf5ba28f3f20dd67847e9cd6cf",
+        "expected_text": "Doctor\n\"Stay back! This is beyond\nmy authority!\"<Close>",
+        "text": "Doctor\n\"Keep away from me!\"<Close>"
+      }
+    ],
+    "565": [
+      {
+        "id": 16,
+        "width": 58,
+        "height": 4,
+        "expected_text_sha256": "1fbb11ba920ba2793dceeaf9d01a6aed6c07733fd97384af4afb6e10079c71c8",
+        "expected_text": "DECOMMISSIONED SHAFT\nThis transfer route is\npermanently sealed. Use the\nother service passages.<New>SERVICE DIRECTORY\nIntake Reception connects\nthe patient rooms, clinic\nand Classification Archive.<New>Organic Resonance Annex:\nhear the five-tone pattern.\nUse the Service Manifold\ninput panel to enter it.<New>Clinical Interface\nScanner Annex: arm the\nliving-subject cutoff.\nQuarantine: check readings.<New>Stabilization Ward:\nrecovery, saving and the\nproduction entrance. Its\ncontrol lists your next task.<Close>",
+        "text": "DECOMMISSIONED SHAFT\nTransfer route permanently\nsealed.<New>SERVICE DIRECTORY\nIntake Reception: patient\nrooms, clinic and\nClassification Archive.<New>Organic Resonance Annex:\naudio authorization signal.\nEnter it at the Service\nManifold panel.<New>Clinical Interface Scanner\nAnnex: living-subject\nscanner. Quarantine:\nbiological verification.<New>Stabilization Ward: recovery,\nsave controls and production\naccess.<Close>"
+      }
+    ],
+    "590": [
+      {
+        "id": 5,
+        "width": 58,
+        "height": 4,
+        "expected_text_sha256": "b162c4a2070b275a38bd9b70ab188a848d05dbe72c57d6f7b399cf512d9e27e0",
+        "expected_text": "SECURITY KEYCARD MISSING\nReturn through Service\nManifold to Intake Reception.\nVisit the physician's clinic.<New>Register at the Archive and\nwait for your alias to be\ncalled. Follow the physician.<New>After refusing bloodwork\ntwice, defeat the responding\nteam to recover its keycard.<Close>",
+        "text": "SECURITY KEYCARD REQUIRED\nIntake clinic personnel have\naccess to the service routes.\nReturn to Intake Reception.<Close>"
+      },
+      {
+        "id": 7,
+        "width": 58,
+        "height": 4,
+        "expected_text_sha256": "500029f4d1613e672849333b38e702a4d3dc60a940bde87914efa79e8037d6ea",
+        "expected_text": "ORGANIC RESONANCE MISSING\nReturn to Service Manifold.\nHear the five-tone clue in\nOrganic Resonance Annex.<New>Then use the five-direction\nlock in Service Manifold.\nHearing the clue alone does\nnot grant authorization.<Close>",
+        "text": "RESONANCE AUTHORIZATION\nREQUIRED\nAn audio password controls\nthe Service Manifold lock.<New>The signal is transmitted\nfrom the Organic Resonance\nAnnex. Enter it at the\nManifold input panel.<Close>"
+      },
+      {
+        "id": 9,
+        "width": 58,
+        "height": 4,
+        "expected_text_sha256": "56ffb89b25032f1d74eb6c17e9a4d07f628f945427c1a8e04f89e0cbb1627b9b",
+        "expected_text": "PRODUCTION CLEARANCE READY\nAll four requirements met.\nSelect Enter production to\nreach Molecular Sorting.<Close>",
+        "text": "PRODUCTION ACCESS GRANTED\nAll four clearances verified.\nThe production passage leads\nto Molecular Sorting.<Close>"
+      },
+      {
+        "id": 10,
+        "width": 58,
+        "height": 4,
+        "expected_text_sha256": "0992860e4402c1e4c3cefea233a293b6b15ecee2f5daeccde2f053b0be5b4d12",
+        "expected_text": "LOCAL NODE SECURED\nNew transfers have stopped.\nThe emergency return is open.\nRecovery and saving remain.<Close>",
+        "text": "PRODUCTION SHUT DOWN\nNo new transfer orders.\nThe return passage is open.\nRecovery services available.<Close>"
+      },
+      {
+        "id": 11,
+        "width": 58,
+        "height": 4,
+        "expected_text_sha256": "6e0981c26f66c1713bdc60cc1fe24aeaff7a50180061d5d564efcdae466343c8",
+        "expected_text": "NEXT: SECURITY KEYCARD\nVisit the physician's clinic\nfrom Intake Reception.\nVisit Archive to register.<Close>",
+        "text": "NEXT: SECURITY KEYCARD\nRegister at the Archive in\nIntake Reception. The\nphysician will call you.<Close>"
+      },
+      {
+        "id": 15,
+        "width": 58,
+        "height": 4,
+        "expected_text_sha256": "2c9898d165ac76892bea473e53bf771bd8528784cdc5f02dc4e6d09a73c1640a",
+        "expected_text": "NEXT: MOLECULAR SORTING\nSelect Enter production.\nSet all three feed routes.\nCommit at the forward exit.<Close>",
+        "text": "NEXT: MOLECULAR SORTING\nSelect Enter production.\nSet all three feed routes.\nConfirm at the forward exit.<Close>"
+      },
+      {
+        "id": 16,
+        "width": 58,
+        "height": 4,
+        "expected_text_sha256": "b2e1d3fa5950221f2a1bc66a5be274256d835b897cefa4b99ed78c18f1803948",
+        "expected_text": "NEXT: M-PROJECT CORE\nContinue past Sorting.\nSet all three core controls.\nCommit at the forward exit.<Close>",
+        "text": "NEXT: M-PROJECT CORE\nContinue past Sorting.\nSet all three core controls.\nConfirm at the forward exit.<Close>"
+      },
+      {
+        "id": 18,
+        "width": 58,
+        "height": 4,
+        "expected_text_sha256": "021b07803d76da8dc3e87bf545fbcd5a16a833363433f6366af02e37aca0a2ea",
+        "expected_text": "NEXT: GENERATION CHAMBER\nSave beside the entrance.\nConfront the Sufal Mass, then\nfinish the shutdown epilogue.<Close>",
+        "text": "NEXT: GENERATION HALL\nSave beside the entrance.\nReturn to the ward if you\nneed to recover first.<Close>"
+      }
+    ],
+    "620": [
+      {
+        "id": 13,
+        "width": 58,
+        "height": 4,
+        "expected_text_sha256": "23e7d9e14c7401ac4ee448c45f1f81c9c65ef74136b9cfa3e607693c5611e482",
+        "expected_text": "Word spread that flesh from\nthe unafflicted could quiet\nthe pain. That desperate\nrumor led many of us here.<Close>",
+        "text": "They said I could stop the\npain if I came here. I wanted\nto believe them.<Close>"
+      },
+      {
+        "id": 17,
+        "width": 58,
+        "height": 4,
+        "expected_text_sha256": "c66f7072b0c0f8224540211fd0f77c0877b803f736d1c13fdbf7a092c721df34",
+        "expected_text": "The limiter is gone. The\nmachine calls that failure.\nI call it the truth finally\nsurfacing.<Close>",
+        "text": "The scanner says the seal is\ngone. Why does it still hurt\nso much?<Close>"
+      },
+      {
+        "id": 18,
+        "width": 58,
+        "height": 4,
+        "expected_text_sha256": "66be6a8bedc55198fb52e2544b33b0fa0135ad7e89da067d8ab275f7af750a45",
+        "expected_text": "Nanomachines are rewriting us\nfaster than this facility can\nclassify the damage.<Close>",
+        "text": "They keep testing me. If they\nknow what's wrong, why can't\nthey stop the pain?<Close>"
+      },
+      {
+        "id": 19,
+        "width": 58,
+        "height": 4,
+        "expected_text_sha256": "adaae52ae91c707b7dc68b03bf0c0948bbd5afd62f4c4a0b39a4d5e8d7df00a6",
+        "expected_text": "Solaris divided people by\ncaste. Pain does not\nrecognize those categories.<Close>",
+        "text": "They asked my caste before\nthey asked where it hurt.<Close>"
+      },
+      {
+        "id": 21,
+        "width": 58,
+        "height": 4,
+        "expected_text_sha256": "c95bf7cf5e7243f51627524c7f9c20fabbacb4434df4affe6b19e6d68ceb99aa",
+        "expected_text": "The service route opens only\nwhen three relays agree on\nwhat remains human.<Close>",
+        "text": "Those three relays open the\nservice door. It won't open\nfor a caste number.<Close>"
+      }
+    ],
+    "621": [
+      {
+        "id": 2,
+        "width": 58,
+        "height": 4,
+        "expected_text_sha256": "eee5e1df0866e3fe880b848741132079c2bb53c8a9e9e932a4d2c889ff3ed0ef",
+        "expected_text": "They say the treatment can\nslow the changes. For the\nfirst time in weeks, I feel\nhopeful.<Close>",
+        "text": "They say they can slow the\nchanges. I just want to sleep\nthrough one night.<Close>"
+      },
+      {
+        "id": 3,
+        "width": 58,
+        "height": 4,
+        "expected_text_sha256": "ce16fad19fde72b6828348115df7de0a5dc9ca242a13d4a51dcaa75856ef14e4",
+        "expected_text": "The staff explained each step\nand promised to help us.\nI think we finally came to\nthe right place.<Close>",
+        "text": "The staff said they could\nhelp us. They wouldn't let us\ncome all this way for\nnothing... would they?<Close>"
+      },
+      {
+        "id": 6,
+        "width": 58,
+        "height": 4,
+        "expected_text_sha256": "22bf6a6bfc35d92be32edd7e9b3214f56318ae5a09ccef49661c80aaa463410f",
+        "expected_text": "They have a test for every\nsymptom. Once my chart is\nready, the doctors will know\nwhich treatment I need.<Close>",
+        "text": "They keep asking where it\nhurts. I don't know what to\ntell them anymore.<Close>"
+      },
+      {
+        "id": 7,
+        "width": 58,
+        "height": 4,
+        "expected_text_sha256": "8551b563c21076b3b7bf875a6a8d2ff43a86074e6c97ecf66f03ae0baae4e993",
+        "expected_text": "I like turtles!<Close>",
+        "text": "When I get better, I want to\ngo home and see my turtle.<Close>"
+      },
+      {
+        "id": 9,
+        "width": 58,
+        "height": 4,
+        "expected_text_sha256": "fb31076fcfc296ef25d9421250eebb62c53c2aebbdcfdf71e66869ab54146d78",
+        "expected_text": "They say the treatment rooms\nhave the newest equipment.\nI hope I am cleared for my\nfirst session today.<Close>",
+        "text": "My turn hasn't come yet. I\nhope they haven't forgotten\nme.<Close>"
+      },
+      {
+        "id": 10,
+        "width": 58,
+        "height": 4,
+        "expected_text_sha256": "ae2e08de4cd1e724f2c20c68ed08b607ce4eaf31496101e49229a32723fefc2e",
+        "expected_text": "Everything is so organized.\nPatients, staff, and supplies\nall have their own routes.\nThey must help so many here.<Close>",
+        "text": "People keep going through\nthose doors. How many can\nthey treat at once?<Close>"
+      }
+    ],
+    "622": [
+      {
+        "id": 22,
+        "width": 56,
+        "height": 4,
+        "expected_text_sha256": "56510359fea5af50ae440c45f1945d4d02b67dcd718f39d0ba067b46a0e1e8c6",
+        "expected_text": "Word spread that this place\ncould arrest the mutations.\nI wanted to believe it.<Close>",
+        "text": "I thought I could go home\nafter the treatment. Now\nthey won't let me leave.<Close>"
+      },
+      {
+        "id": 23,
+        "width": 56,
+        "height": 4,
+        "expected_text_sha256": "a85a6937fd2c3f54849dfc6b55cea5d00cb7531b0241d77373f40c22e0488237",
+        "expected_text": "They sorted us into 'haves'\nand 'have-nots.' We are all\njust trying to stay alive.<Close>",
+        "text": "You've still got your own\nbody. Spare us a little\nblood... Please...<Close>"
+      },
+      {
+        "id": 26,
+        "width": 56,
+        "height": 4,
+        "expected_text_sha256": "1edcb69d081d4cf9deb61bd58c8edc8a9e9771e219271db7a753ee5b28e2ab04",
+        "expected_text": "They asked the healthy ones\nto share flesh and blood.\nThen the shouting began.<Close>",
+        "text": "It doesn't hurt you, does\nit? How could you\nunderstand?<Close>"
+      },
+      {
+        "id": 27,
+        "width": 56,
+        "height": 4,
+        "expected_text_sha256": "0dd55bee949de1816c0f63939cb21fd549b60e9a0dbd89a9f06d99633fffe747",
+        "expected_text": "Please do not look away.\nThat is how Solaris made\nthis place possible.<Close>",
+        "text": "Don't turn away. Please...\nLook at me.<Close>"
+      },
+      {
+        "id": 28,
+        "width": 56,
+        "height": 4,
+        "expected_text_sha256": "88ac8329c7bdf3dabbd0d0bb3a164794e4127c028322b5e28bebb6de7e6a54c0",
+        "expected_text": "They promised to make me\nhuman again. Why are they\nmeasuring me for a weapon?<Close>",
+        "text": "They promised the pain would\nstop. It keeps getting\nworse.<Close>"
+      },
+      {
+        "id": 33,
+        "width": 56,
+        "height": 4,
+        "expected_text_sha256": "0a661b5017cdfa6bd5a95179af180b452265668e8cd20bfc2185f6cc43b2f6cb",
+        "expected_text": "The people who ran this\nfacility are gone. The\nSystem is still feeding.<Close>",
+        "text": "No one answers when we call.\nThe machines just keep\nrunning.<Close>"
+      },
+      {
+        "id": 35,
+        "width": 56,
+        "height": 4,
+        "expected_text_sha256": "ffecab90617acf6ae6d339990e0f6af2dcdabf5953c0d5c36f175311f6b07edd",
+        "expected_text": "It is not hunting us.\nIt is begging for the pain\nto end.<Close>",
+        "text": "Those eyes... Can it still\nsee us?<Close>"
+      },
+      {
+        "id": 39,
+        "width": 58,
+        "height": 4,
+        "expected_text_sha256": "f3b3ae627f6532ecf92853c3dab1c1d244af78e6a4156e7a526055f03c925096",
+        "expected_text": "The barrier ruptures.\nThe Sufal Mass rises from\npeople consumed by the\ngeneration line.<New>Their remaining voices ask\nfor release.<New>Elly\n\"We will not leave them\ntrapped inside this machine.\"<New>Fei\n\"Then we end it here.\"<Close>",
+        "text": "The barrier gives way. The\nfused mass breaks through\nfrom the chamber.<New>It turns toward the people\nstill gathered in the hall.<New>Elly\n\"Everyone, get back!\"<New>Fei\n\"We have to stop it!\"<Close>"
+      },
+      {
+        "id": 40,
+        "width": 58,
+        "height": 4,
+        "expected_text_sha256": "9fbd2eeeb03cd66edc9ad3b80f51995571f8c0632c1e0d3b2bfd6e3f37aea975",
+        "expected_text": "The generation cycle stops.\nThis Ignas node is silent.\nOther Surface systems remain.<New>Elly\n\"They are quiet now.\nI wish we could have\nreached them sooner.\"<New>Fei\n\"There are still people\nwaiting upstairs. We are\nnot leaving them behind.\"<New>Citan\n\"Containment is stable.\nWe can return to the wards\nwithout restarting the line.\"<New>SOYLENT SYSTEM COMPLETE\nLocal production shut down.\nEmergency return unlocked.<New>Save at the control beside\nthe chamber entrance.\nThe emergency return leads\nback to the patient wards.<Close>",
+        "text": "Citan\n\"The generation line has\nstopped. It cannot take\nanyone else.\"<New>Elly\n\"They're quiet now... I wish\nwe could have reached them\nsooner.\"<New>Fei\n\"Let's go back to the others.\nWe can't leave them here.\"<New>PRODUCTION SHUTDOWN COMPLETE\nContainment remains active.\nEmergency return unlocked.<Close>"
+      },
+      {
+        "id": 41,
+        "width": 58,
+        "height": 4,
+        "expected_text_sha256": "83565935903986030191d9f119cdc259a94e8ff1a402926e0d4c255bdb8f9e57",
+        "expected_text": "SOYLENT SYSTEM COMPLETE\nThis node remains shut down.\nSave and emergency return\ncontrols remain available.<New>The patients in the wards\nstill need care. The line\nwill not restart while you\nreturn to speak with them.<Close>",
+        "text": "PRODUCTION SHUT DOWN\nNew transfers halted.\nContainment remains active.\nEmergency return available.<New>Citan\n\"We should return to the\npatients before we leave.\"<Close>"
+      },
+      {
+        "id": 44,
+        "width": 58,
+        "height": 4,
+        "expected_text_sha256": "2cb0091e4ab2268de00c2038645ba7b769767257b3cc93bdcc608a6cc36c5291",
+        "expected_text": "The save control is beside\nthe chamber entrance.\nThe Stabilization Ward can\nrestore our HP and EP.<Close>",
+        "text": "The control beside the\nentrance records progress.\nThe Stabilization Ward has\nrecovery facilities.<Close>"
+      },
+      {
+        "id": 46,
+        "width": 58,
+        "height": 4,
+        "expected_text_sha256": "a06023a27a53cac3b7afdab3584a4879dec810236c0e338ad30b1ddee133d5d9",
+        "expected_text": "No more lines to stand in.\nNo more sorting us into\npeople worth saving.<Close>",
+        "text": "Can we leave? I keep\nexpecting someone to tell us\nto get back in line.<Close>"
+      },
+      {
+        "id": 55,
+        "width": 58,
+        "height": 4,
+        "expected_text_sha256": "5a09d73a5bdfa0fa06e09eb958f268ec7a394d7cef5a1c589527b962acddddf2",
+        "expected_text": "The barrier is holding.\nFor once, it is keeping\nsomething safe.<Close>",
+        "text": "Is it really over? I don't\nhear anything from the\nchamber.<Close>"
+      }
+    ],
+    "624": [
+      {
+        "id": 6,
+        "width": 58,
+        "height": 4,
+        "expected_text_sha256": "fe3795814196c347ad63c48f697c6a8b29f4790f71f759687b01098a121cce32",
+        "expected_text": "STAGED FEED ROUTING\nKeep living tissue in\nstasis. Reclaim the medium.\nReturn Meld to containment.<New>Use the forward exit to\ncommit all three routes.\nUncommitted choices reset\nwhen you leave this room.<Close>",
+        "text": "FEED ROUTING\nKeep living tissue in stasis.\nReclaim the medium. Return\nMeld to containment.<New>Confirm all three routes at\nthe forward exit. Leaving\nanother way cancels the\nselected routes.<Close>"
+      },
+      {
+        "id": 7,
+        "width": 58,
+        "height": 4,
+        "expected_text_sha256": "7d80b6de623d87e699d992be1de96f8fe9616ca6fe3b6bcf40ed37beb60bfa0c",
+        "expected_text": "ROUTING NOT SAFE\nTissue needs stasis. Medium\nneeds reclamation. Meld\nneeds containment return.<New>Set each feed, then use\nthe forward exit again.\nNo production change has\nbeen committed.<Close>",
+        "text": "UNSAFE FEED ROUTING\nTissue needs stasis. Medium\nneeds reclamation. Meld needs\ncontainment return.<New>Correct the routes, then use\nthe forward exit. The new\nsettings have not taken\neffect.<Close>"
+      },
+      {
+        "id": 13,
+        "width": 58,
+        "height": 4,
+        "expected_text_sha256": "98ca8c32cf3cfc42e1538e30404ebcf71969a4c74718eeed7840b2ccfe6d0ab6",
+        "expected_text": "FEED A: LIVING TISSUE\nStasis assay\nForward exit commits.\nLeaving now resets it.<Close>",
+        "text": "FEED A: LIVING TISSUE\nStasis assay\nConfirm at forward exit.\nOther exits cancel settings.<Close>"
+      },
+      {
+        "id": 14,
+        "width": 58,
+        "height": 4,
+        "expected_text_sha256": "d52bae97c65cc203bc41918e2e9c36209bf60e981c58ed9c58a059db14707287",
+        "expected_text": "FEED A: LIVING TISSUE\nReclamation drain\nForward exit commits.\nLeaving now resets it.<Close>",
+        "text": "FEED A: LIVING TISSUE\nReclamation drain\nConfirm at forward exit.\nOther exits cancel settings.<Close>"
+      },
+      {
+        "id": 15,
+        "width": 58,
+        "height": 4,
+        "expected_text_sha256": "906c5ccab9e0f2d8349886d477f1dd8ec6c7fa57da0caf05edf8fe06a1a35e83",
+        "expected_text": "FEED A: LIVING TISSUE\nContainment return\nForward exit commits.\nLeaving now resets it.<Close>",
+        "text": "FEED A: LIVING TISSUE\nContainment return\nConfirm at forward exit.\nOther exits cancel settings.<Close>"
+      },
+      {
+        "id": 16,
+        "width": 58,
+        "height": 4,
+        "expected_text_sha256": "d81b8d117ef808a346ce6fb518bdc6f32a18f84d13a01c49b3b0e8f2fc58f13f",
+        "expected_text": "FEED A: LIVING TISSUE\nCommitted setting:\nStasis assay\nSafety interlock active.<Close>",
+        "text": "FEED A: LIVING TISSUE\nConfirmed setting:\nStasis assay\nSafety interlock active.<Close>"
+      },
+      {
+        "id": 22,
+        "width": 58,
+        "height": 4,
+        "expected_text_sha256": "dbb83db4392499961c4407c3733479357b91e492f2fd62be017d5b9920a7fac5",
+        "expected_text": "FEED B: NANOMACHINE MEDIUM\nStasis assay\nForward exit commits.\nLeaving now resets it.<Close>",
+        "text": "FEED B: NANOMACHINE MEDIUM\nStasis assay\nConfirm at forward exit.\nOther exits cancel settings.<Close>"
+      },
+      {
+        "id": 23,
+        "width": 58,
+        "height": 4,
+        "expected_text_sha256": "b83c507effabee603ea3aaea6233ab496d4880d00ceba3707d34c4a0c4b67378",
+        "expected_text": "FEED B: NANOMACHINE MEDIUM\nReclamation drain\nForward exit commits.\nLeaving now resets it.<Close>",
+        "text": "FEED B: NANOMACHINE MEDIUM\nReclamation drain\nConfirm at forward exit.\nOther exits cancel settings.<Close>"
+      },
+      {
+        "id": 24,
+        "width": 58,
+        "height": 4,
+        "expected_text_sha256": "eda0fca1a956773752716c8ced5babc707afaee2d25d5cd8004470b8bc8d82e1",
+        "expected_text": "FEED B: NANOMACHINE MEDIUM\nContainment return\nForward exit commits.\nLeaving now resets it.<Close>",
+        "text": "FEED B: NANOMACHINE MEDIUM\nContainment return\nConfirm at forward exit.\nOther exits cancel settings.<Close>"
+      },
+      {
+        "id": 25,
+        "width": 58,
+        "height": 4,
+        "expected_text_sha256": "cf4ee2ab3d0f54fce6f8ae15318328ead0620b0feb5b3509f5c6ab82672137aa",
+        "expected_text": "FEED B: NANOMACHINE MEDIUM\nCommitted setting:\nReclamation drain\nSafety interlock active.<Close>",
+        "text": "FEED B: NANOMACHINE MEDIUM\nConfirmed setting:\nReclamation drain\nSafety interlock active.<Close>"
+      },
+      {
+        "id": 31,
+        "width": 58,
+        "height": 4,
+        "expected_text_sha256": "5e0ff39b0bda9c35a43b72b5b3e37a8db080c8eace380395ed65d47f99bc98a8",
+        "expected_text": "FEED C: UNSTABLE MELD\nStasis assay\nForward exit commits.\nLeaving now resets it.<Close>",
+        "text": "FEED C: UNSTABLE MELD\nStasis assay\nConfirm at forward exit.\nOther exits cancel settings.<Close>"
+      },
+      {
+        "id": 32,
+        "width": 58,
+        "height": 4,
+        "expected_text_sha256": "65108e285682d9ed354e5c53bf6ed0e1cc11c7e1920fc56441c36cce0ffc8fce",
+        "expected_text": "FEED C: UNSTABLE MELD\nReclamation drain\nForward exit commits.\nLeaving now resets it.<Close>",
+        "text": "FEED C: UNSTABLE MELD\nReclamation drain\nConfirm at forward exit.\nOther exits cancel settings.<Close>"
+      },
+      {
+        "id": 33,
+        "width": 58,
+        "height": 4,
+        "expected_text_sha256": "405a682c9e22146f922c145c94a53f3afb2f0f6dfb0d00da2bc2f000986a31cb",
+        "expected_text": "FEED C: UNSTABLE MELD\nContainment return\nForward exit commits.\nLeaving now resets it.<Close>",
+        "text": "FEED C: UNSTABLE MELD\nContainment return\nConfirm at forward exit.\nOther exits cancel settings.<Close>"
+      },
+      {
+        "id": 34,
+        "width": 58,
+        "height": 4,
+        "expected_text_sha256": "87296f68293284a1bdecd82080f08c1be71229f2779864dab375b9e6ab473953",
+        "expected_text": "FEED C: UNSTABLE MELD\nCommitted setting:\nContainment return\nSafety interlock active.<Close>",
+        "text": "FEED C: UNSTABLE MELD\nConfirmed setting:\nContainment return\nSafety interlock active.<Close>"
+      }
+    ],
+    "625": [
+      {
+        "id": 3,
+        "width": 58,
+        "height": 4,
+        "expected_text_sha256": "af9d771d4106c51c4d49cbdb2ea1a4b708b5ff106d339522a4f41cbe44272e73",
+        "expected_text": "Many faces move behind the\ncontainment glass. Meld is\nnot one creature, but people\nforced together.<New>Their eyes ask for the pain\nto end.<New>Elly\n\"I can hear them. They know\nwe are here.\"<New>Fei\n\"Then we stop the generation\nline.\"<New>Citan\n\"Keep containment stable\nuntil the node is shut down.\"<Close>",
+        "text": "Bodies have been fused\ntogether inside the barrier.<New>Some of the faces still look\nhuman.<New>Elly\n\"They're looking at us...\"<New>Fei\n\"Doc... Can we help them?\"<New>Citan\n\"For now, we must keep\ncontainment intact. There are\npeople on both sides.\"<Close>"
+      },
+      {
+        "id": 4,
+        "width": 58,
+        "height": 4,
+        "expected_text_sha256": "1d2fcabb6741ae3524ee314b49d6fb8317ed76e93dc835140ef2f68265a6679d",
+        "expected_text": "GENERATION ROUTE DENIED\nThe voices within Meld\nhave not been heard.<Close>",
+        "text": "Elly\n\"Wait... We haven't checked\nthat containment chamber.\"<Close>"
+      },
+      {
+        "id": 5,
+        "width": 58,
+        "height": 4,
+        "expected_text_sha256": "904746a4ff292cc66424364321ab852cf6c569b9ab5a876053584dc4674b4ca6",
+        "expected_text": "The containment field holds.\nTheir voices still reach us.\nWe must stop the line.<Close>",
+        "text": "Elly\n\"They're still looking at us.\nWe have to keep going.\"<Close>"
+      },
+      {
+        "id": 6,
+        "width": 58,
+        "height": 4,
+        "expected_text_sha256": "4b02bca7e8ebfdc2aabcc830b7b03277343a266cda90ee6b916b7ef63e205cfc",
+        "expected_text": "The voices have fallen quiet.\nNo new bodies enter the line.\nThe emergency return is open.<Close>",
+        "text": "The generation line has\nstopped. No more bodies are\nbeing sent here.<Close>"
+      }
+    ],
+    "626": [
+      {
+        "id": 6,
+        "width": 58,
+        "height": 4,
+        "expected_text_sha256": "a9dae9d29ac2e40b55c210996b8b9c3b03c5710dfe512729219becd614df4e54",
+        "expected_text": "STAGED CORE SETTINGS\nStop fusion and pattern.\nKeep containment active\nto protect those inside.<New>Use the forward exit to\ncommit all three settings.\nUncommitted choices reset\nwhen you leave this room.<Close>",
+        "text": "CORE SETTINGS\nStop fusion and pattern. Keep\ncontainment active to protect\nthose inside.<New>Choose Continue to confirm\nall three settings. Return\ncancels settings that have\nnot been confirmed.<Close>"
+      },
+      {
+        "id": 7,
+        "width": 58,
+        "height": 4,
+        "expected_text_sha256": "62607669baf9d7a46b0ce71194b0938bda378d3e425a7f6a4492a3633a18b407",
+        "expected_text": "CORE SETTINGS NOT SAFE\nFusion and pattern must\nbe OFF. Containment must\nremain ON.<New>Set each ring, then use\nthe forward exit again.\nNo core change has\nbeen committed.<Close>",
+        "text": "UNSAFE CORE SETTINGS\nFusion and pattern must be\nOFF. Containment must remain\nON.<New>Correct the settings, then\nchoose Continue. The new\nsettings have not taken\neffect.<Close>"
+      },
+      {
+        "id": 12,
+        "width": 58,
+        "height": 4,
+        "expected_text_sha256": "7ed497c9b5b25586e08d3402b599e91c974d405dae3d83cd1bff1fd7bae1c8c0",
+        "expected_text": "RING A: FUSION\nOFF\nForward exit commits.\nLeaving now resets it.<Close>",
+        "text": "RING A: FUSION\nOFF\nChoose Continue to confirm.\nReturn cancels settings.<Close>"
+      },
+      {
+        "id": 13,
+        "width": 58,
+        "height": 4,
+        "expected_text_sha256": "645c756c1cd5e726617db82fc4ee2fb7107a3b85b89db2dfc7c779e585499feb",
+        "expected_text": "RING A: FUSION\nON\nForward exit commits.\nLeaving now resets it.<Close>",
+        "text": "RING A: FUSION\nON\nChoose Continue to confirm.\nReturn cancels settings.<Close>"
+      },
+      {
+        "id": 14,
+        "width": 58,
+        "height": 4,
+        "expected_text_sha256": "f71efd12da2d3218113a6c646a4e4027e967e46674589c6366b9814e361665fe",
+        "expected_text": "RING A: FUSION\nCommitted setting:\nOFF\nSafety interlock active.<Close>",
+        "text": "RING A: FUSION\nConfirmed setting:\nOFF\nSafety interlock active.<Close>"
+      },
+      {
+        "id": 19,
+        "width": 58,
+        "height": 4,
+        "expected_text_sha256": "61d63e63c2550ec15060ee18c4bf75f9de387b2c10d1a2de0dbc1ca9b70823e3",
+        "expected_text": "RING B: PATTERN\nOFF\nForward exit commits.\nLeaving now resets it.<Close>",
+        "text": "RING B: PATTERN\nOFF\nChoose Continue to confirm.\nReturn cancels settings.<Close>"
+      },
+      {
+        "id": 20,
+        "width": 58,
+        "height": 4,
+        "expected_text_sha256": "251ec5de202bb1b2c5d4becaee778d5cc1a3b8cd62de80d457222c60781f7f4e",
+        "expected_text": "RING B: PATTERN\nON\nForward exit commits.\nLeaving now resets it.<Close>",
+        "text": "RING B: PATTERN\nON\nChoose Continue to confirm.\nReturn cancels settings.<Close>"
+      },
+      {
+        "id": 21,
+        "width": 58,
+        "height": 4,
+        "expected_text_sha256": "d6de340924d2c137e25f5318686919f400453e6a8e6666e896b96d52d3d0de3e",
+        "expected_text": "RING B: PATTERN\nCommitted setting:\nOFF\nSafety interlock active.<Close>",
+        "text": "RING B: PATTERN\nConfirmed setting:\nOFF\nSafety interlock active.<Close>"
+      },
+      {
+        "id": 26,
+        "width": 58,
+        "height": 4,
+        "expected_text_sha256": "f43d46fc91bb33217de1e01daf7bdb0f4b9fe205b3a6ffe6a1295e8b9019af7c",
+        "expected_text": "RING C: CONTAINMENT\nOFF\nForward exit commits.\nLeaving now resets it.<Close>",
+        "text": "RING C: CONTAINMENT\nOFF\nChoose Continue to confirm.\nReturn cancels settings.<Close>"
+      },
+      {
+        "id": 27,
+        "width": 58,
+        "height": 4,
+        "expected_text_sha256": "462984f91ad70d32679828f19dcf354222b0a99c50d5058abde1c54fcd4c1f25",
+        "expected_text": "RING C: CONTAINMENT\nON\nForward exit commits.\nLeaving now resets it.<Close>",
+        "text": "RING C: CONTAINMENT\nON\nChoose Continue to confirm.\nReturn cancels settings.<Close>"
+      },
+      {
+        "id": 28,
+        "width": 58,
+        "height": 4,
+        "expected_text_sha256": "f602a50adf4674277803c38d0f30ddf6487f63163752fd286bd1141506b8d4e3",
+        "expected_text": "RING C: CONTAINMENT\nCommitted setting:\nON\nSafety interlock active.<Close>",
+        "text": "RING C: CONTAINMENT\nConfirmed setting:\nON\nSafety interlock active.<Close>"
+      }
+    ]
+  }
+}

@@ -90,12 +90,14 @@ def prepare_quarantine_feedback(prepared: base.PreparedField) -> base.PreparedFi
 
 
 def feedback_metadata(prepared):
+    from modules.soylent_system.tools import surface_soylent_canonical_dialogue as wording
+
     editor = AtelScript(prepared.components[campaign.SCRIPT_INDEX])
     blocks = parse_dialogue(prepared.components[7]).blocks
     return {
         "field": SCENE, "entities": [entry[0] for entry in RELAYS],
         "action_pcs": [editor.get_script_pointer(entry[0], 2) for entry in RELAYS],
-        "instruction_dialogue_id": next(block.block_id for block in blocks if block.text == INSTRUCTIONS),
+        "instruction_dialogue_id": wording.dialogue_id_for_text(SCENE, blocks, INSTRUCTIONS),
         "solution": "Include Genome, Limiter and Nanomachines; exclude Caste Index",
         "selection": "Each deliberate interaction toggles the reading and reports its resulting state",
         "submitted_result": "Persistent and read-only; native east and west door actions unchanged",

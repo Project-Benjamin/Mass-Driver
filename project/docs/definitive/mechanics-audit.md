@@ -1,6 +1,7 @@
 # Definitive mechanics audit
 
-Date: 2026-09-07. Scope: USA retail Discs 1 and 2, existing content only.
+Baseline date: 2026-09-07. Scope: USA retail Discs 1 and 2, existing content only.
+Status annotations updated October 24, 2026.
 
 This document describes the original three corrections. The later
 [restoration verification](restoration-release.md) adds native CPU evidence,
@@ -8,11 +9,22 @@ the Deus camera guard, corrected food descriptions, and the Bulimy cap fix.
 Refer to [native weight verification](weight-verification.md) for the completed
 code-level weight investigation and its remaining gameplay limits.
 
-Three isolated binary corrections are implemented in
+Current source also includes Billy's equipped Ether-ammunition repair and the
+two-instruction Aegissol mental-immunity destination correction. The latter
+composes with the Igissol/Aegissol item-mask repairs; see the
+[status consumable proof](consumable-verification.md). There are now four
+isolated battle selectors plus the Gear-shop selector. The newest item repair
+postdates r7; exact r8 verifies normal acquisition, targeting, consumption and
+both immunity grants. Its Physimentsol use had no active ailment, so a live
+combined cure remains separate from the native CPU proof.
+
+The initial three isolated binary corrections are implemented in
 `modules/definitive/mechanics.py`. They have passed binary and compression
-checks against both configured retail discs. **No emulator test or full-game
-playthrough has been performed for these corrections.** This is an initial
-audited subset, not a claim that every spell, item, or game bug is fixed.
+checks and subsequent native CPU proofs against both configured retail discs.
+Composed campaign images have also passed finite native battles and Save/Continue
+checks. The isolated Charger, Def Up and Gear-shop gameplay matrices below remain
+open. This is an audited subset, not a claim that every spell, item or game bug
+is fixed; see [current native acceptance](../campaign-native-acceptance.md).
 
 ## Implemented corrections
 
@@ -64,7 +76,7 @@ resources. Disc 2's physical FAT index is canonical ID minus five.
 The builder API is `build_mechanics_replacements(read_canonical, fixes)`.
 It returns a dictionary of canonical replacements and a JSON-ready audit.
 The reader belongs to the builder so input reads can be recorded by the
-project's source tracking. `SUPPORTED_FIX_IDS` lists the three selectors.
+project's source tracking. `SUPPORTED_FIX_IDS` lists the current selectors.
 The packed-battle and decoded-battle APIs select only `BATTLE_FIX_IDS`.
 
 Only exact clean preimages are accepted. Unknown selections, duplicates,
@@ -79,7 +91,7 @@ Validation command:
 python -m unittest modules.definitive.tests.test_mechanics -v
 ```
 
-Result: 11 tests passed. Tests exercise both configured retail discs, selected
+The initial baseline recorded 11 tests passed. Tests exercise both configured retail discs, selected
 instruction boundaries, Charger multipliers, status masks, Gear-shop bytes,
 compression round-trips, canonical reads, and rejection of modified inputs.
 Tests that require user retail discs skip explicitly when none are configured.
@@ -96,33 +108,38 @@ hundredths of a pound = 22 × (10 × (fixed byte + mutable byte) + tenths byte)
 
 Its combat curves are a **project design**, with Fei's initial 167.20 lb as
 neutral, heavier characters receiving more physical Attack and slower ATB.
-Those constants were not recovered as an original Square formula. Installing
-them as an undisputed bug fix would violate the distinction between repairing
-existing behavior and changing balance. The definitive fixes therefore leave
-that option unapplied. The shared implementation remains unchanged.
+Those constants were not recovered as an original Square formula. The retail
+repair bundle leaves this legacy shared option unapplied and its implementation
+unchanged. The user's subsequent request is implemented separately in
+`modules/definitive/body_weight.py`, using per-character native baselines and an
+explicit authored curve. See the [body-weight design](body-weight-design.md).
+It is selected independently of repair claims.
 
 Body weight, Gear total weight, and Gear accessory load are distinct fields.
 The [matching decompilation's Gear structure](https://github.com/ladysilverberg/xenogears-decomp/blob/main/include/main/game.h)
 identifies equipment weight separately from total weight. This confirms that
 a body-weight damage/ATB hook cannot certify the Gear-weight mechanic.
 
-Still required: independently trace native food/consumable changes and clamp
-behavior, verify memory-card persistence and menu display, then test Gear
-accessory-load limits and their actual effect on battle readiness. Lack of
-a verified body-weight combat consumer is not evidence for a particular new
-balance curve. The current audit makes no claim that food or weight saving
-is broken.
+Native food/consumable changes, gain caps, display and card-copy code are now
+traced. A legitimate meal, Status display, native Save/cold Continue and an
+ordinary post-meal battle passed on exact r3 media. Native use of all four
+weight items, controlled damage/ATB comparisons and the Gear accessory-load
+gameplay matrix remain separate checks. No original body-weight combat formula
+has been established, and the audit does not claim that native food or weight
+saving was broken.
 
 ## Remaining bug and spell/item queue
 
-These are investigation targets, not installed fixes:
+Current repair status and remaining investigation targets:
 
 | Target | Evidence and next check |
 | --- | --- |
-| Deus first battle HP-halving freeze at a side angle | Upstream Bug Fixes page documents the trigger. Isolate its battle-resource patch and reproduce both camera positions before claiming fixed. |
-| Billy ammunition handling | [Author's ammo-fix commit](https://github.com/PWBuild-Team/Perfect_Works_Build/commit/7a9f6e74826c623e028793194a5017a71d320a8b) changes both overlay 38 and resource 2746. A single overlay replacement is not sufficient evidence; inspect event scripts and ammunition transitions together. |
+| Deus first battle HP-halving freeze at a side angle | Guarded overlay/script repair and native CPU proofs are implemented. Historical r5 repeated HP-halving playback and normal victory passed; a systematic camera-angle matrix remains separate. See [Deus verification](deus-fix-verification.md). |
+| Billy ammunition handling | A minimal native-code repair and guarded both-disc CPU transitions are implemented. Controlled in-game ammunition changes remain open; source/script dependencies are documented in [Billy verification](billy-ammo-verification.md). |
+| Physimentsol and accessory descriptions | Both item copies now cure PHY/MNT together without enabling menu use. Goddess Robe/Mermaid Ring identify Ether Defense and Life Stone identifies battle recovery. [Native CPU/composition checks](consumable-verification.md) pass; exact r8 verifies normal acquisition/targeting/consumption, with no active ailment for the Physimentsol use. |
 | Bracer, Wither, Weaken, status durations and immunities | Upstream history describes repairs, but [Battle Executable edits](https://github.com/PWBuild-Team/Perfect_Works_Build/wiki/Battle-Executable-edits) shows they share broad changes with new effect handling and rebalancing. Extract no code until retail semantics and dependencies are independently separated. |
-| Ether Veiler, healing/resurrection and elemental resistance cases | Establish reproducible retail cases and inspect native effect tables. Do not turn community reports into fixes without evidence. |
+| Ether Veiler, healing/resurrection and elemental resistance cases | Four ring descriptions and Ether Veiler's conditional description now reflect native code/tables without changing effects. Legitimate Hob-Jerky use passed with capped healing. Broader execution, immunity, stacking and uncapped recovery cases remain open; see [item/spell verification](item-spell-verification.md). |
+| Coin of Fate | Both-disc source/acquisition scans and bounded native equipment, FX-selector and Heaven Cent damage cases identify no supported repair or normal acquisition route. Preserve its row and Heaven Cent; no invented effect or reward is added. Partial field graphs and computed acquisition callbacks remain explicit limits. [Private review](../../work/campaign-20261023/coin-of-fate-audit/coin-review.md). |
 | Every other item/spell | Inventory every native item/ability row and its targets, cost, effect, duration, cap and immunity. A missing issue report is not a passing test. |
 
 Keep balance changes such as increased stats, altered learn levels, revised

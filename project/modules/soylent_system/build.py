@@ -10426,7 +10426,7 @@ def _prepare_resonance_annex(
     )
 
 
-def prepare_campaign(
+def _prepare_v240_foundation(
     source_disc: Path | str,
     donor_disc: Path | str,
     *,
@@ -10615,6 +10615,81 @@ def prepare_campaign(
     return tuple(fields), tuple(donors), title_resources
 
 
+def _prepare_canonical_candidate(
+    source_disc: Path | str,
+    donor_disc: Path | str,
+    *,
+    include_title: bool = True,
+    clinic_resource_overrides: Mapping[int, bytes] | None = None,
+    retail_disc2: Path | str | None = None,
+):
+    """Layer the canonical revision over the independently frozen V240 base.
+
+    This private preparation entry point supports byte-level review before a
+    new release contract is recorded. Public builds use ``prepare_campaign``
+    below, which additionally requires that exact reviewed output contract.
+    """
+    from modules.soylent_system import encounters
+    from modules.soylent_system.tools import surface_soylent_canonical_dialogue as wording
+    from modules.soylent_system.tools import surface_soylent_canonical_scene as scene
+    from modules.soylent_system.tools import surface_soylent_native_title as native
+    from modules.soylent_system.tools import surface_soylent_arrival as arrival
+    from modules.soylent_system.tools import surface_soylent_clinic_collision as clinic_collision
+    from modules.soylent_system.tools import surface_soylent_quarantine_floor as quarantine_floor
+    from modules.soylent_system.tools import surface_soylent_resonance_exit as resonance_exit
+    from modules.soylent_system.tools import surface_soylent_sorting_floor as sorting_floor
+    from modules.soylent_system.tools import surface_soylent_core_control_scene as core_scene
+    from modules.soylent_system.tools import surface_soylent_meld_observation as meld_scene
+    from modules.soylent_system.tools import surface_soylent_generation_floor as generation_floor
+
+    fields, donors, title = _prepare_v240_foundation(
+        source_disc, donor_disc, include_title=include_title,
+        clinic_resource_overrides=clinic_resource_overrides,
+    )
+    encounters.validate_sources(source_disc, donor_disc, resource_overrides=clinic_resource_overrides)
+    fields = tuple(wording.prepare_canonical_dialogue(item) for item in fields)
+    donors = tuple(wording.prepare_canonical_dialogue(item) for item in donors)
+    fields = tuple(clinic_collision.prepare_clinic_collision(item) for item in fields)
+    donors = tuple(clinic_collision.prepare_clinic_collision(item) for item in donors)
+    fields = tuple(scene.prepare_canonical_scene(item) for item in fields)
+    fields = tuple(arrival.prepare_arrival(item) for item in fields)
+    fields = tuple(encounters.prepare_encounters(native.prepare_native_save_field(item)) for item in fields)
+    fields = tuple(quarantine_floor.prepare_quarantine_floor(item) for item in fields)
+    fields = tuple(sorting_floor.prepare_sorting_floor(item) for item in fields)
+    fields = tuple(core_scene.prepare_core_control_scene(item) for item in fields)
+    fields = tuple(meld_scene.prepare_meld_observation(item) for item in fields)
+    fields = tuple(generation_floor.prepare_generation_floor(item) for item in fields)
+    donors = tuple(encounters.prepare_encounters(native.prepare_native_save_field(item)) for item in donors)
+    donors = tuple(resonance_exit.prepare_resonance_exit(item) for item in donors)
+    if include_title:
+        if retail_disc2 is None:
+            from shared.project_registry import load_registry, configured_path
+            registry = load_registry(PROJECT_ROOT)
+            retail_disc2 = configured_path(PROJECT_ROOT, registry['sources']['retail_disc2'].get('path'),
+                                          'sources.retail_disc2.path')
+        title = native.prepare_native_title_resources(title, retail_disc2=retail_disc2)
+    _validate_prepared_graph(fields, donors)
+    return fields, donors, title
+
+
+def prepare_campaign(
+    source_disc: Path | str,
+    donor_disc: Path | str,
+    *,
+    include_title: bool = True,
+    clinic_resource_overrides: Mapping[int, bytes] | None = None,
+    retail_disc2: Path | str | None = None,
+):
+    """Prepare the current canonical dungeon with frozen input/output guards."""
+    from modules.soylent_system.tools.surface_soylent_release_contract import assert_release
+    result = _prepare_canonical_candidate(
+        source_disc, donor_disc, include_title=include_title,
+        clinic_resource_overrides=clinic_resource_overrides, retail_disc2=retail_disc2,
+    )
+    assert_release(*result, include_title=include_title)
+    return result
+
+
 def _assert_final_identities(
     fields: Sequence[base.PreparedField],
     donors: Sequence[base.PreparedDonorField],
@@ -10693,11 +10768,63 @@ def _write_campaign_manifest(
     from modules.soylent_system.tools import surface_soylent_clinical_discoveries as clinical_discoveries
     from modules.soylent_system.tools import surface_soylent_clearance_report as clearance_report
 
+    from modules.soylent_system.tools import surface_soylent_canonical_dialogue as canonical_dialogue
+    from modules.soylent_system.tools import surface_soylent_canonical_scene as canonical_scene
+    from modules.soylent_system.tools import surface_soylent_native_title as native_title
+    from modules.soylent_system.tools import surface_soylent_clinic_collision as clinic_collision
+    from modules.soylent_system.tools import surface_soylent_quarantine_floor as quarantine_floor
+    from modules.soylent_system.tools import surface_soylent_resonance_exit as annex_exits
+    from modules.soylent_system import encounters
     campaign = blueprint.to_manifest()
+    installed_dialogue = {
+        item.spec.identity.scene: parse_dialogue(item.components[7]).blocks for item in fields
+    } | {
+        item.identity.scene: parse_dialogue(item.components[7]).blocks for item in donors
+    }
+
+    def installed_or_canonical_text(scene: int, block_id: int, baseline_text: str) -> str:
+        """Use emitted words; omitted synthetic rooms use the reviewed revision.
+
+        Public preparation validates the complete room contract. The writer is
+        also exercised independently by narrow materialization fixtures, where
+        an absent room must not turn inventory/option checks into disc builds.
+        A room that is present still has to contain its claimed dialogue ID.
+        """
+        if scene not in installed_dialogue:
+            return canonical_dialogue.resolve_text(scene, baseline_text)
+        blocks = installed_dialogue[scene]
+        if not 0 <= block_id < len(blocks):
+            raise SurfaceCampaignBuildError(f"Prepared field {scene} is missing manifest dialogue {block_id}")
+        return blocks[block_id].text
+
     from modules.soylent_system.tools import surface_soylent_finale_closure as finale_closure
     from modules.soylent_system.tools import surface_soylent_final_guidance as final_guidance
     from modules.soylent_system.tools import surface_soylent_quarantine_committed_visuals as committed_visuals
     from modules.soylent_system.tools import surface_soylent_production_shutdown_visuals as production_visuals
+    from modules.soylent_system.tools import surface_soylent_sorting_floor as sorting_floor
+    from modules.soylent_system.tools import surface_soylent_core_control_scene as core_scene
+    from modules.soylent_system.tools import surface_soylent_meld_observation as meld_scene
+    contained_scenes = {}
+    from modules.soylent_system.tools import surface_soylent_generation_floor as generation_floor
+    for item in fields:
+        number = item.spec.identity.scene
+        texts = [block.text for block in installed_dialogue.get(number, ())]
+        if number == 625 and meld_scene.MENU in texts:
+            contained_scenes[number] = meld_scene.observation_metadata(item)
+        elif number == 626 and core_scene.MENU_TEXT in texts:
+            contained_scenes[number] = core_scene.scene_metadata(item)
+
+    def current_story_metadata(item):
+        number = item.spec.identity.scene
+        if number == 625 and number in contained_scenes:
+            details = contained_scenes[number]
+            return {"field": 625, "entity": 0, "slot": 1,
+                    "action_pc": details["action_pc"],
+                    "kind": "contained_witness_and_aftermath",
+                    "observation": details,
+                    "retained_console_action": "Stored; the observation director owns the active witness"}
+        return story_finish.story_metadata(item)
+
     campaign.update(
         {
             "format": OUTPUT_FORMAT,
@@ -10705,13 +10832,30 @@ def _write_campaign_manifest(
             "source_disc": Path(source_disc).resolve().name,
             "donor_disc": Path(donor_disc).resolve().name,
             "technical_foundation": "v173 reciprocal-door conversion",
-            "final_release": {"content_version": "1.1", "revision": 240,
-                              "content_status": "final", "runtime_acceptance": "pending"},
+            "final_release": {"content_version": "1.2", "revision": 241,
+                              "content_status": "canonical completion candidate", "runtime_acceptance": "pending"},
             "production_shutdown_visuals": [production_visuals.shutdown_visuals_metadata(item)
                                             for item in fields if item.spec.identity.scene == 624],
             "finale_closure": [finale_closure.closure_metadata(item)
                                for item in fields if item.spec.identity.scene == 622],
-            "final_guidance": final_guidance.final_guidance_metadata(),
+            "final_guidance": final_guidance.final_guidance_metadata(donors),
+            "canonical_dialogue": canonical_dialogue.revision_metadata(),
+            "canonical_climax": [canonical_scene.scene_metadata(item)
+                                  for item in fields if item.spec.identity.scene == 622],
+            "native_save_returns": native_title.native_save_metadata(),
+            "clinic_contact_fix": clinic_collision.collision_metadata(),
+            "annex_return_interactions": annex_exits.exit_metadata(),
+            "quarantine_floor_interactions": [quarantine_floor.quarantine_floor_metadata(item)
+                                               for item in fields if item.spec.identity.scene == 620],
+            "sorting_floor_interactions": [sorting_floor.sorting_floor_metadata(item)
+                                            for item in fields if item.spec.identity.scene == 624
+                                            and len(item.header) >= sorting_floor.ROOF_RECORD_OFFSET + 16
+                                            and item.header[sorting_floor.ROOF_RECORD_OFFSET] == sorting_floor.NATIVE_HIDE_FLAG],
+            "contained_production_scenes": [contained_scenes[number] for number in sorted(contained_scenes)],
+            "generation_floor_interactions": [generation_floor.generation_floor_metadata(item)
+                                                for item in fields if item.spec.identity.scene == 622
+                                                and ScriptEditor(item.components[5]).bytecode[0x1034:0x1036] == struct.pack("<h", -620)],
+            "random_encounters": encounters.policy(),
             "quarantine_committed_visuals": [committed_visuals.committed_visuals_metadata(item)
                                             for item in fields if item.spec.identity.scene == 620],
             "playtest": dict(playtest or {"one_hit_kills": False}),
@@ -10724,7 +10868,7 @@ def _write_campaign_manifest(
                                     for item in fields if item.spec.identity.scene == 620],
             "clinical_discoveries": [clinical_discoveries.discovery_metadata(item)
                                      for item in donors if item.identity.scene in (591, 592, 594)],
-            "story_completion": [story_finish.story_metadata(item)
+            "story_completion": [current_story_metadata(item)
                                  for item in fields if item.spec.identity.scene in (625, 622)],
             "music": {
                 "track": KRELIAN_LAB_MUSIC_TRACK,
@@ -11247,9 +11391,11 @@ def _write_campaign_manifest(
                             SERVICE_FUTURE_LAB_HANDOFF_DIALOGUE_ID
                         ),
                         "dialogue": (
-                            final_guidance.TEXT[565].removesuffix(
-                                "<Close>"
-                            )
+                            installed_or_canonical_text(
+                                565,
+                                SERVICE_FUTURE_LAB_HANDOFF_DIALOGUE_ID,
+                                final_guidance.TEXT[565],
+                            ).removesuffix("<Close>")
                         ),
                         "policy": (
                             "solid and dialogue-only; no sound, leaf helper, "
@@ -12225,9 +12371,11 @@ def _write_campaign_manifest(
                         {
                             "entity": entity,
                             "dialogue_id": dialogue_id,
-                            "text": INTAKE_WAITING_AREA_HOPEFUL_DIALOGUES[
-                                dialogue_id
-                            ].removesuffix("<Close>"),
+                            "text": installed_or_canonical_text(
+                                621,
+                                dialogue_id,
+                                INTAKE_WAITING_AREA_HOPEFUL_DIALOGUES[dialogue_id],
+                            ).removesuffix("<Close>"),
                         }
                         for entity, (_action_pc, dialogue_id) in sorted(
                             INTAKE_NATIVE_DIALOGUE_ACTIONS.items()
@@ -12239,7 +12387,9 @@ def _write_campaign_manifest(
                     "field": 621,
                     "entity": INTAKE_BOY_ENTITY,
                     "dialogue_id": INTAKE_BOY_DIALOGUE_ID,
-                    "text": INTAKE_BOY_DIALOGUE.removesuffix("<Close>"),
+                    "text": installed_or_canonical_text(
+                        621, INTAKE_BOY_DIALOGUE_ID, INTAKE_BOY_DIALOGUE
+                    ).removesuffix("<Close>"),
                 },
             },
             "rooms_prepared": [
@@ -12741,8 +12891,11 @@ def _write_campaign_manifest(
                     "550's compact diagnostic-room walkmesh"
                 ),
                 "models": (
-                    "byte-identical within each retained source; every retained "
-                    "actor record remains byte-identical and in original order; "
+                    "model data is byte-identical within each retained source; "
+                    "original actor records retain their relative order, with "
+                    "only Sorting node125's roof visibility flag changing to 0x20; "
+                    "Quarantine inserts four blank floor-controller records "
+                    "before its unchanged original static records; "
                     "fields 567 and 591-594 preserve the complete static "
                     "examination bed, and each of 591-594 keeps the illuminated "
                     "medical workstation; "
@@ -12750,13 +12903,20 @@ def _write_campaign_manifest(
                     "preserves the six-model baked diagnostic scanner shell"
                 ),
                 "encounters": (
-                    "random encounters remain disabled; field 550 zeroes every "
-                    "weight and replaces only unused slot 15 with a fixed, no-Escape "
-                    "Solaris Guard/Security Cube formation from field 551; field "
-                    "567 zeroes every weight without replacing any formation"
-                    "; fields 591-594 independently retain that same zero-weight "
-                    "clinic encounter table; recovered field 590 retains its "
-                    "zero-weight encounter table"
+                    "Only Service Manifold 565 runs random patrols, using exact "
+                    "native Solaris Security Cube formations with ordinary Escape. "
+                    "The existing shutdown flag stops patrols on completed revisits. "
+                    "Every other random weight is zero; fixed clinic slot 15 and "
+                    "Sufal slot 9 remain unchanged and excluded from random selection. "
+                    "Enemy statistics, models, AI and rewards retain the normalized "
+                    "donor identities; the explicit one-hit build option remains separate."
+                ),
+                "camera_scene_adaptations": (
+                    "Sorting hides only its overhead roof node and moves two "
+                    "existing feed targets onto the original maintenance floor. "
+                    "Core and Meld use contained native camera scenes with explicit "
+                    "choices and reciprocal departures instead of a fictitious floor. "
+                    "All model geometry and walkmesh data remain unchanged."
                 ),
                 "new_actor_records": (
                     "field 623 adds two model-backed instances of its existing "
@@ -12770,7 +12930,9 @@ def _write_campaign_manifest(
                 ),
                 "field_changes": (
                     f"{len(blueprint.ENDPOINTS)} reciprocal blueprint endpoints "
-                    "remain deliberate physical X routes; field 620 e24 "
+                    "retain their reciprocal destinations; departures in the "
+                    "contained Core (626) and Meld (625) scenes use explicit menus, "
+                    "while ordinary room doors retain deliberate physical X; field 620 e24 "
                     "commits diagnostic clearance before its native continuation, "
                     "and every examination-room return requires a deliberate "
                     "X press on e17:s2's native leaf/action path; no coordinate "
@@ -12807,6 +12969,7 @@ def build_campaign(
     *,
     force: bool = False,
     one_hit_kills: bool = False,
+    retail_disc2: Path | str | None = None,
 ) -> tuple[
     tuple[base.PreparedField, ...],
     tuple[base.PreparedDonorField, ...],
@@ -12814,7 +12977,8 @@ def build_campaign(
 ]:
     if type(one_hit_kills) is not bool:
         raise SurfaceCampaignBuildError("one_hit_kills must be a boolean")
-    fields, donors, title_resources = prepare_campaign(source_disc, donor_disc)
+    preparation_options = {'retail_disc2': retail_disc2} if retail_disc2 is not None else {}
+    fields, donors, title_resources = prepare_campaign(source_disc, donor_disc, **preparation_options)
     playtest_resources = ()
     playtest = {"one_hit_kills": False}
     if one_hit_kills:
@@ -12873,6 +13037,8 @@ def build_parser() -> argparse.ArgumentParser:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--source-disc", type=Path, required=True)
     parser.add_argument("--donor-disc", type=Path, required=True)
+    parser.add_argument("--retail-disc2", type=Path,
+                        help="Checked USA retail Disc 2 for the native standalone title")
     parser.add_argument("--output", type=Path, required=True)
     parser.add_argument("--force", action="store_true")
     parser.add_argument("--build-disc", action="store_true")
@@ -12901,6 +13067,7 @@ def main(argv: Sequence[str] | None = None) -> int:
             args.output,
             force=args.force,
             one_hit_kills=one_hit_kills,
+            **({'retail_disc2': args.retail_disc2} if args.retail_disc2 is not None else {}),
         )
         print(
             "Prepared cohesive Surface Soylent rooms: "

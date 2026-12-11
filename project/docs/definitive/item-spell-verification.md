@@ -7,6 +7,24 @@ identical to retail. Two incorrect food descriptions were independently
 confirmed and a guarded correction was implemented. Whole-game effect
 semantics and gameplay remain incomplete.
 
+October 23 update: the current guarded description pass also corrects four
+ring tooltips, two Ether Defense bonuses, and the native conditions of Ether
+Veiler and Life Stone, without changing their effects or equipment data.
+The [Physimentsol repair](consumable-verification.md) also corrects both native
+item-table copies to cure PHY and MNT ailments; menu use stays disabled.
+The subsequent Igissol/Aegissol repair selects their existing immunity branches
+and corrects Aegissol's native destination to the mental-immunity word. Actual
+CPU status gates and Play Dead controls pass on both discs. Exact r8 also
+verifies normal purchase, targeting, consumption and both immunity grants.
+The Physimentsol use had no active ailment, so its combined cure remains
+separately supported by native CPU cases.
+These are native-code/table findings, not
+whole-game item certification. A fresh r3 native route also looted and used
+Hob-Jerky normally (HP14→55, quantity6→5); the maximum-HP cap means that single
+use does not establish an uncapped recovery amount. See the
+[campaign acceptance record](../campaign-native-acceptance.md) for exact-build
+coverage and remaining controlled item/status cases.
+
 ## Confirmed corrections
 
 | Item | Previous description | Actual native recovery | Corrected description |
@@ -45,11 +63,11 @@ Implementation:
   `build_description_replacements(read) -> ({2594: bytes}, audit)`.
 - It requires the exact clean USA 2594 hash and guards the independently
   traced menu and battle inventory instructions.
-- Only description members 14 and 41 are recompressed. All other 54
-  compressed archive members remain byte-identical. The native archive remains
-  40,336 bytes.
-- Patched resource SHA-256:
-  `5e3e38f3d88060c7378d51b798b098054d1eb45a706390e30a6e5166fdef8baa`.
+- The description pass recompresses members 14, 40 and 41; all other 53 packed
+  members remain exact. Its current resource SHA-256 is
+  `e92759bd8918d3b99ea07257a644715e5f4f437db9ec1b700b0b7e45db8c9a17`.
+  The separate Physimentsol composition then changes only item member 0;
+  [its verification](consumable-verification.md) records the complete identities.
 
 The original baseline artifacts retain both discrepancies. Run the audit on
 a rebuilt candidate to verify the corrected descriptions are actually in that
@@ -112,9 +130,17 @@ engineering references, not certification of every effect.
   status duration and immunity, resurrection, support effects and equipment
   interactions remain unverified outside separately documented mechanics
   tests. A row inventory or a lack of reported bugs is not a passing test.
-- The food correction does not resolve or certify Bracer, Wither, Weaken,
-  Ether Veiler, EtherDoubler, Life Stone, learning/experience accessories, or
-  every other outstanding gameplay issue.
+- Targeted Ether Veiler/Life Stone and bonus-description evidence now has its
+  own regressions; it does not certify every interaction. Bounded native
+  learning/experience accessory controls work, with full gameplay coverage
+  still separate. Bracer, Wither, Weaken, EtherDoubler and remaining interactions
+  retain separate investigation requirements.
+- The October24 [Coin of Fate review](../../work/campaign-20261023/coin-of-fate-audit/coin-review.md)
+  finds no supported normal-gameplay repair. Both-disc acquisition scans identify
+  no normal route; complete native equipment rebuild, FX selection and bounded
+  Heaven Cent damage cases show no difference. This does not establish global
+  inertness in every possible event. Coin remains outside added rewards and
+  original Heaven Cent is preserved.
 
 ## Reproduce
 

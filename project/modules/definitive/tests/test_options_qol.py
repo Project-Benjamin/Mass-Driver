@@ -21,6 +21,16 @@ class OptionTests(unittest.TestCase):
                 Options.from_dict(value)
         self.assertFalse(Options.from_dict({"bug_fixes": False}).bug_fixes)
 
+    def test_speaker_colors_are_exclusive_and_old_yellow_selection_remains_valid(self):
+        self.assertTrue(Options.from_dict({"green_names": True}).green_names)
+        self.assertTrue(Options.from_dict({"yellow_names": True}).yellow_names)
+        with self.assertRaisesRegex(ValueError, "not both"):
+            Options.from_dict({"green_names": True, "yellow_names": True})
+        self.assertTrue(Options.from_dict({"weight_fix": True}).weight_fix)
+        for key in ("green_names", "mass_driver", "weight_fix", "merkava"):
+            with self.assertRaises(ValueError):
+                Options.from_dict({key: 1})
+
 
 class RewardTests(unittest.TestCase):
     def fixture(self):

@@ -2,7 +2,11 @@
 
 This is the historical baseline audit. The subsequent Deus correction is
 documented in [deus-fix-verification.md](deus-fix-verification.md), and its
-installed release in [restoration-release.md](restoration-release.md).
+historical artifact in [restoration-release.md](restoration-release.md).
+The subsequent [Billy repair](billy-ammo-verification.md) and
+[October native acceptance](../campaign-native-acceptance.md) supersede the
+corresponding pending statuses below; this baseline's image results remain
+historical.
 
 Audit date: 2026-09-07. **The claim that all bugs have been fixed is false for
 the inspected build.** The two game images contain the three implemented

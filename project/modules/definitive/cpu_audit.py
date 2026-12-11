@@ -132,6 +132,53 @@ def gear_shop_cases(data):
     return rows
 
 
+def billy_ammo_cases(decoded, ammo_table):
+    """Execute real Ether-shot setup across every six-element ammo switch.
+
+    ``ammo_table`` is decoded battle archive 2614 member 36, whose weapon
+    records have the native 16-byte stride. The battle loader copies records
+    50..97 to 0x800D2500. Cached elements deliberately keep the old ammo value.
+    Only the active attack's element byte may change; the character/ammo data
+    must survive unchanged. This is CPU-block evidence, not a complete battle.
+    """
+    if not 1600 <= len(ammo_table) <= 1607:
+        raise CpuAuditError("Native 100-record weapon table required")
+    machine = Machine(decoded, BATTLE_BASE)
+    machine.write(0x800D2500, ammo_table[50 * 16:98 * 16])
+    machine.write(0x800C34B0, struct.pack("<I", 0x80110000))
+    machine.write(0x800C3DFC, struct.pack("<I", 0x80120000))
+    rows = []
+    for party_slot in range(3):
+        actor = 0x80100000 + party_slot * 0x170
+        machine.write(0x800C3E00, struct.pack("<I", actor))
+        for attack_index in (4, 5):
+            machine.write(0x80115FC2, bytes([attack_index]))
+            for previous in range(67, 73):
+                for equipped in range(67, 73):
+                    record = bytearray((i * 37 + party_slot) & 255 for i in range(0xA4))
+                    record[0x56] = 4  # Billy's native command loadout.
+                    record[0xC] = record[0x14] = ammo_table[previous * 16 + 0xC]
+                    # Make the other slot distinct, so using the wrong one fails.
+                    other = 67 + (equipped - 66) % 6
+                    record[0x70:0x72] = bytes((equipped, other) if attack_index == 4
+                                             else (other, equipped))
+                    machine.write(actor, record)
+                    attack = bytearray([0x55] * 40)
+                    machine.write(0x80120000, attack)
+                    machine.run(BATTLE_BASE + 0x2485C, BATTLE_BASE + 0x248C0)
+                    actual = machine.read(0x80120022, 1)[0]
+                    expected = ammo_table[equipped * 16 + 0xC]
+                    attack[0x22] = expected
+                    passed = (machine.read(actor, len(record)) == record
+                              and machine.read(0x80120000, len(attack)) == attack
+                              and machine.read(0x800D2500, 48 * 16) == ammo_table[800:1568])
+                    rows.append({"party_slot": party_slot, "attack_index": attack_index,
+                                 "previous_ammo": previous, "equipped_ammo": equipped,
+                                 "expected_element": expected, "actual_element": actual,
+                                 "passed": passed})
+    return rows
+
+
 def audit_routines(retail_battle, built_battle, retail_shop, built_shop):
     report = {}
     for name, check, original, built in (
@@ -174,6 +221,17 @@ def audit_release(folder: Path):
             packed = reader.read(38)
             return decompress_lzss(packed, int.from_bytes(packed[:4], "little")).data
         findings = audit_routines(decoded(original), decoded(built), original.read(2602), built.read(2602))
+        from modules.definitive.item_spell_audit import archive_members, decode_member
+        ammo_table = decode_member(archive_members(built.read(2614), 38)[36])
+        before = billy_ammo_cases(decoded(original), ammo_table)
+        after = billy_ammo_cases(decoded(built), ammo_table)
+        findings["billy_ether_ammo"] = {
+            "cases_per_variant": len(after),
+            "retail_failures": sum(not row["passed"] for row in before),
+            "built_failures": sum(not row["passed"] for row in after),
+            "retail_cases": before, "built_cases": after,
+        }
+        findings["passed"] = findings["passed"] and all(row["passed"] for row in after)
         report["discs"][str(disc)] = {"source_sha256": original_digest, "built_sha256": built_digest, **findings}
     report["passed"] = all(value["passed"] for value in report["discs"].values())
     return report

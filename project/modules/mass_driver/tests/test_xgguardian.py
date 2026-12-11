@@ -6,6 +6,11 @@ import struct
 import unittest
 from unittest.mock import patch
 
+from shared.tools.xgbattleai import (
+    parse_ai_block,
+    parse_stats_file,
+    validate_block,
+)
 from tools import xgguardian
 
 
@@ -22,6 +27,8 @@ def _sha256(data: bytes) -> str:
 
 def _synthetic_sources() -> tuple[bytes, bytes, bytes]:
     stats = bytearray(xgguardian.ENEMY_NAME_OFFSET + 32)
+    struct.pack_into("<8H", stats, 0, *xgguardian.PEDESTAL_AI_OFFSETS)
+    struct.pack_into("<H", stats, 0x30, xgguardian.AI_REGION_END)
     native_hp = struct.pack("<I", xgguardian.PEDESTAL_HP)
     stats[
         xgguardian.GEAR_CURRENT_HP_OFFSET :
@@ -51,6 +58,12 @@ def _synthetic_sources() -> tuple[bytes, bytes, bytes]:
         xgguardian.ENEMY_NAME_OFFSET :
         xgguardian.ENEMY_NAME_OFFSET + len(xgguardian.GUARDIAN_NAME)
     ] = xgguardian.GUARDIAN_NAME
+    block = xgguardian.guardian_ai_block()
+    region = xgguardian.AI_REGION_END - xgguardian.AI_REGION_START
+    expected[xgguardian.AI_REGION_START : xgguardian.AI_REGION_END] = (
+        block + b"\xFF" * (region - len(block))
+    )
+    struct.pack_into("<8H", expected, 0, *(xgguardian.AI_REGION_START,) * 8)
     return bytes(stats), model, bytes(expected)
 
 
@@ -65,7 +78,7 @@ class IsolatedGuardianTests(unittest.TestCase):
         self.assertEqual(len(xgguardian.PEDESTAL_NAME), 8)
         self.assertEqual(len(xgguardian.GUARDIAN_NAME), 8)
 
-    def test_transform_changes_only_name_and_hp_and_labels_destinations(
+    def test_transform_changes_only_name_hp_and_ai_and_labels_destinations(
         self,
     ) -> None:
         stats, model, expected = _synthetic_sources()
@@ -128,12 +141,57 @@ class IsolatedGuardianTests(unittest.TestCase):
                 + len(xgguardian.GUARDIAN_NAME),
             )
         )
+        allowed.update(range(16))
+        allowed.update(
+            range(xgguardian.AI_REGION_START, xgguardian.AI_REGION_END)
+        )
         self.assertTrue(
             all(
                 stats[index] == expected[index] or index in allowed
                 for index in range(len(stats))
             )
         )
+
+    def test_battle_script_is_a_valid_retail_block(self) -> None:
+        block_bytes = xgguardian.guardian_ai_block()
+        block = parse_ai_block(block_bytes)
+        self.assertEqual(block.to_bytes(), block_bytes)
+        self.assertEqual(validate_block(block), [])
+        self.assertEqual(block.sections[1:], (None, None, None))
+        self.assertLessEqual(
+            len(block_bytes),
+            xgguardian.AI_REGION_END - xgguardian.AI_REGION_START,
+        )
+        for value in (
+            xgguardian.GUARDIAN_HP,
+            xgguardian.REPAIR_THRESHOLD,
+            xgguardian.REPAIR_AMOUNT,
+        ):
+            self.assertEqual(value % 16, 0)
+
+    def test_battle_script_writes_current_not_maximum_hp(self) -> None:
+        # Opcode 2F writes maximum Gear HP when b == 0 (0x8007B834), so the
+        # repair must use b != 0.
+        script = xgguardian.guardian_turn_script()
+        writes = [word for word in script if word[0] == 0x2F]
+        reads = [word for word in script if word[0] == 0x2E]
+        self.assertEqual(writes, [bytes((0x2F, 0, 1, 0))])
+        self.assertEqual(reads, [bytes((0x2E, 0, 1, 0))])
+
+    def test_battle_script_keeps_retail_attacks_and_adds_countdown(self) -> None:
+        script = xgguardian.guardian_turn_script()
+        abilities = [word[2] for word in script if word[:2] == b"\x01\x01"]
+        self.assertEqual(set(abilities), {0x33, 0x35})
+        commits = [word[2] for word in script if word[:2] == b"\x01\x00"]
+        self.assertEqual(commits.count(0x0E), 1)
+        self.assertEqual(commits.count(0x0F), 1)
+        self.assertIn(
+            bytes((0x81, 1, xgguardian.CHARGE_TURN, 0)), script
+        )
+        self.assertIn(
+            bytes((0x85, 1, xgguardian.BARRAGE_TURN, 0)), script
+        )
+        self.assertEqual(xgguardian.CHARGE_TURN + 1, xgguardian.BARRAGE_TURN)
 
     def test_wrong_stats_hash_is_rejected(self) -> None:
         stats, _, _ = _synthetic_sources()
@@ -196,6 +254,18 @@ class IsolatedGuardianTests(unittest.TestCase):
                 + len(xgguardian.GUARDIAN_NAME)
             ],
             xgguardian.GUARDIAN_NAME,
+        )
+        self.assertEqual(len(output), len(source))
+        self.assertEqual(
+            output[xgguardian.AI_REGION_END :],
+            source[xgguardian.AI_REGION_END :]
+            .replace(xgguardian.PEDESTAL_NAME, xgguardian.GUARDIAN_NAME, 1),
+        )
+        stats = parse_stats_file(output)
+        self.assertEqual(stats.ai_offsets, (xgguardian.AI_REGION_START,) * 8)
+        self.assertEqual(stats.name(0), "Guardian")
+        self.assertEqual(
+            stats.ai_block(0).to_bytes(), xgguardian.guardian_ai_block()
         )
 
     @unittest.skipUnless(

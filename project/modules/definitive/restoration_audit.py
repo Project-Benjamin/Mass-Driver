@@ -66,6 +66,7 @@ def _verify_output(folder: Path, record: dict) -> Path:
 def audit_release(folder: Path) -> dict:
     # Lazy import keeps the audit dependency out of the production builder.
     from modules.definitive.restoration import build_restoration_replacements
+    from modules.definitive.frame_hp_fix import build_frame_hp_replacements
 
     folder = Path(folder).resolve()
     receipt_path = folder / "project-build.json"
@@ -117,6 +118,11 @@ def audit_release(folder: Path) -> dict:
         expected, regeneration = {}, {}
         if options.bug_fixes:
             expected, regeneration["restoration"] = build_restoration_replacements(original.read)
+        if options.weight_fix:
+            from modules.definitive.body_weight import build_body_weight_replacements
+            expected, regeneration["body_weight"] = build_body_weight_replacements(original.read, expected)
+        if options.bug_fixes:
+            expected, regeneration["field_frame_hp"] = build_frame_hp_replacements(original.read, expected)
         if options.double_xp:
             expected, regeneration["double_xp"] = patch_rewards(original.read, expected)
         checked = verify_expected_resources(built.read, expected, manifest["discs"][str(disc)]["replacements"])

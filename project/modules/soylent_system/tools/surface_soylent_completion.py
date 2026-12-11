@@ -241,11 +241,17 @@ def prepare_production_puzzle(prepared: base.PreparedField) -> base.PreparedFiel
 def puzzle_metadata(prepared: base.PreparedField) -> dict[str, object]:
     """Return final action identities and the player-visible state contract."""
 
+    from modules.soylent_system.tools import surface_soylent_canonical_dialogue as wording
+
     scene = prepared.spec.identity.scene
     puzzle = PUZZLES[scene]
     editor = AtelScript(prepared.components[campaign.SCRIPT_INDEX])
     consoles = campaign.SORTER_CONSOLES if scene == 624 else campaign.CORE_CONSOLES
-    entities = _console_entities(editor, consoles)
+    if scene == 624:
+        from modules.soylent_system.tools.surface_soylent_sorting_floor import floor_console_entities
+        entities = floor_console_entities(editor)
+    else:
+        entities = _console_entities(editor, consoles)
     blocks = parse_dialogue(prepared.components[7]).blocks
     controls = []
     for index, (entity, title) in enumerate(zip(entities, puzzle.names, strict=True)):
@@ -278,7 +284,7 @@ def puzzle_metadata(prepared: base.PreparedField) -> dict[str, object]:
         "forward_exit_action_pc": editor.get_script_pointer(1, 2),
         "commit": "successful forward exit, after the completion receipt closes",
         "editable_interaction": "current setting, then choices; instructions are optional and return to the current setting and choices",
-        "instructions_dialogue_id": _dialogue_id(prepared.components[7], puzzle.instruction),
+        "instructions_dialogue_id": wording.dialogue_id_for_text(scene, blocks, puzzle.instruction),
         "unsolved_reentry": "uncommitted choices reset; explained in optional instructions and every staged-setting confirmation",
         "solved_reentry": "committed settings are read-only; forward exit remains open",
         "leave_choice": "state-neutral",

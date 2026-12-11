@@ -30,7 +30,8 @@ Keyboard: arrows move, K confirms/Cross, L cancels/Circle, J is Square, I is
 Triangle, Enter is Start, Backspace is Select, Q/E are L1/R1, and 1/3 are L2/R2.
 Space pauses, Escape opens the pause menu, and F11 toggles fullscreen. A standard
 SDL controller is mapped automatically; physical controller acceptance is tested
-separately. Use the game's memory cube to save and **Continue** to reload.
+separately. Choose **Mass-Driver** on the title screen. In V181, the other two
+destinations are disabled and the title does not offer Continue.
 
 Cards, settings, states and the BIOS stay in the installation's **UserData**
 folder. Reinstall/repair preserves them and your generated game. Keep a backup

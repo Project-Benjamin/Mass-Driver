@@ -8,7 +8,7 @@ import tempfile
 import unittest
 from unittest.mock import patch
 
-from modules.definitive import restoration, restoration_audit as audit
+from modules.definitive import restoration, restoration_audit as audit, frame_hp_fix
 from modules.definitive.options import Options
 
 
@@ -65,6 +65,10 @@ class ReleaseAuditTests(unittest.TestCase):
         self.helper_patch = patch.object(restoration, "build_restoration_replacements", return_value=(self.expected, {"repairs": ["fixture"]}))
         self.helper = self.helper_patch.start()
         self.addCleanup(self.helper_patch.stop)
+        frame_patch = patch.object(frame_hp_fix, "build_frame_hp_replacements",
+            side_effect=lambda _read, previous: (dict(previous), {"fixture": True}))
+        self.frame_helper = frame_patch.start()
+        self.addCleanup(frame_patch.stop)
 
         class FixtureDisc:
             def __init__(self, path, disc):
@@ -98,10 +102,36 @@ class ReleaseAuditTests(unittest.TestCase):
         report = audit.audit_release(self.folder)
         self.assertEqual(set(report["discs"]), {"1", "2"})
         self.assertEqual(self.helper.call_count, 2)
+        self.assertEqual(self.frame_helper.call_count, 2)
         self.assertTrue(report["exact_selected_bytes_verified"])
         self.assertFalse(report["all_bugs_fixed_verified"])
         self.assertEqual(report["gameplay_status"], "untested")
         self.assertEqual([d["resources_checked"] for d in report["discs"].values()], [2, 2])
+
+    def test_selected_body_weight_and_frame_regenerate_in_build_order(self):
+        self.manifest["options"]["weight_fix"] = True
+        weighted = {**self.expected, 38: b"weighted battle"}
+        repaired = {**weighted, 2599: b"correct field Frame HP"}
+        for disc in (1, 2):
+            self.manifest["discs"][str(disc)]["replacements"] = _rows(repaired)
+            self.write_media(self.folder / f"Xenogears_Definitive_CD{disc}.bin", repaired)
+        self.seal_manifest(); self.seal_receipt()
+        order = []
+        def weight(_read, previous):
+            self.assertEqual(previous, self.expected)
+            order.append("weight")
+            return dict(weighted), {"fixture": True}
+        def frame(_read, previous):
+            self.assertEqual(previous, weighted)
+            order.append("frame")
+            return dict(repaired), {"fixture": True}
+        self.frame_helper.side_effect = frame
+        with patch("modules.definitive.body_weight.build_body_weight_replacements", side_effect=weight):
+            report = audit.audit_release(self.folder)
+        self.assertEqual(order, ["weight", "frame", "weight", "frame"])
+        self.assertEqual([d["resources_checked"] for d in report["discs"].values()], [3, 3])
+        for disc in report["discs"].values():
+            self.assertEqual(set(disc["regeneration"]), {"restoration", "body_weight", "field_frame_hp"})
 
     def test_manifest_selected_xp_composes_after_restoration(self):
         xp_expected = self.expected | {2618: b"double XP"}

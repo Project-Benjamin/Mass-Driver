@@ -22,8 +22,9 @@ Release QA records the fresh V175 main route, saves, encounters, optional conten
 
 ## Other chapters
 
-- [Soylent System completion analysis and implementation roadmap](soylent-system-completion-analysis.md)
-- [Soylent System 1.1 polish release](soylent-system-polish-1.1.md) and [player guide](soylent-system-player-guide.md)
+- [Soylent System V241 finished local standalone and acceptance evidence](soylent-system-v241.md), [player guide](soylent-system-player-guide.md), and [separate-save launcher setup](soylent-system-v241.md#desktop-launcher-and-save-separation)
+- [Historical September 24 completion analysis](soylent-system-completion-analysis.md)
+- [Earlier Soylent System 1.1 / V240 polish](soylent-system-polish-1.1.md)
 - [Earlier Soylent System 1.0 final content release](soylent-system-final-1.0.md)
 - [Earlier Soylent System V237 completion candidate](soylent-system-v237.md)
 - [Soylent System module guide](../modules/soylent_system/README.md) and [campaign guide](../modules/soylent_system/docs/surface-soylent-campaign.md)

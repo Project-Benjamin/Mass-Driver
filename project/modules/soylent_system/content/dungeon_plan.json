@@ -2,15 +2,18 @@
   "format": "xenogears-surface-soylent-campaign-plan-v2",
   "title": "Ignas Surface Soylent System",
   "final_release": {
-    "content_version": "1.1",
-    "revision": 240,
-    "release": "soylent-v240-polish-20260926",
-    "status": "Final authored content; native runtime acceptance pending",
-    "one_hit_kills": true,
-    "combat_choice": "User explicitly requested keeping one-hit kills in the final release.",
+    "content_version": "1.2",
+    "revision": 241,
+    "release": "See builds/current.json and the selected profile receipt",
+    "status": "Canonical completion candidate; native runtime acceptance recorded separately",
+    "one_hit_kills": false,
+    "combat_choice": "Normal enemy HP selected for the finished dungeon; the one-hit testing override is disabled.",
     "keycard_room": "Field 593 remains NPC-empty; the Quarantine keycard terminal and native exit remain intact.",
     "finishing_changes": [
-      "Explicit completion epilogue and repeat acknowledgement with save and emergency-return guidance",
+      "New Game cover-identity arrival, 66 guarded dialogue revisions, and diegetic local-shutdown acknowledgement",
+      "Original Elly sword request, blood-mercy presentation, Sophia echo and Fei response restored after the native Sufal battle",
+      "Native New Game/Continue/Sound, safe native save arrivals, and shutdown-aware automated Service Manifold patrols",
+      "Sorting roof cutaway and reachable catwalk controls; contained native Core and Meld camera scenes with reciprocal departures",
       "All seventeen Generation Hall survivor conversations respond to the completed local shutdown",
       "Accepted Quarantine ring visuals persist when local selection state resets",
       "Written five-direction resonance clue and clear permanently decommissioned shaft notice"
@@ -23,7 +26,7 @@
       "The sealed-shaft panel provides a service directory; the Ward offers Next objective",
       "Sorting material movement stops on reentry after its existing diversion is committed"
     ],
-    "current_notes": "docs/soylent-system-polish-1.1.md",
+    "current_notes": "docs/soylent-system-v241.md",
     "player_guide": "docs/soylent-system-player-guide.md"
   },
   "current_expansion": {

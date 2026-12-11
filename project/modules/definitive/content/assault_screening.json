@@ -1,0 +1,158 @@
+{
+  "format": "xenogears-assault-screening-contract-v1",
+  "field": 126,
+  "owned_resources": [
+    858,
+    859,
+    1842
+  ],
+  "new_persistent_word": null,
+  "allocation_receipt": "shared/resources.json#independent_campaign_profiles.campaign.assault_screening",
+  "retail_pins": [
+    {
+      "resource": 36,
+      "size": 125304,
+      "sha256": "7735f4e2f204b7afd053d95f2812053b56eb03306c7d2de38c08b2d78ba392dd"
+    },
+    {
+      "resource": 38,
+      "size": 166564,
+      "sha256": "b9c3a15bf5f3eb06bcb3824ef62793b9a500fe1dcb3717fe8963e23e9f27628b"
+    },
+    {
+      "resource": 492,
+      "size": 4640,
+      "sha256": "79dbb4dc3504c018a4f268bf7bf43f10cc17e8e9b48a811ae42da3974f12ec78"
+    },
+    {
+      "resource": 858,
+      "size": 24,
+      "sha256": "aafefb97ceb8e4667c719b99c4250b286e03087315b61848d196300140a95a2c"
+    },
+    {
+      "resource": 859,
+      "size": 24,
+      "sha256": "aafefb97ceb8e4667c719b99c4250b286e03087315b61848d196300140a95a2c"
+    },
+    {
+      "resource": 1186,
+      "size": 114596,
+      "sha256": "ec2a4cc8e8f056b4344c552493b9f2f6de6323558a330ec08ecdb1a9520b7ec2"
+    },
+    {
+      "resource": 1187,
+      "size": 505856,
+      "sha256": "f93033e55e7b25cf6e14153c1fb5682b11b1daa2e4470d5407ca5b2be94d506a"
+    },
+    {
+      "resource": 1194,
+      "size": 84480,
+      "sha256": "84749ea5f2df9de587b8a1c8f4426299e7372cb24bb1d961fe9e4172684c8e8c"
+    },
+    {
+      "resource": 1842,
+      "size": 71412,
+      "sha256": "5f37c668086d6f59339ffeee009e5eb4f56ef0428978130a1831323ef5f3dd44"
+    },
+    {
+      "resource": 1944,
+      "size": 71952,
+      "sha256": "e274f696a51ccca6a15bf8cce7e056b88b9e66f9edc160b1313481108e59dcdc"
+    },
+    {
+      "resource": 2020,
+      "size": 123768,
+      "sha256": "0f7c5eb337dd0f1e9ef464222e5556cc2a9c986da8756c6d1411a65b25def219"
+    },
+    {
+      "resource": 2062,
+      "size": 81636,
+      "sha256": "2b7decfea1f6c5a09f74ef76ca41ba2da40d7384fe33a48e7e1ac9509f1e3a1a"
+    },
+    {
+      "resource": 2063,
+      "size": 477184,
+      "sha256": "9ef34fa5dc4535911174462dbed52bbd96d405afdbe8f35b312015003c42df8d"
+    },
+    {
+      "resource": 2762,
+      "size": 4650,
+      "sha256": "b5acad19f4ffeacc2dc35a3eb0bef8284a369448fea6a7807ceac6c08fb4174c"
+    },
+    {
+      "resource": 2763,
+      "size": 175780,
+      "sha256": "0d5177e10f4fc3ec5296a16843f37da907ff60104079d5d22d12f43062c95535"
+    },
+    {
+      "resource": 2915,
+      "size": 85192,
+      "sha256": "ac0e636dd93b2bb0150a368e5f17f95e169adaa6009e8058ece0afc7d86faaf2"
+    },
+    {
+      "resource": 2916,
+      "size": 1556,
+      "sha256": "afd1b4bedcab341d3c50c71fcb4e3f55d7b2ce845c29f80f8709b8d52aaf8ef3"
+    }
+  ],
+  "pre_green1842": {
+    "size": 71552,
+    "sha256": "49587fde4629504caa39f7f622036daa36fe6d3eb708c3efd3d0bf48a4a6972d"
+  },
+  "required_assault1944": {
+    "size": 71988,
+    "sha256": "81ca488425360fb9cf6474dca37f318b16c013782920355f60df22c9b54d1e48"
+  },
+  "native_current_pins": [
+    {
+      "resource": 36,
+      "size": 125304,
+      "sha256": "7735f4e2f204b7afd053d95f2812053b56eb03306c7d2de38c08b2d78ba392dd"
+    },
+    {
+      "resource": 38,
+      "size": 164784,
+      "sha256": "5ddb88de864c17f52607ff8ffb607e20f0f9a02606814b49169df5ef3868e220"
+    },
+    {
+      "resource": 492,
+      "size": 4640,
+      "sha256": "79dbb4dc3504c018a4f268bf7bf43f10cc17e8e9b48a811ae42da3974f12ec78"
+    }
+  ],
+  "formation": "48404600000000008181ffffffffffff0000ffffffffffff0102ffffffffffff",
+  "native_status": "PENDING_FRESH_MEDIA",
+  "native_pending": [
+    "Arena70 actual art/visibility/camera/attack render",
+    "Original once-only restore/conversions on genuine route",
+    "Normal physical attacks against both5000HP Earth Seraphs, victory and Escape",
+    "Exact native result entry1 versus stale outcome/Save/member contexts",
+    "Bridge ordinary floor/controller/collider spacing and portraits",
+    "Original setup/3movies/secondaryexplosion/retreat687Save/coldContinue"
+  ],
+  "ownership_evidence": "work/campaign-20261023/remaining-assault-agency-v2/candidate126127-fullscan-corrected.json",
+  "source_evidence": "work/campaign-20261023/screening-pre-green-review/pre-green-composition-proof.json",
+  "native_consumer_evidence": [
+    "work/campaign-20261023/remaining-assault-agency-v2/native-upgrade-copy-proof.json",
+    "work/campaign-20261023/remaining-assault-agency-v2/native-outcome-marker-proof.json",
+    "work/campaign-20261023/remaining-assault-agency-v2/native-arena70-proof.json"
+  ],
+  "marker": {
+    "character": 3,
+    "native_A0_before": 4,
+    "native_A0_prepared": 12,
+    "temporary_destination": "04F0"
+  },
+  "outcome": {
+    "existing_operand": "0046",
+    "ordinary_victory": 0,
+    "Escape": 2,
+    "loss": 1,
+    "special": 3,
+    "owned_return": [
+      126,
+      1
+    ]
+  },
+  "source_policy": "Only one qualified full campaign composition; unknown, partial, recolored, repeated and foreign-owner1842 inputs fail closed. Original294/669 and protected728 remain with their existing owners."
+}

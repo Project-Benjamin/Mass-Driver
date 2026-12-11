@@ -1,0 +1,2941 @@
+{
+  "format": "xenogears-soylent-campaign-contract-v1",
+  "prepared_version": "Surface Soylent V241 normal",
+  "sources": {
+    "base_disc": {
+      "sha256": "8906228ef633a567d6c72d42d9f51e37cbf66ddcd3f6ba011bfe91f886b7a63d"
+    },
+    "donor_disc": {
+      "sha256": "52ad103964db1c3937355e15ff1e1f5e5ac4f202c85f98abec79da81e0528600"
+    }
+  },
+  "retail_resources": [
+    {
+      "canonical_id": 1704,
+      "size": 24,
+      "sha256": "aafefb97ceb8e4667c719b99c4250b286e03087315b61848d196300140a95a2c"
+    },
+    {
+      "canonical_id": 1705,
+      "size": 24,
+      "sha256": "aafefb97ceb8e4667c719b99c4250b286e03087315b61848d196300140a95a2c"
+    },
+    {
+      "canonical_id": 1706,
+      "size": 24,
+      "sha256": "aafefb97ceb8e4667c719b99c4250b286e03087315b61848d196300140a95a2c"
+    },
+    {
+      "canonical_id": 1707,
+      "size": 24,
+      "sha256": "aafefb97ceb8e4667c719b99c4250b286e03087315b61848d196300140a95a2c"
+    },
+    {
+      "canonical_id": 1736,
+      "size": 24,
+      "sha256": "aafefb97ceb8e4667c719b99c4250b286e03087315b61848d196300140a95a2c"
+    },
+    {
+      "canonical_id": 1737,
+      "size": 24,
+      "sha256": "aafefb97ceb8e4667c719b99c4250b286e03087315b61848d196300140a95a2c"
+    },
+    {
+      "canonical_id": 1740,
+      "size": 24,
+      "sha256": "aafefb97ceb8e4667c719b99c4250b286e03087315b61848d196300140a95a2c"
+    },
+    {
+      "canonical_id": 1741,
+      "size": 24,
+      "sha256": "aafefb97ceb8e4667c719b99c4250b286e03087315b61848d196300140a95a2c"
+    },
+    {
+      "canonical_id": 1782,
+      "size": 24,
+      "sha256": "aafefb97ceb8e4667c719b99c4250b286e03087315b61848d196300140a95a2c"
+    },
+    {
+      "canonical_id": 1783,
+      "size": 24,
+      "sha256": "aafefb97ceb8e4667c719b99c4250b286e03087315b61848d196300140a95a2c"
+    },
+    {
+      "canonical_id": 1784,
+      "size": 24,
+      "sha256": "aafefb97ceb8e4667c719b99c4250b286e03087315b61848d196300140a95a2c"
+    },
+    {
+      "canonical_id": 1785,
+      "size": 24,
+      "sha256": "aafefb97ceb8e4667c719b99c4250b286e03087315b61848d196300140a95a2c"
+    },
+    {
+      "canonical_id": 1786,
+      "size": 24,
+      "sha256": "aafefb97ceb8e4667c719b99c4250b286e03087315b61848d196300140a95a2c"
+    },
+    {
+      "canonical_id": 1787,
+      "size": 24,
+      "sha256": "aafefb97ceb8e4667c719b99c4250b286e03087315b61848d196300140a95a2c"
+    },
+    {
+      "canonical_id": 1788,
+      "size": 24,
+      "sha256": "aafefb97ceb8e4667c719b99c4250b286e03087315b61848d196300140a95a2c"
+    },
+    {
+      "canonical_id": 1789,
+      "size": 24,
+      "sha256": "aafefb97ceb8e4667c719b99c4250b286e03087315b61848d196300140a95a2c"
+    },
+    {
+      "canonical_id": 1790,
+      "size": 24,
+      "sha256": "aafefb97ceb8e4667c719b99c4250b286e03087315b61848d196300140a95a2c"
+    },
+    {
+      "canonical_id": 1791,
+      "size": 24,
+      "sha256": "aafefb97ceb8e4667c719b99c4250b286e03087315b61848d196300140a95a2c"
+    },
+    {
+      "canonical_id": 1792,
+      "size": 24,
+      "sha256": "aafefb97ceb8e4667c719b99c4250b286e03087315b61848d196300140a95a2c"
+    },
+    {
+      "canonical_id": 1793,
+      "size": 24,
+      "sha256": "aafefb97ceb8e4667c719b99c4250b286e03087315b61848d196300140a95a2c"
+    },
+    {
+      "canonical_id": 1794,
+      "size": 24,
+      "sha256": "aafefb97ceb8e4667c719b99c4250b286e03087315b61848d196300140a95a2c"
+    },
+    {
+      "canonical_id": 1795,
+      "size": 24,
+      "sha256": "aafefb97ceb8e4667c719b99c4250b286e03087315b61848d196300140a95a2c"
+    },
+    {
+      "canonical_id": 1846,
+      "size": 145104,
+      "sha256": "14a5a8154e12508b3080ca64d8fccebfa588beea4cf52e7f6b0ee3880fa717d4"
+    },
+    {
+      "canonical_id": 1847,
+      "size": 67584,
+      "sha256": "73c455a2c51ba525d64a1d65ff837481d5cdb6419b58332175eb4fad78505c40"
+    },
+    {
+      "canonical_id": 1848,
+      "size": 128444,
+      "sha256": "8ec3039e9eb31bb7f3f6a5f48af25a06cf98e903f22ac149d7d6dc7a1129bd3d"
+    },
+    {
+      "canonical_id": 1849,
+      "size": 186368,
+      "sha256": "f7eb4994058f4c2c5c6ae76410ee80b6097dbd4e633c2842f2d847a0d8827b46"
+    },
+    {
+      "canonical_id": 1850,
+      "size": 103224,
+      "sha256": "67f010f8ee89749a7f6694bfb437219ab0a635eb7f59b39c3e4de8bb6953d39c"
+    },
+    {
+      "canonical_id": 1851,
+      "size": 350208,
+      "sha256": "141196e9735e50b97335c302352346c28f08196881982816f827b6e93d2de013"
+    },
+    {
+      "canonical_id": 1852,
+      "size": 30872,
+      "sha256": "89f13cc6dc639bed255c8ece26a1a3f5c7534b06aa58f9e8f3f721c34b60c83a"
+    },
+    {
+      "canonical_id": 1853,
+      "size": 202752,
+      "sha256": "6f05b49991e7ff45aea8f9e59ebe123a0a5cfa1402c608965086ba4db52c3220"
+    },
+    {
+      "canonical_id": 1854,
+      "size": 61632,
+      "sha256": "de371ba4d1de2f58f34d52c57754cad6b560df1d75c8b69f8c0ed678b989384e"
+    },
+    {
+      "canonical_id": 1855,
+      "size": 200704,
+      "sha256": "13a4d8a73259dead1460473e3b88e734c095099cc03b67a94511ca7b166a0c25"
+    },
+    {
+      "canonical_id": 1856,
+      "size": 44744,
+      "sha256": "b7e8c25744156e277f3a4c8b6af6f9762f26587968a2d48c3fdc9d5e1915e74a"
+    },
+    {
+      "canonical_id": 1857,
+      "size": 110592,
+      "sha256": "40a8417d4a19e3743ad0ff8fc40d79a330f8cb4154747c5ba9f6f264200e2933"
+    },
+    {
+      "canonical_id": 1858,
+      "size": 34684,
+      "sha256": "824dcd1acc499735912f822f02185218040e50334f42276b3955db8d1145c96e"
+    },
+    {
+      "canonical_id": 1859,
+      "size": 98304,
+      "sha256": "2433e553290f261601ab2b675d626e4734241c2c5b3606b50246865da7052d74"
+    },
+    {
+      "canonical_id": 1952,
+      "size": 96540,
+      "sha256": "b242f3f94a358de1f859e69844e8caf6e347723f66e636ed4794441ba40437d1"
+    }
+  ],
+  "fields": [
+    {
+      "field": 549,
+      "bundle_id": 1704,
+      "graphics_id": 1705,
+      "prepared_bundle": {
+        "size": 23324,
+        "sha256": "787d11c6314386fe871f1d9594e6148b89bab989cd771cfdf2b55b0c1531fb02"
+      },
+      "prepared_script": {
+        "size": 3841,
+        "sha256": "2dd2804d33004a52b66e676adb3ba9d978532ad21c80ca6da4d84f9ba1e3c999"
+      },
+      "legacy_variable_edits": [
+        {
+          "pc": 9,
+          "operand_pc": 10,
+          "old_variable": 540,
+          "new_variable": 994,
+          "before": "021c021000461100"
+        },
+        {
+          "pc": 23,
+          "operand_pc": 24,
+          "old_variable": 540,
+          "new_variable": 994,
+          "before": "021c022000461f00"
+        },
+        {
+          "pc": 113,
+          "operand_pc": 114,
+          "old_variable": 540,
+          "new_variable": 994,
+          "before": "3a1c02040040"
+        },
+        {
+          "pc": 120,
+          "operand_pc": 121,
+          "old_variable": 540,
+          "new_variable": 994,
+          "before": "3a1c02050040"
+        },
+        {
+          "pc": 2072,
+          "operand_pc": 2075,
+          "old_variable": 1006,
+          "new_variable": 990,
+          "before": "35c607ee0300"
+        },
+        {
+          "pc": 2266,
+          "operand_pc": 2267,
+          "old_variable": 1006,
+          "new_variable": 990,
+          "before": "35ee03004040"
+        },
+        {
+          "pc": 2309,
+          "operand_pc": 2310,
+          "old_variable": 1006,
+          "new_variable": 990,
+          "before": "35ee03008040"
+        },
+        {
+          "pc": 2352,
+          "operand_pc": 2353,
+          "old_variable": 1006,
+          "new_variable": 990,
+          "before": "35ee0300c040"
+        },
+        {
+          "pc": 2572,
+          "operand_pc": 2575,
+          "old_variable": 1006,
+          "new_variable": 990,
+          "before": "35c607ee0300"
+        },
+        {
+          "pc": 2590,
+          "operand_pc": 2591,
+          "old_variable": 1006,
+          "new_variable": 990,
+          "before": "35ee03c40700"
+        },
+        {
+          "pc": 2064,
+          "operand_pc": 2065,
+          "old_variable": 1018,
+          "new_variable": 988,
+          "before": "02fa03800046c308"
+        },
+        {
+          "pc": 2272,
+          "operand_pc": 2273,
+          "old_variable": 1018,
+          "new_variable": 988,
+          "before": "3efa038fff40"
+        },
+        {
+          "pc": 2278,
+          "operand_pc": 2279,
+          "old_variable": 1018,
+          "new_variable": 988,
+          "before": "38fa03100040"
+        },
+        {
+          "pc": 2284,
+          "operand_pc": 2285,
+          "old_variable": 1018,
+          "new_variable": 988,
+          "before": "3afa03070040"
+        },
+        {
+          "pc": 2315,
+          "operand_pc": 2316,
+          "old_variable": 1018,
+          "new_variable": 988,
+          "before": "3efa038fff40"
+        },
+        {
+          "pc": 2321,
+          "operand_pc": 2322,
+          "old_variable": 1018,
+          "new_variable": 988,
+          "before": "38fa03100040"
+        },
+        {
+          "pc": 2327,
+          "operand_pc": 2328,
+          "old_variable": 1018,
+          "new_variable": 988,
+          "before": "3afa03070040"
+        },
+        {
+          "pc": 2358,
+          "operand_pc": 2359,
+          "old_variable": 1018,
+          "new_variable": 988,
+          "before": "3efa038fff40"
+        },
+        {
+          "pc": 2364,
+          "operand_pc": 2365,
+          "old_variable": 1018,
+          "new_variable": 988,
+          "before": "38fa03100040"
+        },
+        {
+          "pc": 2370,
+          "operand_pc": 2371,
+          "old_variable": 1018,
+          "new_variable": 988,
+          "before": "3afa03070040"
+        },
+        {
+          "pc": 2493,
+          "operand_pc": 2496,
+          "old_variable": 1018,
+          "new_variable": 988,
+          "before": "35c607fa0300"
+        },
+        {
+          "pc": 2596,
+          "operand_pc": 2597,
+          "old_variable": 1018,
+          "new_variable": 988,
+          "before": "3efa038fff40"
+        },
+        {
+          "pc": 2602,
+          "operand_pc": 2603,
+          "old_variable": 1018,
+          "new_variable": 988,
+          "before": "38fa03200040"
+        }
+      ]
+    },
+    {
+      "field": 550,
+      "bundle_id": 1706,
+      "graphics_id": 1707,
+      "prepared_bundle": {
+        "size": 77896,
+        "sha256": "5ec61b4e4f3e63b6afca3c46902f7ee684167fe77c77fd868cbdf8d2bc350cfa"
+      },
+      "prepared_script": {
+        "size": 5418,
+        "sha256": "847e7f7fb2f3251eadbe8b76815b5aaa14ad5ea360aaee524afe56f598da34b2"
+      },
+      "legacy_variable_edits": [
+        {
+          "pc": 2358,
+          "operand_pc": 2359,
+          "old_variable": 538,
+          "new_variable": 992,
+          "before": "021a020100468309"
+        },
+        {
+          "pc": 2369,
+          "operand_pc": 2370,
+          "old_variable": 538,
+          "new_variable": 992,
+          "before": "021a020100468309"
+        },
+        {
+          "pc": 2424,
+          "operand_pc": 2425,
+          "old_variable": 538,
+          "new_variable": 992,
+          "before": "021a020100468309"
+        },
+        {
+          "pc": 2446,
+          "operand_pc": 2447,
+          "old_variable": 538,
+          "new_variable": 992,
+          "before": "3a1a02000040"
+        },
+        {
+          "pc": 1409,
+          "operand_pc": 1410,
+          "old_variable": 1006,
+          "new_variable": 990,
+          "before": "02ee0300c046db05"
+        },
+        {
+          "pc": 1459,
+          "operand_pc": 1460,
+          "old_variable": 1006,
+          "new_variable": 990,
+          "before": "02ee03008046cb05"
+        },
+        {
+          "pc": 1467,
+          "operand_pc": 1468,
+          "old_variable": 1006,
+          "new_variable": 990,
+          "before": "02ee03004046d305"
+        },
+        {
+          "pc": 1753,
+          "operand_pc": 1756,
+          "old_variable": 1006,
+          "new_variable": 990,
+          "before": "35c607ee0300"
+        },
+        {
+          "pc": 1825,
+          "operand_pc": 1828,
+          "old_variable": 1006,
+          "new_variable": 990,
+          "before": "35c607ee0300"
+        },
+        {
+          "pc": 1875,
+          "operand_pc": 1878,
+          "old_variable": 1006,
+          "new_variable": 990,
+          "before": "35c607ee0300"
+        },
+        {
+          "pc": 1942,
+          "operand_pc": 1943,
+          "old_variable": 1006,
+          "new_variable": 990,
+          "before": "3eee0300c040"
+        },
+        {
+          "pc": 1948,
+          "operand_pc": 1949,
+          "old_variable": 1006,
+          "new_variable": 990,
+          "before": "38ee03020040"
+        },
+        {
+          "pc": 1993,
+          "operand_pc": 1994,
+          "old_variable": 1006,
+          "new_variable": 990,
+          "before": "3eee0300c040"
+        },
+        {
+          "pc": 1999,
+          "operand_pc": 2000,
+          "old_variable": 1006,
+          "new_variable": 990,
+          "before": "38ee03030040"
+        },
+        {
+          "pc": 2006,
+          "operand_pc": 2009,
+          "old_variable": 1006,
+          "new_variable": 990,
+          "before": "35c607ee0300"
+        },
+        {
+          "pc": 2117,
+          "operand_pc": 2118,
+          "old_variable": 1006,
+          "new_variable": 990,
+          "before": "3eee0300c040"
+        },
+        {
+          "pc": 2123,
+          "operand_pc": 2124,
+          "old_variable": 1006,
+          "new_variable": 990,
+          "before": "38ee03010040"
+        },
+        {
+          "pc": 2144,
+          "operand_pc": 2147,
+          "old_variable": 1006,
+          "new_variable": 990,
+          "before": "35c607ee0300"
+        },
+        {
+          "pc": 2196,
+          "operand_pc": 2197,
+          "old_variable": 1006,
+          "new_variable": 990,
+          "before": "3eee0300c040"
+        },
+        {
+          "pc": 2202,
+          "operand_pc": 2203,
+          "old_variable": 1006,
+          "new_variable": 990,
+          "before": "38ee03010040"
+        },
+        {
+          "pc": 2214,
+          "operand_pc": 2215,
+          "old_variable": 1006,
+          "new_variable": 990,
+          "before": "3eee0300c040"
+        },
+        {
+          "pc": 2220,
+          "operand_pc": 2221,
+          "old_variable": 1006,
+          "new_variable": 990,
+          "before": "38ee03060040"
+        },
+        {
+          "pc": 2279,
+          "operand_pc": 2280,
+          "old_variable": 1006,
+          "new_variable": 990,
+          "before": "3eee0300c040"
+        },
+        {
+          "pc": 2285,
+          "operand_pc": 2286,
+          "old_variable": 1006,
+          "new_variable": 990,
+          "before": "38ee03070040"
+        },
+        {
+          "pc": 2334,
+          "operand_pc": 2335,
+          "old_variable": 1006,
+          "new_variable": 990,
+          "before": "3eee0300c040"
+        },
+        {
+          "pc": 2340,
+          "operand_pc": 2341,
+          "old_variable": 1006,
+          "new_variable": 990,
+          "before": "38ee03040040"
+        },
+        {
+          "pc": 2392,
+          "operand_pc": 2395,
+          "old_variable": 1006,
+          "new_variable": 990,
+          "before": "35c607ee0300"
+        },
+        {
+          "pc": 2633,
+          "operand_pc": 2634,
+          "old_variable": 1006,
+          "new_variable": 990,
+          "before": "3eee0300c040"
+        },
+        {
+          "pc": 2639,
+          "operand_pc": 2640,
+          "old_variable": 1006,
+          "new_variable": 990,
+          "before": "38ee03050040"
+        },
+        {
+          "pc": 2797,
+          "operand_pc": 2800,
+          "old_variable": 1006,
+          "new_variable": 990,
+          "before": "35c607ee0300"
+        },
+        {
+          "pc": 2998,
+          "operand_pc": 3001,
+          "old_variable": 1006,
+          "new_variable": 990,
+          "before": "35c607ee0300"
+        },
+        {
+          "pc": 3196,
+          "operand_pc": 3199,
+          "old_variable": 1006,
+          "new_variable": 990,
+          "before": "35c607ee0300"
+        },
+        {
+          "pc": 3386,
+          "operand_pc": 3389,
+          "old_variable": 1006,
+          "new_variable": 990,
+          "before": "35c607ee0300"
+        },
+        {
+          "pc": 3547,
+          "operand_pc": 3550,
+          "old_variable": 1006,
+          "new_variable": 990,
+          "before": "35d007ee0300"
+        },
+        {
+          "pc": 3619,
+          "operand_pc": 3622,
+          "old_variable": 1006,
+          "new_variable": 990,
+          "before": "35d007ee0300"
+        },
+        {
+          "pc": 1401,
+          "operand_pc": 1402,
+          "old_variable": 1018,
+          "new_variable": 988,
+          "before": "02fa03800046db05"
+        },
+        {
+          "pc": 1773,
+          "operand_pc": 1774,
+          "old_variable": 1018,
+          "new_variable": 988,
+          "before": "02fa038000463507"
+        },
+        {
+          "pc": 1781,
+          "operand_pc": 1784,
+          "old_variable": 1018,
+          "new_variable": 988,
+          "before": "35c607fa0300"
+        },
+        {
+          "pc": 1855,
+          "operand_pc": 1858,
+          "old_variable": 1018,
+          "new_variable": 988,
+          "before": "35c607fa0300"
+        },
+        {
+          "pc": 2026,
+          "operand_pc": 2027,
+          "old_variable": 1018,
+          "new_variable": 988,
+          "before": "02fa03800046550a"
+        },
+        {
+          "pc": 2034,
+          "operand_pc": 2037,
+          "old_variable": 1018,
+          "new_variable": 988,
+          "before": "35c607fa0300"
+        },
+        {
+          "pc": 2129,
+          "operand_pc": 2130,
+          "old_variable": 1018,
+          "new_variable": 988,
+          "before": "3efa038fff40"
+        },
+        {
+          "pc": 2135,
+          "operand_pc": 2136,
+          "old_variable": 1018,
+          "new_variable": 988,
+          "before": "38fa03600040"
+        },
+        {
+          "pc": 2377,
+          "operand_pc": 2378,
+          "old_variable": 1018,
+          "new_variable": 988,
+          "before": "3efa038fff40"
+        },
+        {
+          "pc": 2383,
+          "operand_pc": 2384,
+          "old_variable": 1018,
+          "new_variable": 988,
+          "before": "38fa03700040"
+        },
+        {
+          "pc": 2452,
+          "operand_pc": 2453,
+          "old_variable": 1018,
+          "new_variable": 988,
+          "before": "3efa038fff40"
+        },
+        {
+          "pc": 2458,
+          "operand_pc": 2459,
+          "old_variable": 1018,
+          "new_variable": 988,
+          "before": "38fa03700040"
+        },
+        {
+          "pc": 2777,
+          "operand_pc": 2780,
+          "old_variable": 1018,
+          "new_variable": 988,
+          "before": "35c607fa0300"
+        },
+        {
+          "pc": 2978,
+          "operand_pc": 2981,
+          "old_variable": 1018,
+          "new_variable": 988,
+          "before": "35c607fa0300"
+        },
+        {
+          "pc": 3176,
+          "operand_pc": 3179,
+          "old_variable": 1018,
+          "new_variable": 988,
+          "before": "35c607fa0300"
+        },
+        {
+          "pc": 3366,
+          "operand_pc": 3369,
+          "old_variable": 1018,
+          "new_variable": 988,
+          "before": "35c607fa0300"
+        },
+        {
+          "pc": 3567,
+          "operand_pc": 3568,
+          "old_variable": 1018,
+          "new_variable": 988,
+          "before": "02fa03800046470e"
+        },
+        {
+          "pc": 3575,
+          "operand_pc": 3578,
+          "old_variable": 1018,
+          "new_variable": 988,
+          "before": "35d007fa0300"
+        }
+      ]
+    },
+    {
+      "field": 565,
+      "bundle_id": 1736,
+      "graphics_id": 1737,
+      "prepared_bundle": {
+        "size": 82288,
+        "sha256": "47d6bbee55ca2ea7434212fd039cea21f79cdffcd3d514e42edeb37bc0475277"
+      },
+      "prepared_script": {
+        "size": 4951,
+        "sha256": "b92ebdf4f526913ce009b17f56b3d7f722715dac549ff8b5d15329e18958eead"
+      },
+      "legacy_variable_edits": [
+        {
+          "pc": 1967,
+          "operand_pc": 1968,
+          "old_variable": 538,
+          "new_variable": 992,
+          "before": "021a02000146ba07"
+        },
+        {
+          "pc": 2003,
+          "operand_pc": 2004,
+          "old_variable": 538,
+          "new_variable": 992,
+          "before": "021a02010046f607"
+        },
+        {
+          "pc": 569,
+          "operand_pc": 570,
+          "old_variable": 542,
+          "new_variable": 996,
+          "before": "021e020001464902"
+        },
+        {
+          "pc": 940,
+          "operand_pc": 941,
+          "old_variable": 542,
+          "new_variable": 996,
+          "before": "021e02000246c403"
+        },
+        {
+          "pc": 1103,
+          "operand_pc": 1104,
+          "old_variable": 542,
+          "new_variable": 996,
+          "before": "3a1e02090040"
+        },
+        {
+          "pc": 1109,
+          "operand_pc": 1110,
+          "old_variable": 542,
+          "new_variable": 996,
+          "before": "3a1e02080040"
+        },
+        {
+          "pc": 1115,
+          "operand_pc": 1116,
+          "old_variable": 542,
+          "new_variable": 996,
+          "before": "3a1e020a0040"
+        },
+        {
+          "pc": 1309,
+          "operand_pc": 1310,
+          "old_variable": 542,
+          "new_variable": 996,
+          "before": "021e020004462805"
+        },
+        {
+          "pc": 1326,
+          "operand_pc": 1327,
+          "old_variable": 542,
+          "new_variable": 996,
+          "before": "3a1e020a0040"
+        },
+        {
+          "pc": 2011,
+          "operand_pc": 2012,
+          "old_variable": 542,
+          "new_variable": 996,
+          "before": "021e02000246f607"
+        },
+        {
+          "pc": 1612,
+          "operand_pc": 1613,
+          "old_variable": 1018,
+          "new_variable": 988,
+          "before": "02fa030001467106"
+        },
+        {
+          "pc": 2019,
+          "operand_pc": 2020,
+          "old_variable": 1018,
+          "new_variable": 988,
+          "before": "02fa03000146f607"
+        },
+        {
+          "pc": 2027,
+          "operand_pc": 2028,
+          "old_variable": 1018,
+          "new_variable": 988,
+          "before": "02fa03000846f607"
+        },
+        {
+          "pc": 2815,
+          "operand_pc": 2816,
+          "old_variable": 1018,
+          "new_variable": 988,
+          "before": "02fa030080460d0b"
+        }
+      ]
+    },
+    {
+      "field": 567,
+      "bundle_id": 1740,
+      "graphics_id": 1741,
+      "prepared_bundle": {
+        "size": 83548,
+        "sha256": "6f4be9fa9932c77094b2ff09875ee5a035e145662efd83ba50b1b879d5c36999"
+      },
+      "prepared_script": {
+        "size": 3281,
+        "sha256": "24eb53d1aaa10678f2815cf5fe89e80455c592319d6d69712932f4941793790d"
+      },
+      "legacy_variable_edits": []
+    },
+    {
+      "field": 588,
+      "bundle_id": 1782,
+      "graphics_id": 1783,
+      "prepared_bundle": {
+        "size": 24504,
+        "sha256": "980a95a31a3ac8db7749300edb05ede370a9f075ae55bf12b665a549fc250fa3"
+      },
+      "prepared_script": {
+        "size": 4841,
+        "sha256": "d54056f9499248dbd8564f052625b8de05644e16a43eb226e2aa9f0bedaf0d78"
+      },
+      "legacy_variable_edits": [
+        {
+          "pc": 863,
+          "operand_pc": 864,
+          "old_variable": 538,
+          "new_variable": 992,
+          "before": "021a020100468303"
+        },
+        {
+          "pc": 887,
+          "operand_pc": 888,
+          "old_variable": 538,
+          "new_variable": 992,
+          "before": "3b1a02000040"
+        },
+        {
+          "pc": 915,
+          "operand_pc": 916,
+          "old_variable": 538,
+          "new_variable": 992,
+          "before": "3a1a02000040"
+        },
+        {
+          "pc": 925,
+          "operand_pc": 926,
+          "old_variable": 538,
+          "new_variable": 992,
+          "before": "021a02000146a803"
+        },
+        {
+          "pc": 984,
+          "operand_pc": 985,
+          "old_variable": 538,
+          "new_variable": 992,
+          "before": "021a02000246e303"
+        },
+        {
+          "pc": 1033,
+          "operand_pc": 1034,
+          "old_variable": 538,
+          "new_variable": 992,
+          "before": "3a1a02090040"
+        },
+        {
+          "pc": 2349,
+          "operand_pc": 2350,
+          "old_variable": 538,
+          "new_variable": 992,
+          "before": "021a020001464109"
+        },
+        {
+          "pc": 2409,
+          "operand_pc": 2410,
+          "old_variable": 538,
+          "new_variable": 992,
+          "before": "021a020002467d09"
+        },
+        {
+          "pc": 344,
+          "operand_pc": 345,
+          "old_variable": 540,
+          "new_variable": 994,
+          "before": "021c024000466001"
+        },
+        {
+          "pc": 358,
+          "operand_pc": 359,
+          "old_variable": 540,
+          "new_variable": 994,
+          "before": "021c028000466e01"
+        },
+        {
+          "pc": 448,
+          "operand_pc": 449,
+          "old_variable": 540,
+          "new_variable": 994,
+          "before": "3a1c02060040"
+        },
+        {
+          "pc": 455,
+          "operand_pc": 456,
+          "old_variable": 540,
+          "new_variable": 994,
+          "before": "3a1c02070040"
+        },
+        {
+          "pc": 2655,
+          "operand_pc": 2656,
+          "old_variable": 1018,
+          "new_variable": 988,
+          "before": "02fa030008466f0a"
+        },
+        {
+          "pc": 2693,
+          "operand_pc": 2694,
+          "old_variable": 1018,
+          "new_variable": 988,
+          "before": "3afa030b0040"
+        }
+      ]
+    },
+    {
+      "field": 589,
+      "bundle_id": 1784,
+      "graphics_id": 1785,
+      "prepared_bundle": {
+        "size": 50940,
+        "sha256": "c401dec6858d82d654c921a328a3702373dbf9e40be64130d53d0e6168c453e6"
+      },
+      "prepared_script": {
+        "size": 4230,
+        "sha256": "ba1c8ef898ba6ab2278df495a8a4541086bdea75fdc6bb4747d382a1da3531f4"
+      },
+      "legacy_variable_edits": [
+        {
+          "pc": 536,
+          "operand_pc": 537,
+          "old_variable": 542,
+          "new_variable": 996,
+          "before": "021e020001462302"
+        },
+        {
+          "pc": 553,
+          "operand_pc": 554,
+          "old_variable": 542,
+          "new_variable": 996,
+          "before": "3a1e02080040"
+        },
+        {
+          "pc": 19,
+          "operand_pc": 20,
+          "old_variable": 546,
+          "new_variable": 998,
+          "before": "0222020080461b00"
+        },
+        {
+          "pc": 73,
+          "operand_pc": 74,
+          "old_variable": 546,
+          "new_variable": 998,
+          "before": "3a22020f0040"
+        }
+      ]
+    },
+    {
+      "field": 590,
+      "bundle_id": 1786,
+      "graphics_id": 1787,
+      "prepared_bundle": {
+        "size": 86552,
+        "sha256": "dc9c619b6cbaade16135c1d6b927d35010358c68c4f22f1f68740e55792a6795"
+      },
+      "prepared_script": {
+        "size": 5765,
+        "sha256": "afff28c120cd8ec0f24116d3ce80acf21a58197248815e3d0dd0ab03f97b4d09"
+      },
+      "legacy_variable_edits": [
+        {
+          "pc": 3377,
+          "operand_pc": 3378,
+          "old_variable": 538,
+          "new_variable": 992,
+          "before": "021a02010046540d"
+        },
+        {
+          "pc": 3576,
+          "operand_pc": 3577,
+          "old_variable": 538,
+          "new_variable": 992,
+          "before": "021a02010046460e"
+        },
+        {
+          "pc": 3846,
+          "operand_pc": 3847,
+          "old_variable": 538,
+          "new_variable": 992,
+          "before": "021a020100463c0f"
+        },
+        {
+          "pc": 3900,
+          "operand_pc": 3901,
+          "old_variable": 538,
+          "new_variable": 992,
+          "before": "021a02010046470f"
+        },
+        {
+          "pc": 3385,
+          "operand_pc": 3386,
+          "old_variable": 542,
+          "new_variable": 996,
+          "before": "021e02000246540d"
+        },
+        {
+          "pc": 3592,
+          "operand_pc": 3593,
+          "old_variable": 542,
+          "new_variable": 996,
+          "before": "021e02000246720e"
+        },
+        {
+          "pc": 3862,
+          "operand_pc": 3863,
+          "old_variable": 542,
+          "new_variable": 996,
+          "before": "021e020002463c0f"
+        },
+        {
+          "pc": 3960,
+          "operand_pc": 3961,
+          "old_variable": 542,
+          "new_variable": 996,
+          "before": "021e02000246830f"
+        },
+        {
+          "pc": 3393,
+          "operand_pc": 3394,
+          "old_variable": 1018,
+          "new_variable": 988,
+          "before": "02fa03000146540d"
+        },
+        {
+          "pc": 3401,
+          "operand_pc": 3402,
+          "old_variable": 1018,
+          "new_variable": 988,
+          "before": "02fa03000846540d"
+        },
+        {
+          "pc": 3546,
+          "operand_pc": 3547,
+          "old_variable": 1018,
+          "new_variable": 988,
+          "before": "02fa03008046f80d"
+        },
+        {
+          "pc": 3584,
+          "operand_pc": 3585,
+          "old_variable": 1018,
+          "new_variable": 988,
+          "before": "02fa030001465c0e"
+        },
+        {
+          "pc": 3600,
+          "operand_pc": 3601,
+          "old_variable": 1018,
+          "new_variable": 988,
+          "before": "02fa03000846880e"
+        },
+        {
+          "pc": 3608,
+          "operand_pc": 3609,
+          "old_variable": 1018,
+          "new_variable": 988,
+          "before": "02fa030010469e0e"
+        },
+        {
+          "pc": 3616,
+          "operand_pc": 3617,
+          "old_variable": 1018,
+          "new_variable": 988,
+          "before": "02fa03002046b40e"
+        },
+        {
+          "pc": 3624,
+          "operand_pc": 3625,
+          "old_variable": 1018,
+          "new_variable": 988,
+          "before": "02fa03004046ca0e"
+        },
+        {
+          "pc": 3816,
+          "operand_pc": 3817,
+          "old_variable": 1018,
+          "new_variable": 988,
+          "before": "02fa03008046060f"
+        },
+        {
+          "pc": 3854,
+          "operand_pc": 3855,
+          "old_variable": 1018,
+          "new_variable": 988,
+          "before": "02fa030001463c0f"
+        },
+        {
+          "pc": 3870,
+          "operand_pc": 3871,
+          "old_variable": 1018,
+          "new_variable": 988,
+          "before": "02fa030008463c0f"
+        },
+        {
+          "pc": 3930,
+          "operand_pc": 3931,
+          "old_variable": 1018,
+          "new_variable": 988,
+          "before": "02fa03000146650f"
+        },
+        {
+          "pc": 3990,
+          "operand_pc": 3991,
+          "old_variable": 1018,
+          "new_variable": 988,
+          "before": "02fa03000846a10f"
+        }
+      ]
+    },
+    {
+      "field": 591,
+      "bundle_id": 1788,
+      "graphics_id": 1789,
+      "prepared_bundle": {
+        "size": 64376,
+        "sha256": "c9a23a429fc405e3791fd4ace01634ffd9ee7cca347dd20466e19f8c8d54668b"
+      },
+      "prepared_script": {
+        "size": 3705,
+        "sha256": "a9108d113e14bdba69f502144122417ba08b291e780158ea7eba50f94230557d"
+      },
+      "legacy_variable_edits": [
+        {
+          "pc": 2078,
+          "operand_pc": 2079,
+          "old_variable": 1018,
+          "new_variable": 988,
+          "before": "02fa030080463c08"
+        },
+        {
+          "pc": 2130,
+          "operand_pc": 2131,
+          "old_variable": 1018,
+          "new_variable": 988,
+          "before": "02fa030080465d08"
+        },
+        {
+          "pc": 2141,
+          "operand_pc": 2142,
+          "old_variable": 1018,
+          "new_variable": 988,
+          "before": "02fa030040467d08"
+        },
+        {
+          "pc": 2176,
+          "operand_pc": 2177,
+          "old_variable": 1018,
+          "new_variable": 988,
+          "before": "02fa030080468b08"
+        },
+        {
+          "pc": 2187,
+          "operand_pc": 2188,
+          "old_variable": 1018,
+          "new_variable": 988,
+          "before": "02fa03004046ab08"
+        }
+      ]
+    },
+    {
+      "field": 592,
+      "bundle_id": 1790,
+      "graphics_id": 1791,
+      "prepared_bundle": {
+        "size": 64860,
+        "sha256": "766d3db1dc8bc0c7ab74dd95e12cf59f42018395d88c94418a461a9884e224e3"
+      },
+      "prepared_script": {
+        "size": 3705,
+        "sha256": "49efd7d6fd50f0b44b9e6b614c4fdc2d3cf73fadaf7392f7d93db4d515c52387"
+      },
+      "legacy_variable_edits": [
+        {
+          "pc": 2078,
+          "operand_pc": 2079,
+          "old_variable": 1018,
+          "new_variable": 988,
+          "before": "02fa030080463c08"
+        },
+        {
+          "pc": 2130,
+          "operand_pc": 2131,
+          "old_variable": 1018,
+          "new_variable": 988,
+          "before": "02fa030080465d08"
+        },
+        {
+          "pc": 2141,
+          "operand_pc": 2142,
+          "old_variable": 1018,
+          "new_variable": 988,
+          "before": "02fa030040467d08"
+        },
+        {
+          "pc": 2176,
+          "operand_pc": 2177,
+          "old_variable": 1018,
+          "new_variable": 988,
+          "before": "02fa030080468b08"
+        },
+        {
+          "pc": 2187,
+          "operand_pc": 2188,
+          "old_variable": 1018,
+          "new_variable": 988,
+          "before": "02fa03004046ab08"
+        }
+      ]
+    },
+    {
+      "field": 593,
+      "bundle_id": 1792,
+      "graphics_id": 1793,
+      "prepared_bundle": {
+        "size": 69664,
+        "sha256": "67081150a2f7b4e5451249150a8b1188e9b2fdd3fdaa5b5e70fb44459c0b5ce0"
+      },
+      "prepared_script": {
+        "size": 3515,
+        "sha256": "69f6730f9526c3ea6eabdabf5cc260cdeaeb0393e31bf1dd84a650158ae8784a"
+      },
+      "legacy_variable_edits": [
+        {
+          "pc": 1774,
+          "operand_pc": 1775,
+          "old_variable": 538,
+          "new_variable": 992,
+          "before": "021a020001460107"
+        },
+        {
+          "pc": 1852,
+          "operand_pc": 1853,
+          "old_variable": 538,
+          "new_variable": 992,
+          "before": "3a1a02080040"
+        }
+      ]
+    },
+    {
+      "field": 594,
+      "bundle_id": 1794,
+      "graphics_id": 1795,
+      "prepared_bundle": {
+        "size": 72776,
+        "sha256": "5a2f177fc12c3a670a047b25465365d02f10978738e4f472c9a9ff27a925bbf2"
+      },
+      "prepared_script": {
+        "size": 3703,
+        "sha256": "cbcfd5d2929995f05016e1d85edb9f42e7e24a0214f4edffd59c8ec4af538a82"
+      },
+      "legacy_variable_edits": [
+        {
+          "pc": 2076,
+          "operand_pc": 2077,
+          "old_variable": 1018,
+          "new_variable": 988,
+          "before": "02fa030080463a08"
+        },
+        {
+          "pc": 2128,
+          "operand_pc": 2129,
+          "old_variable": 1018,
+          "new_variable": 988,
+          "before": "02fa030080465b08"
+        },
+        {
+          "pc": 2139,
+          "operand_pc": 2140,
+          "old_variable": 1018,
+          "new_variable": 988,
+          "before": "02fa030040467b08"
+        },
+        {
+          "pc": 2174,
+          "operand_pc": 2175,
+          "old_variable": 1018,
+          "new_variable": 988,
+          "before": "02fa030080468908"
+        },
+        {
+          "pc": 2185,
+          "operand_pc": 2186,
+          "old_variable": 1018,
+          "new_variable": 988,
+          "before": "02fa03004046a908"
+        }
+      ]
+    },
+    {
+      "field": 620,
+      "bundle_id": 1846,
+      "graphics_id": 1847,
+      "prepared_bundle": {
+        "size": 148212,
+        "sha256": "a22ed04a0e8d068b546b3734ad4ee4a961098da3c3fb307292e533ca33253f98"
+      },
+      "prepared_script": {
+        "size": 6494,
+        "sha256": "c4f2f35674b0b04b69b9b0b3050fdd76c3c82fd71baa7e3c6c19f7d8a7910e9c"
+      },
+      "legacy_variable_edits": [
+        {
+          "pc": 1447,
+          "operand_pc": 1448,
+          "old_variable": 1018,
+          "new_variable": 988,
+          "before": "02fa03000146b705"
+        },
+        {
+          "pc": 1463,
+          "operand_pc": 1464,
+          "old_variable": 1018,
+          "new_variable": 988,
+          "before": "02fa03000246c205"
+        },
+        {
+          "pc": 1479,
+          "operand_pc": 1480,
+          "old_variable": 1018,
+          "new_variable": 988,
+          "before": "3afa03090040"
+        },
+        {
+          "pc": 1606,
+          "operand_pc": 1607,
+          "old_variable": 1018,
+          "new_variable": 988,
+          "before": "02fa030001465606"
+        },
+        {
+          "pc": 1622,
+          "operand_pc": 1623,
+          "old_variable": 1018,
+          "new_variable": 988,
+          "before": "02fa030002466106"
+        },
+        {
+          "pc": 1638,
+          "operand_pc": 1639,
+          "old_variable": 1018,
+          "new_variable": 988,
+          "before": "3afa03090040"
+        },
+        {
+          "pc": 1765,
+          "operand_pc": 1766,
+          "old_variable": 1018,
+          "new_variable": 988,
+          "before": "02fa03000146f506"
+        },
+        {
+          "pc": 1781,
+          "operand_pc": 1782,
+          "old_variable": 1018,
+          "new_variable": 988,
+          "before": "02fa030002460007"
+        },
+        {
+          "pc": 1797,
+          "operand_pc": 1798,
+          "old_variable": 1018,
+          "new_variable": 988,
+          "before": "3afa03090040"
+        },
+        {
+          "pc": 1924,
+          "operand_pc": 1925,
+          "old_variable": 1018,
+          "new_variable": 988,
+          "before": "02fa030001469407"
+        },
+        {
+          "pc": 1940,
+          "operand_pc": 1941,
+          "old_variable": 1018,
+          "new_variable": 988,
+          "before": "02fa030002469f07"
+        },
+        {
+          "pc": 1956,
+          "operand_pc": 1957,
+          "old_variable": 1018,
+          "new_variable": 988,
+          "before": "3afa03090040"
+        },
+        {
+          "pc": 2064,
+          "operand_pc": 2065,
+          "old_variable": 1018,
+          "new_variable": 988,
+          "before": "02fa030001462008"
+        },
+        {
+          "pc": 2141,
+          "operand_pc": 2142,
+          "old_variable": 1018,
+          "new_variable": 988,
+          "before": "3afa03080040"
+        },
+        {
+          "pc": 2253,
+          "operand_pc": 2254,
+          "old_variable": 1018,
+          "new_variable": 988,
+          "before": "02fa03000146dd08"
+        },
+        {
+          "pc": 2317,
+          "operand_pc": 2318,
+          "old_variable": 1018,
+          "new_variable": 988,
+          "before": "3afa03080040"
+        },
+        {
+          "pc": 3138,
+          "operand_pc": 3139,
+          "old_variable": 1018,
+          "new_variable": 988,
+          "before": "02fa030001464d0c"
+        },
+        {
+          "pc": 3196,
+          "operand_pc": 3197,
+          "old_variable": 1018,
+          "new_variable": 988,
+          "before": "3afa03080040"
+        },
+        {
+          "pc": 3247,
+          "operand_pc": 3248,
+          "old_variable": 1018,
+          "new_variable": 988,
+          "before": "02fa03000146cd0c"
+        },
+        {
+          "pc": 3277,
+          "operand_pc": 3278,
+          "old_variable": 1018,
+          "new_variable": 988,
+          "before": "02fa03000246d80c"
+        },
+        {
+          "pc": 3307,
+          "operand_pc": 3308,
+          "old_variable": 1018,
+          "new_variable": 988,
+          "before": "3afa03090040"
+        },
+        {
+          "pc": 3416,
+          "operand_pc": 3417,
+          "old_variable": 1018,
+          "new_variable": 988,
+          "before": "02fa03000146760d"
+        },
+        {
+          "pc": 3446,
+          "operand_pc": 3447,
+          "old_variable": 1018,
+          "new_variable": 988,
+          "before": "02fa03000246810d"
+        },
+        {
+          "pc": 3476,
+          "operand_pc": 3477,
+          "old_variable": 1018,
+          "new_variable": 988,
+          "before": "3afa03090040"
+        },
+        {
+          "pc": 3585,
+          "operand_pc": 3586,
+          "old_variable": 1018,
+          "new_variable": 988,
+          "before": "02fa030001461f0e"
+        },
+        {
+          "pc": 3615,
+          "operand_pc": 3616,
+          "old_variable": 1018,
+          "new_variable": 988,
+          "before": "02fa030002462a0e"
+        },
+        {
+          "pc": 3645,
+          "operand_pc": 3646,
+          "old_variable": 1018,
+          "new_variable": 988,
+          "before": "3afa03090040"
+        },
+        {
+          "pc": 3754,
+          "operand_pc": 3755,
+          "old_variable": 1018,
+          "new_variable": 988,
+          "before": "02fa03000146c80e"
+        },
+        {
+          "pc": 3784,
+          "operand_pc": 3785,
+          "old_variable": 1018,
+          "new_variable": 988,
+          "before": "02fa03000246d30e"
+        },
+        {
+          "pc": 3814,
+          "operand_pc": 3815,
+          "old_variable": 1018,
+          "new_variable": 988,
+          "before": "3afa03090040"
+        },
+        {
+          "pc": 3937,
+          "operand_pc": 3938,
+          "old_variable": 1018,
+          "new_variable": 988,
+          "before": "02fa03000146720f"
+        },
+        {
+          "pc": 3988,
+          "operand_pc": 3989,
+          "old_variable": 1018,
+          "new_variable": 988,
+          "before": "02fa03000146a50f"
+        },
+        {
+          "pc": 4039,
+          "operand_pc": 4040,
+          "old_variable": 1018,
+          "new_variable": 988,
+          "before": "02fa03000146d80f"
+        },
+        {
+          "pc": 4090,
+          "operand_pc": 4091,
+          "old_variable": 1018,
+          "new_variable": 988,
+          "before": "02fa030001460b10"
+        }
+      ]
+    },
+    {
+      "field": 621,
+      "bundle_id": 1848,
+      "graphics_id": 1849,
+      "prepared_bundle": {
+        "size": 135588,
+        "sha256": "58b02a803af7e145c4670c3e83780eb10581abe1cd8f8b15d86419c05e80bb31"
+      },
+      "prepared_script": {
+        "size": 10895,
+        "sha256": "a7c52258a56f10a1bea9e8ee7cdc9c7730b78bd1c21f524a12a108302a2172f2"
+      },
+      "legacy_variable_edits": [
+        {
+          "pc": 5593,
+          "operand_pc": 5594,
+          "old_variable": 538,
+          "new_variable": 992,
+          "before": "021a02000146e415"
+        },
+        {
+          "pc": 5655,
+          "operand_pc": 5656,
+          "old_variable": 538,
+          "new_variable": 992,
+          "before": "021a020100462216"
+        },
+        {
+          "pc": 5717,
+          "operand_pc": 5718,
+          "old_variable": 538,
+          "new_variable": 992,
+          "before": "021a020100466016"
+        },
+        {
+          "pc": 6740,
+          "operand_pc": 6741,
+          "old_variable": 538,
+          "new_variable": 992,
+          "before": "021a020100465f1a"
+        },
+        {
+          "pc": 7149,
+          "operand_pc": 7150,
+          "old_variable": 538,
+          "new_variable": 992,
+          "before": "021a02010046f81b"
+        },
+        {
+          "pc": 7558,
+          "operand_pc": 7559,
+          "old_variable": 538,
+          "new_variable": 992,
+          "before": "021a02010046911d"
+        },
+        {
+          "pc": 3881,
+          "operand_pc": 3884,
+          "old_variable": 1006,
+          "new_variable": 990,
+          "before": "35c607ee0300"
+        },
+        {
+          "pc": 3984,
+          "operand_pc": 3985,
+          "old_variable": 1006,
+          "new_variable": 990,
+          "before": "02ee03008046a80f"
+        },
+        {
+          "pc": 3992,
+          "operand_pc": 3993,
+          "old_variable": 1006,
+          "new_variable": 990,
+          "before": "02ee03004046b00f"
+        },
+        {
+          "pc": 4138,
+          "operand_pc": 4141,
+          "old_variable": 1006,
+          "new_variable": 990,
+          "before": "35c607ee0300"
+        },
+        {
+          "pc": 4274,
+          "operand_pc": 4275,
+          "old_variable": 1006,
+          "new_variable": 990,
+          "before": "35ee03c40700"
+        },
+        {
+          "pc": 4370,
+          "operand_pc": 4371,
+          "old_variable": 1006,
+          "new_variable": 990,
+          "before": "35ee03c40700"
+        },
+        {
+          "pc": 4466,
+          "operand_pc": 4467,
+          "old_variable": 1006,
+          "new_variable": 990,
+          "before": "35ee03c40700"
+        },
+        {
+          "pc": 4597,
+          "operand_pc": 4600,
+          "old_variable": 1006,
+          "new_variable": 990,
+          "before": "35c607ee0300"
+        },
+        {
+          "pc": 4615,
+          "operand_pc": 4616,
+          "old_variable": 1006,
+          "new_variable": 990,
+          "before": "35ee03c40700"
+        },
+        {
+          "pc": 4692,
+          "operand_pc": 4695,
+          "old_variable": 1006,
+          "new_variable": 990,
+          "before": "35c607ee0300"
+        },
+        {
+          "pc": 4847,
+          "operand_pc": 4848,
+          "old_variable": 1006,
+          "new_variable": 990,
+          "before": "02ee030080462613"
+        },
+        {
+          "pc": 4855,
+          "operand_pc": 4856,
+          "old_variable": 1006,
+          "new_variable": 990,
+          "before": "02ee030040464d13"
+        },
+        {
+          "pc": 5019,
+          "operand_pc": 5022,
+          "old_variable": 1006,
+          "new_variable": 990,
+          "before": "35c607ee0300"
+        },
+        {
+          "pc": 3459,
+          "operand_pc": 3460,
+          "old_variable": 1018,
+          "new_variable": 988,
+          "before": "02fa03800046930d"
+        },
+        {
+          "pc": 3861,
+          "operand_pc": 3864,
+          "old_variable": 1018,
+          "new_variable": 988,
+          "before": "35c607fa0300"
+        },
+        {
+          "pc": 3901,
+          "operand_pc": 3902,
+          "old_variable": 1018,
+          "new_variable": 988,
+          "before": "02fa03800046560f"
+        },
+        {
+          "pc": 3947,
+          "operand_pc": 3950,
+          "old_variable": 1018,
+          "new_variable": 988,
+          "before": "35c607fa0300"
+        },
+        {
+          "pc": 4116,
+          "operand_pc": 4117,
+          "old_variable": 1018,
+          "new_variable": 988,
+          "before": "3efa038fff40"
+        },
+        {
+          "pc": 4122,
+          "operand_pc": 4123,
+          "old_variable": 1018,
+          "new_variable": 988,
+          "before": "38fa03400040"
+        },
+        {
+          "pc": 4158,
+          "operand_pc": 4159,
+          "old_variable": 1018,
+          "new_variable": 988,
+          "before": "02fa038000468c11"
+        },
+        {
+          "pc": 4169,
+          "operand_pc": 4170,
+          "old_variable": 1018,
+          "new_variable": 988,
+          "before": "02fa038000468c11"
+        },
+        {
+          "pc": 4280,
+          "operand_pc": 4281,
+          "old_variable": 1018,
+          "new_variable": 988,
+          "before": "3efa038fff40"
+        },
+        {
+          "pc": 4286,
+          "operand_pc": 4287,
+          "old_variable": 1018,
+          "new_variable": 988,
+          "before": "38fa03200040"
+        },
+        {
+          "pc": 4376,
+          "operand_pc": 4377,
+          "old_variable": 1018,
+          "new_variable": 988,
+          "before": "3efa038fff40"
+        },
+        {
+          "pc": 4382,
+          "operand_pc": 4383,
+          "old_variable": 1018,
+          "new_variable": 988,
+          "before": "38fa03200040"
+        },
+        {
+          "pc": 4472,
+          "operand_pc": 4473,
+          "old_variable": 1018,
+          "new_variable": 988,
+          "before": "3efa038fff40"
+        },
+        {
+          "pc": 4478,
+          "operand_pc": 4479,
+          "old_variable": 1018,
+          "new_variable": 988,
+          "before": "38fa03200040"
+        },
+        {
+          "pc": 4492,
+          "operand_pc": 4493,
+          "old_variable": 1018,
+          "new_variable": 988,
+          "before": "3efa038fff40"
+        },
+        {
+          "pc": 4498,
+          "operand_pc": 4499,
+          "old_variable": 1018,
+          "new_variable": 988,
+          "before": "38fa03000040"
+        },
+        {
+          "pc": 4507,
+          "operand_pc": 4510,
+          "old_variable": 1018,
+          "new_variable": 988,
+          "before": "35c607fa0300"
+        },
+        {
+          "pc": 4621,
+          "operand_pc": 4622,
+          "old_variable": 1018,
+          "new_variable": 988,
+          "before": "3efa038fff40"
+        },
+        {
+          "pc": 4627,
+          "operand_pc": 4628,
+          "old_variable": 1018,
+          "new_variable": 988,
+          "before": "38fa03200040"
+        },
+        {
+          "pc": 4991,
+          "operand_pc": 4992,
+          "old_variable": 1018,
+          "new_variable": 988,
+          "before": "3efa038fff40"
+        },
+        {
+          "pc": 4997,
+          "operand_pc": 4998,
+          "old_variable": 1018,
+          "new_variable": 988,
+          "before": "38fa03300040"
+        },
+        {
+          "pc": 5039,
+          "operand_pc": 5040,
+          "old_variable": 1018,
+          "new_variable": 988,
+          "before": "02fa03800046e313"
+        },
+        {
+          "pc": 5047,
+          "operand_pc": 5050,
+          "old_variable": 1018,
+          "new_variable": 988,
+          "before": "35c607fa0300"
+        }
+      ]
+    },
+    {
+      "field": 622,
+      "bundle_id": 1850,
+      "graphics_id": 1851,
+      "prepared_bundle": {
+        "size": 106796,
+        "sha256": "90187d4c512d8e61f755086fc8fa1a8a0383c5fe6ab218bb40db1e8b123df611"
+      },
+      "prepared_script": {
+        "size": 8954,
+        "sha256": "7e862737bce00d7af6ad14b85845355ed5084f6550a0b026df41c18f80b7dc17"
+      },
+      "legacy_variable_edits": [
+        {
+          "pc": 4099,
+          "operand_pc": 4100,
+          "old_variable": 1018,
+          "new_variable": 988,
+          "before": "3afa030a0040"
+        },
+        {
+          "pc": 4211,
+          "operand_pc": 4212,
+          "old_variable": 1018,
+          "new_variable": 988,
+          "before": "02fa030080469a10"
+        },
+        {
+          "pc": 4219,
+          "operand_pc": 4220,
+          "old_variable": 1018,
+          "new_variable": 988,
+          "before": "3bfa030a0040"
+        },
+        {
+          "pc": 4250,
+          "operand_pc": 4251,
+          "old_variable": 1018,
+          "new_variable": 988,
+          "before": "02fa03000446b610"
+        },
+        {
+          "pc": 4305,
+          "operand_pc": 4306,
+          "old_variable": 1018,
+          "new_variable": 988,
+          "before": "3afa030a0040"
+        },
+        {
+          "pc": 4333,
+          "operand_pc": 4334,
+          "old_variable": 1018,
+          "new_variable": 988,
+          "before": "3afa030f0040"
+        },
+        {
+          "pc": 4339,
+          "operand_pc": 4340,
+          "old_variable": 1018,
+          "new_variable": 988,
+          "before": "3bfa030a0040"
+        },
+        {
+          "pc": 4348,
+          "operand_pc": 4349,
+          "old_variable": 1018,
+          "new_variable": 988,
+          "before": "02fa030080460711"
+        },
+        {
+          "pc": 4508,
+          "operand_pc": 4509,
+          "old_variable": 1018,
+          "new_variable": 988,
+          "before": "02fa03008046a711"
+        },
+        {
+          "pc": 4519,
+          "operand_pc": 4520,
+          "old_variable": 1018,
+          "new_variable": 988,
+          "before": "02fa03000446b211"
+        },
+        {
+          "pc": 4601,
+          "operand_pc": 4602,
+          "old_variable": 1018,
+          "new_variable": 988,
+          "before": "02fa030080461a12"
+        },
+        {
+          "pc": 4637,
+          "operand_pc": 4638,
+          "old_variable": 1018,
+          "new_variable": 988,
+          "before": "02fa030080463e12"
+        },
+        {
+          "pc": 4673,
+          "operand_pc": 4674,
+          "old_variable": 1018,
+          "new_variable": 988,
+          "before": "02fa030080466212"
+        },
+        {
+          "pc": 4709,
+          "operand_pc": 4710,
+          "old_variable": 1018,
+          "new_variable": 988,
+          "before": "02fa030080468612"
+        },
+        {
+          "pc": 4745,
+          "operand_pc": 4746,
+          "old_variable": 1018,
+          "new_variable": 988,
+          "before": "02fa03008046aa12"
+        },
+        {
+          "pc": 4781,
+          "operand_pc": 4782,
+          "old_variable": 1018,
+          "new_variable": 988,
+          "before": "02fa03008046ce12"
+        },
+        {
+          "pc": 4817,
+          "operand_pc": 4818,
+          "old_variable": 1018,
+          "new_variable": 988,
+          "before": "02fa03008046f212"
+        },
+        {
+          "pc": 4853,
+          "operand_pc": 4854,
+          "old_variable": 1018,
+          "new_variable": 988,
+          "before": "02fa030080461613"
+        },
+        {
+          "pc": 4889,
+          "operand_pc": 4890,
+          "old_variable": 1018,
+          "new_variable": 988,
+          "before": "02fa030080463a13"
+        },
+        {
+          "pc": 4925,
+          "operand_pc": 4926,
+          "old_variable": 1018,
+          "new_variable": 988,
+          "before": "02fa030080465e13"
+        },
+        {
+          "pc": 4961,
+          "operand_pc": 4962,
+          "old_variable": 1018,
+          "new_variable": 988,
+          "before": "02fa030080468213"
+        },
+        {
+          "pc": 4997,
+          "operand_pc": 4998,
+          "old_variable": 1018,
+          "new_variable": 988,
+          "before": "02fa03008046a613"
+        },
+        {
+          "pc": 5033,
+          "operand_pc": 5034,
+          "old_variable": 1018,
+          "new_variable": 988,
+          "before": "02fa03008046ca13"
+        },
+        {
+          "pc": 5069,
+          "operand_pc": 5070,
+          "old_variable": 1018,
+          "new_variable": 988,
+          "before": "02fa03008046ee13"
+        },
+        {
+          "pc": 5105,
+          "operand_pc": 5106,
+          "old_variable": 1018,
+          "new_variable": 988,
+          "before": "02fa030080461214"
+        },
+        {
+          "pc": 5141,
+          "operand_pc": 5142,
+          "old_variable": 1018,
+          "new_variable": 988,
+          "before": "02fa030080463614"
+        },
+        {
+          "pc": 5177,
+          "operand_pc": 5178,
+          "old_variable": 1018,
+          "new_variable": 988,
+          "before": "02fa030080465a14"
+        },
+        {
+          "pc": 5622,
+          "operand_pc": 5623,
+          "old_variable": 1018,
+          "new_variable": 988,
+          "before": "02fa030080463116"
+        },
+        {
+          "pc": 5687,
+          "operand_pc": 5688,
+          "old_variable": 1018,
+          "new_variable": 988,
+          "before": "02fa030080466416"
+        },
+        {
+          "pc": 5701,
+          "operand_pc": 5702,
+          "old_variable": 1018,
+          "new_variable": 988,
+          "before": "3bfa030a0040"
+        },
+        {
+          "pc": 5749,
+          "operand_pc": 5750,
+          "old_variable": 1018,
+          "new_variable": 988,
+          "before": "02fa030004468016"
+        },
+        {
+          "pc": 5828,
+          "operand_pc": 5829,
+          "old_variable": 1018,
+          "new_variable": 988,
+          "before": "3afa030a0040"
+        },
+        {
+          "pc": 6656,
+          "operand_pc": 6657,
+          "old_variable": 1018,
+          "new_variable": 988,
+          "before": "3afa030f0040"
+        },
+        {
+          "pc": 6662,
+          "operand_pc": 6663,
+          "old_variable": 1018,
+          "new_variable": 988,
+          "before": "3bfa030a0040"
+        },
+        {
+          "pc": 6671,
+          "operand_pc": 6672,
+          "old_variable": 1018,
+          "new_variable": 988,
+          "before": "02fa030080461a1a"
+        },
+        {
+          "pc": 6682,
+          "operand_pc": 6683,
+          "old_variable": 1018,
+          "new_variable": 988,
+          "before": "02fa03000446251a"
+        }
+      ]
+    },
+    {
+      "field": 623,
+      "bundle_id": 1852,
+      "graphics_id": 1853,
+      "prepared_bundle": {
+        "size": 32140,
+        "sha256": "a97e389dec3a025777b8c33a164975955d91b21764a244e3b2b82abd11e1edde"
+      },
+      "prepared_script": {
+        "size": 6955,
+        "sha256": "fb27629198ced49ba5b3308d9b50619ddd1502a471789854f9b31ac9d52e83fb"
+      },
+      "legacy_variable_edits": [
+        {
+          "pc": 3028,
+          "operand_pc": 3029,
+          "old_variable": 1018,
+          "new_variable": 988,
+          "before": "02fa03008046f90b"
+        }
+      ]
+    },
+    {
+      "field": 624,
+      "bundle_id": 1854,
+      "graphics_id": 1855,
+      "prepared_bundle": {
+        "size": 64240,
+        "sha256": "1f79672f255398f2bf93b78bcca836e5f7f66bd24212dc8f94b5699a2724cf20"
+      },
+      "prepared_script": {
+        "size": 12824,
+        "sha256": "a2cb00b10ac3d664b92fc09a0a9dce4fa8f8aea2c91eb66c5b4d4a3567c798f1"
+      },
+      "legacy_variable_edits": [
+        {
+          "pc": 5150,
+          "operand_pc": 5151,
+          "old_variable": 1018,
+          "new_variable": 988,
+          "before": "02fa030010462914"
+        },
+        {
+          "pc": 5208,
+          "operand_pc": 5209,
+          "old_variable": 1018,
+          "new_variable": 988,
+          "before": "3afa030c0040"
+        },
+        {
+          "pc": 5379,
+          "operand_pc": 5380,
+          "old_variable": 1018,
+          "new_variable": 988,
+          "before": "02fa030010462115"
+        },
+        {
+          "pc": 5738,
+          "operand_pc": 5739,
+          "old_variable": 1018,
+          "new_variable": 988,
+          "before": "02fa030010468816"
+        },
+        {
+          "pc": 6097,
+          "operand_pc": 6098,
+          "old_variable": 1018,
+          "new_variable": 988,
+          "before": "02fa03001046ef17"
+        },
+        {
+          "pc": 6439,
+          "operand_pc": 6440,
+          "old_variable": 1018,
+          "new_variable": 988,
+          "before": "02fa030010463219"
+        },
+        {
+          "pc": 6497,
+          "operand_pc": 6498,
+          "old_variable": 1018,
+          "new_variable": 988,
+          "before": "3afa030c0040"
+        },
+        {
+          "pc": 6531,
+          "operand_pc": 6532,
+          "old_variable": 1018,
+          "new_variable": 988,
+          "before": "02fa030010468c19"
+        },
+        {
+          "pc": 6543,
+          "operand_pc": 6544,
+          "old_variable": 1018,
+          "new_variable": 988,
+          "before": "02fa030010469819"
+        },
+        {
+          "pc": 6555,
+          "operand_pc": 6556,
+          "old_variable": 1018,
+          "new_variable": 988,
+          "before": "02fa03001046a419"
+        },
+        {
+          "pc": 6567,
+          "operand_pc": 6568,
+          "old_variable": 1018,
+          "new_variable": 988,
+          "before": "02fa03001046b019"
+        },
+        {
+          "pc": 6579,
+          "operand_pc": 6580,
+          "old_variable": 1018,
+          "new_variable": 988,
+          "before": "02fa03001046bc19"
+        },
+        {
+          "pc": 6591,
+          "operand_pc": 6592,
+          "old_variable": 1018,
+          "new_variable": 988,
+          "before": "02fa03001046d119"
+        },
+        {
+          "pc": 6612,
+          "operand_pc": 6613,
+          "old_variable": 1018,
+          "new_variable": 988,
+          "before": "02fa03001046dd19"
+        },
+        {
+          "pc": 6624,
+          "operand_pc": 6625,
+          "old_variable": 1018,
+          "new_variable": 988,
+          "before": "02fa03001046e919"
+        },
+        {
+          "pc": 6636,
+          "operand_pc": 6637,
+          "old_variable": 1018,
+          "new_variable": 988,
+          "before": "02fa03001046f519"
+        },
+        {
+          "pc": 6648,
+          "operand_pc": 6649,
+          "old_variable": 1018,
+          "new_variable": 988,
+          "before": "02fa03001046011a"
+        },
+        {
+          "pc": 6660,
+          "operand_pc": 6661,
+          "old_variable": 1018,
+          "new_variable": 988,
+          "before": "02fa030010460d1a"
+        },
+        {
+          "pc": 6672,
+          "operand_pc": 6673,
+          "old_variable": 1018,
+          "new_variable": 988,
+          "before": "02fa03001046191a"
+        },
+        {
+          "pc": 6684,
+          "operand_pc": 6685,
+          "old_variable": 1018,
+          "new_variable": 988,
+          "before": "02fa03001046251a"
+        },
+        {
+          "pc": 6696,
+          "operand_pc": 6697,
+          "old_variable": 1018,
+          "new_variable": 988,
+          "before": "02fa03001046311a"
+        },
+        {
+          "pc": 6708,
+          "operand_pc": 6709,
+          "old_variable": 1018,
+          "new_variable": 988,
+          "before": "02fa030010463d1a"
+        },
+        {
+          "pc": 6720,
+          "operand_pc": 6721,
+          "old_variable": 1018,
+          "new_variable": 988,
+          "before": "02fa03001046491a"
+        },
+        {
+          "pc": 6732,
+          "operand_pc": 6733,
+          "old_variable": 1018,
+          "new_variable": 988,
+          "before": "02fa03001046551a"
+        },
+        {
+          "pc": 6744,
+          "operand_pc": 6745,
+          "old_variable": 1018,
+          "new_variable": 988,
+          "before": "02fa03001046611a"
+        },
+        {
+          "pc": 6756,
+          "operand_pc": 6757,
+          "old_variable": 1018,
+          "new_variable": 988,
+          "before": "02fa030010466d1a"
+        },
+        {
+          "pc": 6768,
+          "operand_pc": 6769,
+          "old_variable": 1018,
+          "new_variable": 988,
+          "before": "02fa03001046791a"
+        },
+        {
+          "pc": 6780,
+          "operand_pc": 6781,
+          "old_variable": 1018,
+          "new_variable": 988,
+          "before": "02fa03001046851a"
+        },
+        {
+          "pc": 6792,
+          "operand_pc": 6793,
+          "old_variable": 1018,
+          "new_variable": 988,
+          "before": "02fa03001046911a"
+        },
+        {
+          "pc": 6804,
+          "operand_pc": 6805,
+          "old_variable": 1018,
+          "new_variable": 988,
+          "before": "02fa03001046a61a"
+        },
+        {
+          "pc": 6825,
+          "operand_pc": 6826,
+          "old_variable": 1018,
+          "new_variable": 988,
+          "before": "02fa03001046b21a"
+        },
+        {
+          "pc": 6837,
+          "operand_pc": 6838,
+          "old_variable": 1018,
+          "new_variable": 988,
+          "before": "02fa03001046be1a"
+        },
+        {
+          "pc": 6849,
+          "operand_pc": 6850,
+          "old_variable": 1018,
+          "new_variable": 988,
+          "before": "02fa03001046ca1a"
+        },
+        {
+          "pc": 6861,
+          "operand_pc": 6862,
+          "old_variable": 1018,
+          "new_variable": 988,
+          "before": "02fa03001046d61a"
+        },
+        {
+          "pc": 6873,
+          "operand_pc": 6874,
+          "old_variable": 1018,
+          "new_variable": 988,
+          "before": "02fa03001046e21a"
+        },
+        {
+          "pc": 6885,
+          "operand_pc": 6886,
+          "old_variable": 1018,
+          "new_variable": 988,
+          "before": "02fa03001046ee1a"
+        },
+        {
+          "pc": 6897,
+          "operand_pc": 6898,
+          "old_variable": 1018,
+          "new_variable": 988,
+          "before": "02fa03001046fa1a"
+        },
+        {
+          "pc": 6909,
+          "operand_pc": 6910,
+          "old_variable": 1018,
+          "new_variable": 988,
+          "before": "02fa03001046061b"
+        },
+        {
+          "pc": 6921,
+          "operand_pc": 6922,
+          "old_variable": 1018,
+          "new_variable": 988,
+          "before": "02fa03001046121b"
+        },
+        {
+          "pc": 6933,
+          "operand_pc": 6934,
+          "old_variable": 1018,
+          "new_variable": 988,
+          "before": "02fa030010461e1b"
+        },
+        {
+          "pc": 6945,
+          "operand_pc": 6946,
+          "old_variable": 1018,
+          "new_variable": 988,
+          "before": "02fa030010462a1b"
+        },
+        {
+          "pc": 6957,
+          "operand_pc": 6958,
+          "old_variable": 1018,
+          "new_variable": 988,
+          "before": "02fa03001046361b"
+        },
+        {
+          "pc": 6969,
+          "operand_pc": 6970,
+          "old_variable": 1018,
+          "new_variable": 988,
+          "before": "02fa03001046421b"
+        },
+        {
+          "pc": 6981,
+          "operand_pc": 6982,
+          "old_variable": 1018,
+          "new_variable": 988,
+          "before": "02fa030010464e1b"
+        },
+        {
+          "pc": 6993,
+          "operand_pc": 6994,
+          "old_variable": 1018,
+          "new_variable": 988,
+          "before": "02fa030010465a1b"
+        },
+        {
+          "pc": 7005,
+          "operand_pc": 7006,
+          "old_variable": 1018,
+          "new_variable": 988,
+          "before": "02fa03001046661b"
+        },
+        {
+          "pc": 7017,
+          "operand_pc": 7018,
+          "old_variable": 1018,
+          "new_variable": 988,
+          "before": "02fa03001046721b"
+        },
+        {
+          "pc": 7029,
+          "operand_pc": 7030,
+          "old_variable": 1018,
+          "new_variable": 988,
+          "before": "02fa030010467e1b"
+        },
+        {
+          "pc": 7041,
+          "operand_pc": 7042,
+          "old_variable": 1018,
+          "new_variable": 988,
+          "before": "02fa030010468a1b"
+        },
+        {
+          "pc": 7053,
+          "operand_pc": 7054,
+          "old_variable": 1018,
+          "new_variable": 988,
+          "before": "02fa03001046961b"
+        },
+        {
+          "pc": 7065,
+          "operand_pc": 7066,
+          "old_variable": 1018,
+          "new_variable": 988,
+          "before": "02fa03001046a21b"
+        },
+        {
+          "pc": 7077,
+          "operand_pc": 7078,
+          "old_variable": 1018,
+          "new_variable": 988,
+          "before": "02fa03001046ae1b"
+        },
+        {
+          "pc": 7089,
+          "operand_pc": 7090,
+          "old_variable": 1018,
+          "new_variable": 988,
+          "before": "02fa03001046c31b"
+        },
+        {
+          "pc": 7110,
+          "operand_pc": 7111,
+          "old_variable": 1018,
+          "new_variable": 988,
+          "before": "02fa03001046cf1b"
+        },
+        {
+          "pc": 7122,
+          "operand_pc": 7123,
+          "old_variable": 1018,
+          "new_variable": 988,
+          "before": "02fa03001046db1b"
+        },
+        {
+          "pc": 7134,
+          "operand_pc": 7135,
+          "old_variable": 1018,
+          "new_variable": 988,
+          "before": "02fa03001046e71b"
+        },
+        {
+          "pc": 7146,
+          "operand_pc": 7147,
+          "old_variable": 1018,
+          "new_variable": 988,
+          "before": "02fa03001046fc1b"
+        },
+        {
+          "pc": 7167,
+          "operand_pc": 7168,
+          "old_variable": 1018,
+          "new_variable": 988,
+          "before": "02fa03001046081c"
+        },
+        {
+          "pc": 7179,
+          "operand_pc": 7180,
+          "old_variable": 1018,
+          "new_variable": 988,
+          "before": "02fa03001046141c"
+        },
+        {
+          "pc": 7191,
+          "operand_pc": 7192,
+          "old_variable": 1018,
+          "new_variable": 988,
+          "before": "02fa03001046201c"
+        },
+        {
+          "pc": 7203,
+          "operand_pc": 7204,
+          "old_variable": 1018,
+          "new_variable": 988,
+          "before": "02fa030010462c1c"
+        },
+        {
+          "pc": 7215,
+          "operand_pc": 7216,
+          "old_variable": 1018,
+          "new_variable": 988,
+          "before": "02fa03001046381c"
+        },
+        {
+          "pc": 7227,
+          "operand_pc": 7228,
+          "old_variable": 1018,
+          "new_variable": 988,
+          "before": "02fa03001046441c"
+        },
+        {
+          "pc": 7239,
+          "operand_pc": 7240,
+          "old_variable": 1018,
+          "new_variable": 988,
+          "before": "02fa03001046501c"
+        },
+        {
+          "pc": 7251,
+          "operand_pc": 7252,
+          "old_variable": 1018,
+          "new_variable": 988,
+          "before": "02fa030010465c1c"
+        },
+        {
+          "pc": 7263,
+          "operand_pc": 7264,
+          "old_variable": 1018,
+          "new_variable": 988,
+          "before": "02fa03001046681c"
+        },
+        {
+          "pc": 7275,
+          "operand_pc": 7276,
+          "old_variable": 1018,
+          "new_variable": 988,
+          "before": "02fa03001046741c"
+        },
+        {
+          "pc": 7287,
+          "operand_pc": 7288,
+          "old_variable": 1018,
+          "new_variable": 988,
+          "before": "02fa03001046801c"
+        },
+        {
+          "pc": 7299,
+          "operand_pc": 7300,
+          "old_variable": 1018,
+          "new_variable": 988,
+          "before": "02fa030010468c1c"
+        },
+        {
+          "pc": 7311,
+          "operand_pc": 7312,
+          "old_variable": 1018,
+          "new_variable": 988,
+          "before": "02fa03001046981c"
+        },
+        {
+          "pc": 7323,
+          "operand_pc": 7324,
+          "old_variable": 1018,
+          "new_variable": 988,
+          "before": "02fa03001046a41c"
+        },
+        {
+          "pc": 7335,
+          "operand_pc": 7336,
+          "old_variable": 1018,
+          "new_variable": 988,
+          "before": "02fa03001046b01c"
+        },
+        {
+          "pc": 7347,
+          "operand_pc": 7348,
+          "old_variable": 1018,
+          "new_variable": 988,
+          "before": "02fa03001046bc1c"
+        },
+        {
+          "pc": 7359,
+          "operand_pc": 7360,
+          "old_variable": 1018,
+          "new_variable": 988,
+          "before": "02fa03001046c81c"
+        },
+        {
+          "pc": 7371,
+          "operand_pc": 7372,
+          "old_variable": 1018,
+          "new_variable": 988,
+          "before": "02fa03001046d41c"
+        },
+        {
+          "pc": 7383,
+          "operand_pc": 7384,
+          "old_variable": 1018,
+          "new_variable": 988,
+          "before": "02fa03001046e01c"
+        },
+        {
+          "pc": 7395,
+          "operand_pc": 7396,
+          "old_variable": 1018,
+          "new_variable": 988,
+          "before": "02fa03001046ec1c"
+        },
+        {
+          "pc": 7407,
+          "operand_pc": 7408,
+          "old_variable": 1018,
+          "new_variable": 988,
+          "before": "02fa03001046f81c"
+        },
+        {
+          "pc": 7419,
+          "operand_pc": 7420,
+          "old_variable": 1018,
+          "new_variable": 988,
+          "before": "02fa03001046041d"
+        }
+      ]
+    },
+    {
+      "field": 625,
+      "bundle_id": 1856,
+      "graphics_id": 1857,
+      "prepared_bundle": {
+        "size": 45672,
+        "sha256": "b7a202f780fdcbf7dfafc2874b0760c0172f84e3de16c5bc5604d6654c06e6b1"
+      },
+      "prepared_script": {
+        "size": 5894,
+        "sha256": "6f2aedd4b00d6dc2d03340a56caa3a600f6f27bea50ebb18ef8418c3377770df"
+      },
+      "legacy_variable_edits": [
+        {
+          "pc": 2860,
+          "operand_pc": 2861,
+          "old_variable": 1018,
+          "new_variable": 988,
+          "before": "3afa030e0040"
+        },
+        {
+          "pc": 2877,
+          "operand_pc": 2878,
+          "old_variable": 1018,
+          "new_variable": 988,
+          "before": "02fa03004046480b"
+        },
+        {
+          "pc": 3057,
+          "operand_pc": 3058,
+          "old_variable": 1018,
+          "new_variable": 988,
+          "before": "02fa030080460f0c"
+        },
+        {
+          "pc": 3087,
+          "operand_pc": 3088,
+          "old_variable": 1018,
+          "new_variable": 988,
+          "before": "02fa030040462d0c"
+        },
+        {
+          "pc": 3136,
+          "operand_pc": 3137,
+          "old_variable": 1018,
+          "new_variable": 988,
+          "before": "3afa030e0040"
+        },
+        {
+          "pc": 3255,
+          "operand_pc": 3256,
+          "old_variable": 1018,
+          "new_variable": 988,
+          "before": "02fa03008046d50c"
+        },
+        {
+          "pc": 3285,
+          "operand_pc": 3286,
+          "old_variable": 1018,
+          "new_variable": 988,
+          "before": "02fa03004046f40c"
+        },
+        {
+          "pc": 3395,
+          "operand_pc": 3396,
+          "old_variable": 1018,
+          "new_variable": 988,
+          "before": "3afa030e0040"
+        }
+      ]
+    },
+    {
+      "field": 626,
+      "bundle_id": 1858,
+      "graphics_id": 1859,
+      "prepared_bundle": {
+        "size": 36676,
+        "sha256": "4f04244b302ab738e24f58d747b98a14274d0ec891f85e60aa50e8935d6886f7"
+      },
+      "prepared_script": {
+        "size": 9452,
+        "sha256": "fd1bed423d67d7c381e30ac6bdc065bb3e06ecfe52197c0f01c5b7119fb04f1e"
+      },
+      "legacy_variable_edits": [
+        {
+          "pc": 3882,
+          "operand_pc": 3883,
+          "old_variable": 1018,
+          "new_variable": 988,
+          "before": "02fa03002046350f"
+        },
+        {
+          "pc": 3940,
+          "operand_pc": 3941,
+          "old_variable": 1018,
+          "new_variable": 988,
+          "before": "3afa030d0040"
+        },
+        {
+          "pc": 4111,
+          "operand_pc": 4112,
+          "old_variable": 1018,
+          "new_variable": 988,
+          "before": "02fa030020462d10"
+        },
+        {
+          "pc": 4406,
+          "operand_pc": 4407,
+          "old_variable": 1018,
+          "new_variable": 988,
+          "before": "02fa030020465411"
+        },
+        {
+          "pc": 4701,
+          "operand_pc": 4702,
+          "old_variable": 1018,
+          "new_variable": 988,
+          "before": "02fa030020467b12"
+        },
+        {
+          "pc": 4979,
+          "operand_pc": 4980,
+          "old_variable": 1018,
+          "new_variable": 988,
+          "before": "02fa030020467e13"
+        },
+        {
+          "pc": 5037,
+          "operand_pc": 5038,
+          "old_variable": 1018,
+          "new_variable": 988,
+          "before": "3afa030d0040"
+        }
+      ]
+    }
+  ]
+}

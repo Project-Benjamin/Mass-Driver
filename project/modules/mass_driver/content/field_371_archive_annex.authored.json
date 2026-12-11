@@ -7,14 +7,14 @@
       "width": 58,
       "height": 5,
       "manual_wrap": true,
-      "text": "PAYLOAD SAFETY STATION\nARCHIVED INSPECTION / 6079\nINSPECTOR: MARA<New>A loaded cradle was moved\nwhile a technician was still\nchecking its locks. No injury\nreported.<New>The movement was ordered from\nthe control desk.<New>The operator could see the\ncradle on the monitor. He\ncould not see the technician\nbehind it.<New>Do not accept a camera check\nin place of clearance from\nthe loading crew.<New>Keep the movement key at the\ncradle until the inspection\nis finished.<New>FOLLOW-UP<New>Movement key retained by the\nloading crew during the next\ntest. No further movement\norders received before\nclearance.<Close>"
+      "text": "PAYLOAD SAFETY STATION\nARCHIVED INSPECTION / 6079\nINSPECTOR: MARA\nA loaded cradle was moved\nwith a tech still behind it.<New>The operator saw the cradle\non his monitor. He didn't\nsee the man.<New>New rule: the loading crew\nkeeps the movement key until\nthey're clear. No camera\nchecks. - Mara<Close>"
     },
     {
       "id": 1,
       "width": 58,
       "height": 5,
       "manual_wrap": true,
-      "text": "PERSONNEL ACCESS DESK\nARCHIVED REGISTER / 6081\nSTRATEGIC LOADING AREA<New>ACCESS LIST REVISED\nCivil project passes no\nlonger permit entry.\nStrategic Command must\napprove each visit.<New>ENTRY REFUSED\nLena / Guidance\nPurpose: recover survey\nequipment.<New>DESK NOTE<New>Her name is on the equipment\nrecord, but not the access\nlist. Stores has confirmed\nthat the equipment belongs to\nthe civil project.<New>Request sent to Command. No\nreply recorded before the end\nof the shift.<Close>"
+      "text": "PERSONNEL ACCESS DESK\nARCHIVED REGISTER / 6081\nStrategic loading area:\ncivil passes no longer\nvalid.<New>ENTRY REFUSED\nLena / Guidance\nReason given: recover\nsatellite equipment.<New>DESK NOTE\nIt's her equipment. Stores\nsays so. Asked Command.\nNo reply.<Close>"
     }
   ]
 }

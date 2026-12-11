@@ -127,6 +127,8 @@ def prepare_story_finish(prepared: base.PreparedField) -> base.PreparedField:
 
 
 def story_metadata(prepared: base.PreparedField) -> dict[str, object]:
+    from modules.soylent_system.tools import surface_soylent_canonical_dialogue as wording
+
     scene = prepared.spec.identity.scene
     if scene not in (625, 622):
         return {}
@@ -137,7 +139,7 @@ def story_metadata(prepared: base.PreparedField) -> dict[str, object]:
         "field": scene, "entity": entity, "action_pc": editor.get_script_pointer(entity, 2),
         "kind": "first_witness_and_aftermath" if scene == 625 else "boss_confirmation_and_recovery",
         "added_dialogue_ids": [
-            next(block.block_id for block in blocks if block.text == text)
+            wording.dialogue_id_for_text(scene, blocks, text)
             for text in ((MELD_RETURN_TEXT, MELD_SECURED_TEXT) if scene == 625
                          else (BOSS_CONFIRM_TEXT, BOSS_CANCEL_TEXT))
         ],

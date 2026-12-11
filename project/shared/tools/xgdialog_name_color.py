@@ -1,10 +1,12 @@
-"""Opt-in yellow speaker rows in the USA kernel text renderer.
+"""Opt-in speaker rows in the USA kernel text renderer.
 
 The retail escape 0F 0B stores text-window byte 6D and consumes two bytes.
 Only the new sentinel 0F 0B FE consumes three and marks a spoken block. Its
-first displayed row uses a shaded PSX sprite with RGB (128,128,0); ordinary
-rows keep the native raw-texture mode and white font palette. Each queued
-block resets the marker, so narration and other campaigns stay unmodified.
+first displayed row uses a shaded PSX sprite; ordinary rows keep the native
+raw-texture mode and white font palette. The legacy yellow variant retains
+its exact RGB (128,128,0) code. The green variant uses RGB (0,128,0), accepts
+FD to restore ordinary continuation pages, and suppresses name shading once
+the native page-scroll flag is set. Each queued block resets the marker.
 
 There is no unused tail cave: the EXE's trailing zero bytes are live globals.
 Instead, the existing 216-byte escape-04 five-table dispatcher is compacted
@@ -36,6 +38,9 @@ LOAD_SIZE = 0x49800
 MARKER_TOKEN = "<Opcode:0B:FE>"
 MARKER_BYTES = bytes.fromhex("0F 0B FE")
 NAME_RGB = (128, 128, 0)
+GREEN_RGB = (0, 128, 0)
+ORDINARY_TOKEN = "<Opcode:0B:FD>"
+ORDINARY_BYTES = bytes.fromhex("0F 0B FD")
 # Retail/PW copies and existing Xenoiso rebuilds prove that these entries,
 # including the terminator, are mirrored in the boot EXE. Do not normalize
 # the surrounding padding or directory table: they are separate data.
@@ -170,14 +175,70 @@ RESET_HELPER = _pack(
     0,
 ) + bytes(12)
 
+
+def _green_marker_handler() -> bytes:
+    # FE starts a name page; FD restores ordinary text on a continuation page.
+    # All other escape-0B values retain their original two-byte consumption.
+    words = list(struct.unpack("<10I", MARKER_HANDLER))
+    words[4] = _i(9, 2, 4, -0xFD)
+    words[5] = _i(0x0B, 4, 4, 2)
+    return _pack(*words)
+
+
+def _green_row_color_helper() -> bytes:
+    # Native m10 bit 0 records that the page has scrolled. Once set, the
+    # initial name row is gone: displayed row zero must remain ordinary.
+    # Only v0/v1/ra are clobbered, exactly as in the legacy helper.
+    ordinary = RESET_ADDRESS + 16
+    branch = COLOR_ADDRESS + 6 * 4
+    return _pack(
+        _i(0x24, 16, 2, 0x6D),
+        _i(0x24, 16, 3, 0x10),
+        _i(0x0E, 2, 2, 0xFE),
+        _i(0x0C, 3, 3, 1),
+        _addu(2, 2, 3),
+        _addu(2, 2, 20),             # all operands nonnegative; zero iff all zero
+        _i(5, 2, 0, (ordinary - branch - 4) // 4),
+        0,
+        _i(0x23, 16, 3, 0x28),
+        _i(0x0D, 0, 2, 128),
+        _addu(3, 3, 17),
+        _addu(3, 3, 18),
+        _i(0x28, 3, 0, 4),
+        _i(0x28, 3, 2, 5),
+        _i(0x28, 3, 0, 6),
+        _i(0x28, 3, 0, 0x18),
+        _i(0x28, 3, 2, 0x19),
+        _i(0x28, 3, 0, 0x1A),
+        (31 << 21) | 8,
+        _addu(2, 0, 0),
+        0,
+    )
+
+
+GREEN_MARKER_HANDLER = _green_marker_handler()
+GREEN_COLOR_HELPER = _green_row_color_helper()
+GREEN_INJECTED_DISPATCH = COMPACT_DISPATCH + GREEN_MARKER_HANDLER + GREEN_COLOR_HELPER
+# The ordinary-row continuation uses the old reset helper's verified padding.
+# It is reached by a branch, never by reset's unconditional native jump.
+GREEN_RESET_HELPER = RESET_HELPER[:16] + _pack(
+    _i(0x24, 16, 2, 0x6E),
+    (31 << 21) | 8,
+    0,
+)
+
 assert len(COMPACT_DISPATCH) == MARKER_ADDRESS - SUBSTITUTION_ADDRESS
 assert len(MARKER_HANDLER) == COLOR_ADDRESS - MARKER_ADDRESS
 assert len(INJECTED_DISPATCH) == SUBSTITUTION_END - SUBSTITUTION_ADDRESS
 assert len(RESET_HELPER) == RESET_END - RESET_ADDRESS
+assert len(GREEN_INJECTED_DISPATCH) == len(INJECTED_DISPATCH)
+assert len(GREEN_RESET_HELPER) == len(RESET_HELPER)
 
 
-def patch_executable(source: bytes) -> bytes:
+def patch_executable(source: bytes, *, name_color: str = "yellow") -> bytes:
     """Patch only checked kernel code; preserve disc tables and other patches."""
+    if name_color not in ("yellow", "green"):
+        raise DialogueNameColorError("Expected name_color 'yellow' or 'green'")
     if (len(source) != EXE_SIZE or source[:8] != b"PS-X EXE"
             or struct.unpack_from("<II", source, 0x18) != (LOAD_ADDRESS, LOAD_SIZE)):
         raise DialogueNameColorError("Expected the audited USA PS-X executable layout")
@@ -189,8 +250,8 @@ def patch_executable(source: bytes) -> bytes:
         raise DialogueNameColorError("USA text escape dispatch table changed")
     result = bytearray(source)
     patches = {
-        SUBSTITUTION_ADDRESS: INJECTED_DISPATCH,
-        RESET_ADDRESS: RESET_HELPER,
+        SUBSTITUTION_ADDRESS: GREEN_INJECTED_DISPATCH if name_color == "green" else INJECTED_DISPATCH,
+        RESET_ADDRESS: GREEN_RESET_HELPER if name_color == "green" else RESET_HELPER,
         DISPATCH_ADDRESS + 0xB * 4: _pack(MARKER_ADDRESS),
         RESET_HOOK_ADDRESS: _pack(_j(RESET_ADDRESS), _i(0x29, 16, 0, 0x88)),
         **{address: _pack(_j(COLOR_ADDRESS, link=True), 0) for address in ROW_HOOK_ADDRESSES},

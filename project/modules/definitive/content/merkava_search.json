@@ -1,0 +1,221 @@
+{
+  "format": "xenogears-merkava-search-contract-v1",
+  "field": 121,
+  "owned_resources": [
+    848,
+    849,
+    1842
+  ],
+  "new_persistent_state": null,
+  "checked_inputs": [
+    {
+      "resource": 36,
+      "size": 125304,
+      "sha256": "7735f4e2f204b7afd053d95f2812053b56eb03306c7d2de38c08b2d78ba392dd"
+    },
+    {
+      "resource": 492,
+      "size": 4640,
+      "sha256": "79dbb4dc3504c018a4f268bf7bf43f10cc17e8e9b48a811ae42da3974f12ec78"
+    },
+    {
+      "resource": 848,
+      "size": 24,
+      "sha256": "aafefb97ceb8e4667c719b99c4250b286e03087315b61848d196300140a95a2c"
+    },
+    {
+      "resource": 849,
+      "size": 24,
+      "sha256": "aafefb97ceb8e4667c719b99c4250b286e03087315b61848d196300140a95a2c"
+    },
+    {
+      "resource": 1186,
+      "size": 114596,
+      "sha256": "ec2a4cc8e8f056b4344c552493b9f2f6de6323558a330ec08ecdb1a9520b7ec2"
+    },
+    {
+      "resource": 1187,
+      "size": 505856,
+      "sha256": "f93033e55e7b25cf6e14153c1fb5682b11b1daa2e4470d5407ca5b2be94d506a"
+    },
+    {
+      "resource": 1842,
+      "size": 71412,
+      "sha256": "5f37c668086d6f59339ffeee009e5eb4f56ef0428978130a1831323ef5f3dd44"
+    }
+  ],
+  "story": {
+    "allowed_prior_variants": [
+      {
+        "kind": "native",
+        "size": 71412,
+        "sha256": "5f37c668086d6f59339ffeee009e5eb4f56ef0428978130a1831323ef5f3dd44"
+      },
+      {
+        "kind": "nisan",
+        "size": 71528,
+        "sha256": "5d14a1afbd2fffc017ef529e30c380d4c5d9d2d52f78a26716ae420c5bef0855"
+      },
+      {
+        "kind": "merkava",
+        "size": 71292,
+        "sha256": "63dee0be884bcce25af003f686f2313cea6a84aed3a436a5271c6ddd57a9020c"
+      },
+      {
+        "kind": "nisan_merkava",
+        "size": 71456,
+        "sha256": "d974f118a7d298888522500a9a88a933c1521a93b2b87edde5b75dd07202d546"
+      },
+      {
+        "kind": "native_nortune",
+        "size": 71404,
+        "sha256": "adcdffa98583459cbcf3885a4ef1eb13e117d5e058b628a48baa0f3727d464b5"
+      },
+      {
+        "kind": "nisan_nortune",
+        "size": 71568,
+        "sha256": "1238193287ed781be55e05d4ec14375d8b0b785e8fada35f8ea36146ea354d5d"
+      },
+      {
+        "kind": "merkava_nortune",
+        "size": 71332,
+        "sha256": "1aec1d256fe096cb5ca71127ffd98b3af6c8bb767b2a0408df8f5d1685994e44"
+      },
+      {
+        "kind": "nisan_merkava_nortune",
+        "size": 71488,
+        "sha256": "3880c17435c58f019c1689daa77c40f80d4f749a8b58a5a30b7cc25c9cf5c03f"
+      },
+      {
+        "kind": "native_mutation",
+        "size": 71404,
+        "sha256": "b0a42b7440d79c857767a53d53774a8ea976df0c24a1dd4a273f9e534a5fdbde"
+      },
+      {
+        "kind": "nisan_mutation",
+        "size": 71568,
+        "sha256": "1b0d0ecc397f4f3b76ee3bcf573cb37d699993b8877d43c5307270bc6a6e1b3e"
+      },
+      {
+        "kind": "merkava_mutation",
+        "size": 71324,
+        "sha256": "c10cc685d7c9348a1a68e84633f7c7bfcf2cc6fa71be7b01e16183828b432a3f"
+      },
+      {
+        "kind": "nisan_merkava_mutation",
+        "size": 71488,
+        "sha256": "fb0be0699c245f3be9ff0f71b2463211aa92c01190388d8fdcdd91dacd7ca006"
+      },
+      {
+        "kind": "native_nortune_mutation",
+        "size": 71436,
+        "sha256": "2b0e078e5bcf084849bd724125202849fe413a38adff7e311e222ff15e0c3f62"
+      },
+      {
+        "kind": "nisan_nortune_mutation",
+        "size": 71592,
+        "sha256": "767c5995bafc2b7f63e6b8d0cbc940b89b93400e84309f027b32ecaa25192994"
+      },
+      {
+        "kind": "merkava_nortune_mutation",
+        "size": 71356,
+        "sha256": "0c48bb2076c1931bc079ac58c177a6815715ee89ff219c4fea5e0239e72a1f60"
+      },
+      {
+        "kind": "nisan_merkava_nortune_mutation",
+        "size": 71520,
+        "sha256": "5396a7db726eccb8cf69fa1151e396dbda0446a572715491794e532a42d1db13"
+      },
+      {
+        "kind": "native_anima",
+        "size": 71372,
+        "sha256": "e58e6b533c4e62cd140fca4405e18fb7c5c1226d7cdf62a56b5e58106fddb4de"
+      },
+      {
+        "kind": "nisan_anima",
+        "size": 71544,
+        "sha256": "59e542744f689492868a656f1ba2fc6792f83fb60a54b2ba770def33bb4ac835"
+      },
+      {
+        "kind": "merkava_anima",
+        "size": 71304,
+        "sha256": "aa674a029a0d482bab37231638adbd3866d418c253e00a0ce2e5979f1ae87145"
+      },
+      {
+        "kind": "nisan_merkava_anima",
+        "size": 71468,
+        "sha256": "6f1eaeab2af6153e3b39c0543aa5ea1e38f24abace339411685edb3bfd09d431"
+      },
+      {
+        "kind": "native_nortune_anima",
+        "size": 71412,
+        "sha256": "02b99ff16ad9e16f8044c7ecc8f13fcb19e6688ddf010f2c18a31bbff912a6d1"
+      },
+      {
+        "kind": "nisan_nortune_anima",
+        "size": 71576,
+        "sha256": "6b86c43e2da9ef88bea6cde550e55f04091e5da6d4a434a076cae7b9dc2b1ad9"
+      },
+      {
+        "kind": "merkava_nortune_anima",
+        "size": 71344,
+        "sha256": "d956c90754f10a72d1dd04e3a873277664616721cfc9bee50d6c6bf600f7f8b0"
+      },
+      {
+        "kind": "nisan_merkava_nortune_anima",
+        "size": 71508,
+        "sha256": "52b17e161e4e75555ef1aa5e1c6afce83bb15faccc1b36a2765c6154df1ea0d7"
+      },
+      {
+        "kind": "native_mutation_anima",
+        "size": 71412,
+        "sha256": "3a75ee3d82009a7dc1767696990761cf2f10f7b065fbca66d655ab868eb7179b"
+      },
+      {
+        "kind": "nisan_mutation_anima",
+        "size": 71576,
+        "sha256": "adb50725bc9f3c70d1d7ec978b12f7ed137c65b85a69b5331878635adf98d507"
+      },
+      {
+        "kind": "merkava_mutation_anima",
+        "size": 71340,
+        "sha256": "606c3495f83a757fcbcc0f226ac7605c0f9dfccfce44f2527692afefdd36d040"
+      },
+      {
+        "kind": "nisan_merkava_mutation_anima",
+        "size": 71496,
+        "sha256": "8869fdd6c3e6f98a1a2bf30d5b9739744adecc16a378425abcd8087a30eb9325"
+      },
+      {
+        "kind": "native_nortune_mutation_anima",
+        "size": 71444,
+        "sha256": "c4f3c66838833819116321a73e404dbfed5b4ec2161af819d66ce0a12f17c771"
+      },
+      {
+        "kind": "nisan_nortune_mutation_anima",
+        "size": 71608,
+        "sha256": "448a478639b5b281d9c132c05097909282902167927d72822e03ba0ee93895db"
+      },
+      {
+        "kind": "merkava_nortune_mutation_anima",
+        "size": 71372,
+        "sha256": "013e5e11ccb344727a282b76209c8fc89168b0c68024cc899b2a7d812c35461b"
+      },
+      {
+        "kind": "nisan_merkava_nortune_mutation_anima",
+        "size": 71532,
+        "sha256": "082f3d89d11b539619d5942a4dd1366828408fe151741691668860f4bcae09b8"
+      }
+    ]
+  },
+  "source_status": "qualified_native_pending",
+  "runtime_status": "untested",
+  "original_music": {
+    "field": 618,
+    "entry": 4,
+    "pc": 312,
+    "bytes": "753880",
+    "cue": 56,
+    "new_room_inherits_without_new_music_command": true
+  }
+}

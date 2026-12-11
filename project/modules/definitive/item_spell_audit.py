@@ -14,7 +14,7 @@ import re
 import struct
 
 from shared.tools.xgdialog import decode_text
-from shared.tools.xgfield import decompress_lzss
+from shared.tools.xgfield import FieldFormatError, decompress_lzss
 
 
 class AuditError(ValueError):
@@ -279,6 +279,97 @@ def native_food_validation(read: Callable[[int], bytes]) -> dict:
     return {"hp_recovery_cases": hp_cases, "battle_item_filter_cases": battle_cases,
             "menu_resource_sha256": sha256(menu_code), "loader_resource_sha256": sha256(loader),
             "evidence_level": "Executed native MIPS blocks in isolated RAM; no scene, save, menu rendering or full-battle playthrough"}
+
+
+def element_accessory_code(read: Callable[[int], bytes]) -> dict:
+    """Guard the exact native equipment dispatch, records and element routine."""
+    from modules.definitive import mechanics
+    packed = read(38)
+    declared = int.from_bytes(packed[:4], "little")
+    if not mechanics.BATTLE_DECODED_SIZE <= declared <= mechanics.BATTLE_DECODED_SIZE + 7:
+        raise AuditError("Unexpected battle allocation for elemental accessory audit")
+    try:
+        battle = decompress_lzss(packed, declared).data
+    except FieldFormatError as exc:
+        raise AuditError("Invalid native battle compression for elemental accessory audit") from exc
+    menu = read(2599)
+    for source, start, end, expected in (
+        (menu, 0x1E76C, 0x1E814, "c872bcad8c68c0e26a5781453067563112cd9717f7b2744d71c3231e085a72b3"),
+        (menu, 0x21C, 0x220, "8d9fd525bef77e99c67e68e6590b514440dd713f9ec59760bd83562085674e9f"),
+        (battle, 0x269A4, 0x26D34, "0b9913fa1ccb4e1679301e6575aeab532fd4f6c8a5164c6817f7607c1622ea25"),
+    ):
+        if sha256(source[start:end]) != expected:
+            raise AuditError("Native elemental accessory instructions changed")
+    accessories = record_rows(decode_member(archive_members(read(2594), 56)[2]), 16, 200)
+    if sha256(b"".join(accessories[128:135])) != "d919db63be69763eb1ea963912f54427af5adfd53a5e82171749808e60281fa3":
+        raise AuditError("Native elemental accessory records changed")
+    return {"menu": menu, "battle": battle, "accessories": accessories}
+
+
+def native_element_accessory_validation(read: Callable[[int], bytes]) -> dict:
+    """Execute native equipment flags and elemental shielding in isolated RAM.
+
+    Results describe the intermediate attack/defense operands; percentages
+    here must not be advertised as flat final-damage percentages.
+    """
+    from modules.definitive.cpu_audit import Machine, BATTLE_BASE
+    native = element_accessory_code(read)
+    machine = Machine(native["menu"], 0x801C5000)
+    equipment = []
+    for accessory in range(128, 135):
+        for previous in (0, 0x100, 0x200, 0x400, 0x800, 0xF00, 0xFFFF):
+            record = bytearray([0x55] * 0xA4)
+            struct.pack_into("<H", record, 0x8E, previous)
+            machine.write(0x80100000, record)
+            machine.write(0x80101000, native["accessories"][accessory])
+            machine.reg("a1", 0x80100000)
+            machine.reg("a2", 0x80101000)
+            machine.run(0x801E376C, 0x801E3858)
+            expected = previous | int.from_bytes(native["accessories"][accessory][10:12], "little")
+            struct.pack_into("<H", record, 0x8E, expected)
+            equipment.append({"accessory_id": accessory, "previous_flags": previous,
+                              "expected_flags": expected,
+                              "passed": machine.read(0x80100000, 0xA4) == record})
+    machine = Machine(native["battle"], BATTLE_BASE)
+    for pointer, target in ((0x800C34B0, 0x80100000), (0x800C3E00, 0x80100000),
+                            (0x800C3E34, 0x80100170), (0x800C3DFC, 0x80110000)):
+        machine.write(pointer, struct.pack("<I", target))
+    machine.write(0x800C3E04, b"\0")
+    machine.write(0x800C3E50, b"\1")
+    effects = []
+    for ring, resisted, weakness in ((None, None, None), (128, 4, 8), (129, 8, 4),
+                                     (130, 1, 2), (131, 2, 1)):
+        mask = 0 if ring is None else int.from_bytes(native["accessories"][ring][10:12], "little")
+        for ether in (False, True):
+            for veiler in (False, True):
+                for resistance_source in (("equipment", "spell") if ring is not None else ("none",)):
+                    for element in (1, 2, 4, 8, 16, 32):
+                        machine.write(0x80100000, bytes(0x2E0))
+                        machine.write(0x80110000, bytes(40))
+                        machine.write(0x8011000A, struct.pack("<H", 0x100 if ether else 0))
+                        machine.write(0x80110022, bytes([element]))
+                        machine.write(0x801001FC, struct.pack("<HH",
+                                      mask if resistance_source == "spell" else 0,
+                                      (mask if resistance_source == "equipment" else 0) | (4 if veiler else 0)))
+                        machine.write(0x80120000, struct.pack("<HHB", 1000, 100, 1))
+                        machine.reg("a0", 0x80120000)
+                        machine.reg("a1", 0x80120002)
+                        machine.reg("a2", 0x80120004)
+                        machine.reg("ra", 0x801F0000)
+                        machine.run(BATTLE_BASE + 0x269A4, 0x801F0000)
+                        actual = struct.unpack("<HHB", machine.read(0x80120000, 5))
+                        expected_attack = (400 if veiler else 700) if ether and element == resisted else 1300 if element == weakness else 1000
+                        effects.append({"ring_id": ring, "resistance_source": resistance_source,
+                                        "ether_attack": ether, "ether_veiler": veiler,
+                                        "attack_element": element, "attack_operand_before": 1000,
+                                        "expected_attack_operand": expected_attack,
+                                        "actual_attack_operand": actual[0],
+                                        "defense_operand_after": actual[1],
+                                        "passed": actual == (expected_attack, 100, 1)})
+    return {"equipment_cases": equipment, "element_cases": effects,
+            "passed": all(r["passed"] for r in equipment + effects),
+            "scope": "Native on-foot equipment dispatch and intermediate elemental attack/defense adjustment; no complete battle or UI execution",
+            "gameplay_status": "untested"}
 
 
 def main() -> None:

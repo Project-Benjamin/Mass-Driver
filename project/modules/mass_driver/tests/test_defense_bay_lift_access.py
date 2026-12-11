@@ -111,8 +111,18 @@ class DefenseBayLiftAccessTests(unittest.TestCase):
             expected[offset] = new
         self.assertEqual(self.prepared.components[dungeon.SCRIPT_INDEX], bytes(expected))
         self.assertEqual(self.prepared.header, (frozen / "header.bin").read_bytes())
+        # V177 redrafted the Defense Archive text. Its dialogue is checked
+        # against the current authored source; every other component must
+        # still match the frozen build exactly.
+        self.assertEqual(
+            self.prepared.components[dungeon.DIALOGUE_INDEX],
+            dungeon._build_dialogue(
+                b"",
+                PROJECT_ROOT / "modules/mass_driver/content/field_394_defense_archive.authored.json",
+            ),
+        )
         for index, name in enumerate(("images", "walkmesh", "models", "actors", "sprites", "scripts", "encounters", "dialogue", "triggers")):
-            if index != dungeon.SCRIPT_INDEX:
+            if index not in (dungeon.SCRIPT_INDEX, dungeon.DIALOGUE_INDEX):
                 self.assertEqual(self.prepared.components[index], (frozen / f"{index:02}_{name}.bin").read_bytes())
 
 

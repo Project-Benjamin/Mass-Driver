@@ -7,14 +7,14 @@
       "width": 58,
       "height": 5,
       "manual_wrap": true,
-      "text": "AUXILIARY POWER STATION\nARCHIVED INSPECTION / 6081\nSTANDBY GENERATORS<New>Two portable units tested\nunder load. Both started\nnormally and held their\noutput for the full test.<New>One outlet cover is missing.\nReplacement requested. Cables\nand fuel lines have been\npacked with the units.<New>DESTINATION: CAPITAL CLINICS\nPrepared for collection.\nTransport release pending.<New>HANDOVER NOTE<New>The clinic crew needs the\ncables as well as the\ngenerators. They cannot use\nthe units without them. Check\nboth crates before loading.<Close>"
+      "text": "AUXILIARY POWER STATION\nARCHIVED INSPECTION / 6081\nTwo standby generators\ntested. Both good. Packed\nwith cables and fuel lines.<New>DESTINATION:\nCAPITAL CLINICS\nReady for collection.<New>Clinic crew: check the cable\ncrate too. The units are\nuseless without it.<Close>"
     },
     {
       "id": 1,
       "width": 58,
       "height": 5,
       "manual_wrap": true,
-      "text": "EQUIPMENT DISPATCH DESK\nARCHIVED TRANSFER / 6081\nTWO STANDBY GENERATORS<New>REQUEST: MEDICAL BUREAU<New>The capital's clinics cannot\nrely on the damaged power\ngrid. Please release the two\nunits prepared for\ncollection.<New>DISPATCH STATUS<New>Transfer cancelled by\nCommand. Units retained for\ncontrol-room backup power.\nClinic crew departed without\nequipment.<New>MARA / PAYLOAD SAFETY\nThe units were tested and\npacked. Remove 'equipment\nunavailable' from the reply.\nCommand decided to keep them.<Close>"
+      "text": "EQUIPMENT DISPATCH DESK\nARCHIVED TRANSFER / 6081\nMedical Bureau request:\nrelease both generators to\nthe capital's clinics.<New>Transfer cancelled by\nCommand. Units kept for\ncontrol-room backup. Clinic\ncrew left with nothing.<New>MARA / PAYLOAD SAFETY\nThe reply says 'equipment\nunavailable.' It was\navailable. Fix the reply.<Close>"
     }
   ]
 }

@@ -53,6 +53,36 @@ def _title_return_path(bytecode: bytes, result: int, saved_field: int):
     raise AssertionError("Title return did not reach a field handoff")
 
 
+class StandaloneTitleSelectionTests(unittest.TestCase):
+    """The standalone profile uses the three-destination title (user choice,
+    December 8, 2026); the native title remains available to other callers."""
+
+    def test_standalone_profile_uses_destination_label_title(self):
+        self.assertFalse(dungeon.STANDALONE_NATIVE_TITLE)
+        self.assertEqual(
+            dungeon.TITLE_MENU_LABELS,
+            ("Mass-Driver", "Surface Soylent System", "Mahanon"),
+        )
+        self.assertEqual(dungeon.TITLE_MENU_ENABLED_LABELS, ("Mass-Driver",))
+        inputs = PROJECT_ROOT / "work"
+        overlay = dungeon._prepare_title_menu_overlay(
+            inputs, native_title=dungeon.STANDALONE_NATIVE_TITLE
+        )
+        menu = dungeon._prepare_menu_shop_catalogs(
+            inputs, native_title=dungeon.STANDALONE_NATIVE_TITLE
+        )
+        # Byte-identical to the V169-V173 title the user played.
+        self.assertEqual(
+            hashlib.sha256(overlay.bundle).hexdigest(),
+            dungeon.TITLE_MENU_OVERLAY_PATCHED_SHA256,
+        )
+        self.assertEqual(
+            hashlib.sha256(menu.bundle).hexdigest(),
+            dungeon.MENU_SHOP_CATALOG_PATCHED_SHA256,
+        )
+        self.assertEqual(len(menu.bundle), dungeon.TITLE_MENU_SHARED_PATCHED_SIZE)
+
+
 class NativeTitleContinueTests(unittest.TestCase):
     @classmethod
     def setUpClass(cls):

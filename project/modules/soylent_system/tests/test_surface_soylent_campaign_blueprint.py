@@ -163,7 +163,7 @@ class SurfaceSoylentCampaignBlueprintTests(unittest.TestCase):
     def test_v232_boundary_is_preserved_only_as_historical_evidence(
         self,
     ) -> None:
-        self.assertEqual(blueprint.CURRENT_RELEASE_VERSION, 240)
+        self.assertEqual(blueprint.CURRENT_RELEASE_VERSION, 241)
         self.assertEqual(blueprint.ACTIVE_CONTENT_BOUNDARIES, ())
         boundary = blueprint.CURRENT_CONTENT_BOUNDARY
         self.assertEqual(blueprint.HISTORICAL_CONTENT_BOUNDARIES, (boundary,))
@@ -838,7 +838,7 @@ class SurfaceSoylentCampaignBlueprintTests(unittest.TestCase):
             {
                 "door_graph": "active_current_release",
                 "progression": "active_campaign_progression",
-                "current_release_version": 240,
+                "current_release_version": 241,
                 "policy": (
                     "the complete route is active; each progression award requires "
                     "a reachable registered writer and its prerequisites; static "

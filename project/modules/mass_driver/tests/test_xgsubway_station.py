@@ -248,8 +248,8 @@ class SubwayZeboimStationTests(unittest.TestCase):
         self.assertEqual(
             (len(prepared.bundle), _sha256(prepared.bundle)),
             (
-                195_392,
-                "214a214d303b87bd80c5d5c7c5de99892e7e23d27bc8eccc46aeb284f1fa176b",
+                195_744,
+                "a0eed6d5dd7fb81f25660d82019908c0cecd4a51a00d2ccc76db13bd2d4d2bc5",
             ),
         )
         self.assertEqual(len(_indexed_bundle_entries(parsed.parts[MODEL_INDEX].data)), 16)
@@ -282,8 +282,8 @@ class SubwayZeboimStationTests(unittest.TestCase):
             "No departures scheduled.",
             "SAVED SHIFT TIMETABLE\nArrival / Departure\n"
             "06:00 / 06:15\n14:00 / 14:15\n22:00 / 22:15",
-            "PASSENGER NOTICE",
-            "All passenger runs cancelled.",
+            "LAST SERVICE BULLETIN",
+            "All runs cancelled.",
         ):
             self.assertIn(phrase, timetable)
         self.assertNotIn("Mira", timetable)

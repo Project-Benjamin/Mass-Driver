@@ -7,7 +7,7 @@
       "width": 58,
       "height": 5,
       "manual_wrap": true,
-      "text": "PERSONNEL TRAIN\nSERVICE SUSPENDED\nNo departures scheduled.<New>SAVED SHIFT TIMETABLE\nArrival / Departure\n06:00 / 06:15\n14:00 / 14:15\n22:00 / 22:15<New>PASSENGER NOTICE\nKeep aisles and doors clear.\nSecure tools and loose\nequipment before boarding.<New>LAST SERVICE BULLETIN\nAll passenger runs cancelled.\nThe shift timetable is\nwithdrawn.<Close>"
+      "text": "PERSONNEL TRAIN\nSERVICE SUSPENDED\nNo departures scheduled.<New>SAVED SHIFT TIMETABLE\nArrival / Departure\n06:00 / 06:15\n14:00 / 14:15\n22:00 / 22:15<New>CREW MESSAGES\nTo whoever takes the 06:15\nwindow seat every morning:\nthe night shift would like\na turn. - Bank Two crew<New>Cake in the break room after\nthe 22:00 shift. Tomas turns\nfifty. Someone bring\ncandles!<New><Emeralda>\n\"Candles... Kim put many\ncandles on cake for\nEmeralda, long ago.\"<New><Elly>\n\"For your birthday?\"<New><Emeralda>\n\"Emeralda not know why.\nBut Kim looked so happy.\"<New>LAST SERVICE BULLETIN\nAll runs cancelled.\nCrew on site: go to the\nnearest shelter.<Close>"
     },
     {
       "id": 1,
@@ -28,7 +28,7 @@
       "width": 58,
       "height": 5,
       "manual_wrap": true,
-      "text": "<Elly>\n\"Oh... You're still working?\"<Close>"
+      "text": "<Elly>\n\"Oh... You're still working?\"<New><Emeralda>\n\"Kim had robots like this!\n...Emeralda think so.\"<Close>"
     }
   ]
 }

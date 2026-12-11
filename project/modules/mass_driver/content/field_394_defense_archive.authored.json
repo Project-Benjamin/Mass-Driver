@@ -28,7 +28,7 @@
       "width": 58,
       "height": 5,
       "manual_wrap": true,
-      "text": "LAUNCH AUTHORIZATION\nDirective 0320 accepted.\nAll four authority codes\nverified.<New>Defense Bay lift: unlocked.\nUse the lift on the north\nwall.<New>West bulkhead status is\ndisplayed at the local\ncontrol panel.<Close>"
+      "text": "LAUNCH AUTHORIZATION\nDirective 0320 accepted.\nAll four codes verified.<New>Defense Bay lift: unlocked.\nUse the lift on the north\nwall.<Close>"
     },
     {
       "id": 4,
@@ -47,14 +47,14 @@
       "width": 58,
       "height": 5,
       "manual_wrap": true,
-      "text": "DIRECTIVE 0320 ACCEPTED\nA-2 B-5 C-8 D-4\nAUTHORITY VERIFIED<New>Launch authorization\nrecorded.\nNorth-wall lift unlocked.\nCustodian defense: active.<New><Elly>\n\"The lift is working. But the\ndefense system is still\nactive...\"<New><Elly>\n\"We'd better check our\nequipment before we go down.\"<Close>"
+      "text": "DIRECTIVE 0320 ACCEPTED\nA-2 B-5 C-8 D-4\nAUTHORITY VERIFIED<New>North-wall lift unlocked.\nCustodian defense: active.<New><Emeralda>\n\"Custodian? ...Like a guard?\"<New><Elly>\n\"Something down there is\nstill guarding this place.\nLet's get ready first.\"<Close>"
     },
     {
       "id": 7,
       "width": 58,
       "height": 5,
       "manual_wrap": true,
-      "text": "CODE ERROR\nOne or more entries are\nincorrect.<New>Enter Directive 0320 first,\nthen each authority code in\norder from A to D.<Close>"
+      "text": "CODE ERROR\nOne or more entries are\nincorrect.<New>Enter 0320 first. Then each\ncode from A to D, one at a\ntime.<Close>"
     },
     {
       "id": 8,
@@ -68,14 +68,14 @@
       "width": 58,
       "height": 5,
       "manual_wrap": true,
-      "text": "DEFENSE BAY LIFT\nAccess locked.<New>Enter Directive 0320 and the\nfour authority codes at the\nwall console.<Close>"
+      "text": "DEFENSE BAY LIFT\nAccess locked.\nAuthorize at the wall\nconsole.<Close>"
     },
     {
       "id": 10,
       "width": 58,
       "height": 5,
       "manual_wrap": true,
-      "text": "WEST BULKHEAD\nLocal release required.<New>Use the west control panel\nafter the Custodian defense\nsystem has been disabled.<Close>"
+      "text": "WEST BULKHEAD\nLocal release required.\nCustodian defense must be\nshut down first.<Close>"
     },
     {
       "id": 11,
@@ -114,7 +114,7 @@
       "width": 58,
       "height": 5,
       "manual_wrap": true,
-      "text": "CIVIL DEFENSE\nSAVED DIRECTOR'S BRIEFING\nThe Adviser's Office has\nrequested increased military\nreadiness.<New>Shelter capacity is\nunchanged.<Close>"
+      "text": "CIVIL DEFENSE\nSAVED DIRECTOR'S BRIEFING\nAdviser's Office requests\nhigher military readiness.<New>Shelter capacity is\nunchanged. Director's note:\nmore missiles, no more\nshelters.<Close>"
     },
     {
       "id": 17,
@@ -128,35 +128,35 @@
       "width": 58,
       "height": 5,
       "manual_wrap": true,
-      "text": "DEFENSE BAY\nACCESS INSTRUCTIONS<New>Complete launch authorization\nat the wall console to unlock\nthe north lift.<New>Authorization grants access\nto the bay. It does not shut\ndown the Custodian defense\nsystem.<New>The west bulkhead has a\nseparate control panel. Its\nrelease is locked while\nCustodian defense remains\nactive.<Close>"
+      "text": "DEFENSE BAY\nUnlock the north lift at\nthe wall console.<New>The Custodian guards the\nbay. The west bulkhead stays\nlocked while it is active.<Close>"
     },
     {
       "id": 19,
       "width": 58,
       "height": 5,
       "manual_wrap": true,
-      "text": "WEST BULKHEAD\nARCHIVED CIVIL DEFENSE REVIEW<New>This bulkhead separates the\ncontrol room from the reserve\nmagazines. Closing it does\nnot make this room a public\nfallout shelter.<New>The shelter plan does not\nprovide enough space for the\ncivilian population. Sealing\nthe magazines will not\ncorrect that shortage.<New>STRATEGIC ASSESSMENT\nLimited strike, first strike,\nand retaliation all lead to a\nfull nuclear exchange in the\ncurrent model.<New>Projected civilian survival\nis too low to sustain\nrecovery.<New>DISPOSITION\nMilitary readiness increased.\nReport withheld from public\nrelease.<Close>"
+      "text": "CIVIL DEFENSE REVIEW\nThis bulkhead protects the\nmagazines. It is not a\npublic shelter.<New>STRATEGIC MODEL\nAny first strike ends in a\nfull nuclear exchange.\nProjected civilian survival:\ntoo low to recover.<New>DISPOSITION\nReadiness increased.\nReport withheld from the\npublic.<Close>"
     },
     {
       "id": 20,
       "width": 58,
       "height": 5,
       "manual_wrap": true,
-      "text": "LAUNCH ORDER CONTROL\nDIRECTIVE 0320<New>CURRENT STATUS\nCentral Command: no\nconnection.\nRecall order: not received.\nDirective: active.<New>REVISION HISTORY / 6081\nPrevious instruction: suspend\na pending launch if contact\nwith Central Command is lost.<New>Replacement instruction:\ncarry out the pending launch\norder unless a recall has\nbeen received.<New>Revision authority: Prime\nMinister's Adviser.\nExpiration clause removed.\nNo review date.<Close>"
+      "text": "LAUNCH ORDER CONTROL\nDIRECTIVE 0320: ACTIVE\nCentral Command: no contact.\nRecall: not received.<New>REVISION / 6081\nOld rule: if contact is\nlost, hold the launch.\nNew rule: launch unless\nrecalled.<New>Revised by: the Prime\nMinister's Adviser.\nInitialed: M.H.\nExpiration clause removed.\nNo review date.<Close>"
     },
     {
       "id": 21,
       "width": 58,
       "height": 5,
       "manual_wrap": true,
-      "text": "LAUNCH DUTY REGISTER\nSAVED RELEASE RECORD<New>Release authorized by:\nFacility Director.\nDirector's signature:\nverified.<New>Supporting orders:\nStrategic access order.\nSafety waivers.\nDirective 0320 revision.<New>All supporting orders were\nrouted through the Prime\nMinister's Adviser.<New>Adviser's signature on\nrelease: none.<New>RECORD QUERY / MARA<New>Please send the authorization\nfor the Safety waiver. The\nrelease record names the\ndirector, but the waiver came\nfrom the Adviser's Office.<Close>"
+      "text": "LAUNCH DUTY REGISTER\nSAVED RELEASE RECORD\nAuthorized by: Facility\nDirector. Signature valid.<New>Supporting orders: access,\nsafety waivers, the 0320\nrevision. All routed through\nthe Adviser's Office.<New>Adviser's signature on\nrelease: none.<New>QUERY / MARA\nWho signed my safety waiver?\nIt came from the Adviser's\nOffice. Answer me.<Close>"
     },
     {
       "id": 22,
       "width": 58,
       "height": 5,
       "manual_wrap": true,
-      "text": "<Elly>\n\"A video disk... This one\nlooks all right.\"<New><Elly>\n\"We could try playing it on\nthe computer to the right.\"<Close>"
+      "text": "<Elly>\n\"A video disk... This one\nlooks intact. The computer\non the right might play it.\"<Close>"
     },
     {
       "id": 23,

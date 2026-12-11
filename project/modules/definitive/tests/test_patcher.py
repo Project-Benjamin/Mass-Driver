@@ -99,7 +99,7 @@ class SinglePageLayoutTests(unittest.TestCase):
                 try:
                     window.update_idletasks()
                     width, height = window.minsize()
-                    self.assertLessEqual(height, 410 * dpi / 96)
+                    self.assertLessEqual(height, 450 * dpi / 96)
                     self.assertLessEqual(window.winfo_reqheight(), height)
                     self.assertLessEqual(window.winfo_reqwidth(), width)
                     self.assertEqual(window.resizable(), (1, 0))

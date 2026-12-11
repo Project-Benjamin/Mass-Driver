@@ -1,5 +1,63 @@
 # Mass Driver finishing status
 
+## V181 three-destination title — December 8, 2026
+
+The user asked for the title they played on V169–V173: **Mass-Driver / Surface Soylent System / Mahanon**, with the Perfect Works name removed and no Continue, while content is still being tested and before it is merged into the main game. **V181 (`mass-driver-v181-destination-title-20261208`)** is V180 with that title. Mass-Driver starts the game; the other two rows are shown in the disabled palette and can't be selected. Saves can't be loaded from this title.
+
+V174 had switched the standalone title to New Game / Continue / Sound because the destination title has no Continue. That native mode is kept in the code: `STANDALONE_NATIVE_TITLE = True` restores it, and the campaign and Soylent builds still use it. Title resources 2593 and 2599 are byte-identical to V173's; the title picture (1587) and title room (1586) never changed. A new test pins the standalone choice. All **474 profile tests pass** (one existing skip); the three prepared-content pins were updated for the 36-byte smaller title data.
+
+The user also asked for a fourth row for Rico's story. Not done yet: the title code draws its rows from a three-entry table at `0x801EA1D4` with the count 3 in two places (`0x801C58F8` area and `0x801C5A80`), another menu's table follows it directly, the label strip (256 pixels) is full, and a fourth label needs a new font record. It needs on-screen checking, so it is deferred.
+
+## V180 Guardian mechanics — December 7, 2026
+
+The user asked for a boss fight the player has to work at, and chose two mechanics: self-repair and a rail countdown. Random encounters stay as they are. **V180 (`mass-driver-v180-guardian-mechanics-20261207`)** gives the Guardian a new battle script in its isolated enemy set 0x10. The format is documented in [the enemy AI notes](../../../docs/research/xenogears-enemy-ai-format.md); the script is `guardian_turn_script()` in `tools/xgguardian.py`.
+
+- **Self-repair.** At the start of each Guardian turn, if the party dealt 4,000 damage or less since its previous turn, it restores 3,200 Gear HP, capped at 36,000. It has four repairs, so a party that can't keep up is slowed down, never locked out.
+- **Rail countdown.** Every fifth Guardian turn it fires four attacks, re-picking a Gear target for each. On the fourth turn it does nothing, as a warning. The count repeats.
+- Every other turn is the retail Pedestal: a coin flip between attack 0x35 and two 0x33 attacks, with the retail on-foot fallback.
+- **Hint lines** before the fight (field 260 block 3): the control readout adds "Self-repair: online. / Rail capacitors: charging." Elly: "It can repair itself. We have to hit hard and not let up." Emeralda: "Emeralda hears it charging. When it goes quiet, big hit comes!"
+
+The script fills the space of the seven unused Pedestal-set AI blocks, and all eight AI offsets point at it. The file size and the name table do not move. The definitive campaign builds the same Guardian and dialogue from this module.
+
+Evidence: the game's own AI interpreter ran the new script turn by turn under Unicorn, on main RAM from the V88 Guardian battle capture (`work/enemy-ai-20261207/run_turns.py`). It repaired at 4,000 damage and not at 4,001, capped at maximum HP, stopped after four repairs, queued only the idle command on turn 4, queued four attacks and reset on turn 5, and used the on-foot fallback when no Gear could be targeted. The same harness reproduces retail Pedestal behaviour on the old file. This work also found that opcode 2F writes **maximum** Gear HP when b = 0; the decoder and notes were corrected. All **473 profile tests pass** (one existing skip). Three prepared-content pins were updated for the 200 bytes of new dialogue.
+
+Pending, in-game on V180:
+
+- the barrage plays all four attacks (retail Pedestal never queues more than two in a turn), and the idle turn reads as a warning;
+- the repairs work in a real fight. Enemy HP isn't shown; DuckStation's memory viewer shows the Guardian's current Gear HP as a u32 at `0x800CD23C` (slot 3, record +0x104);
+- whether 4,000 damage per round is the right bar for Elly (52) and Emeralda (49) in Vierge and Crescens;
+- pagination of the new pre-fight pages.
+
+## V178 lore pass — December 7, 2026
+
+The user approved six suggestions to make the dungeon a more lore-accurate stand-in for the segment the original game only narrated. **V178 (`mass-driver-v178-lore-pass-20261207`)** builds on V177. Script text: [the December 7 redraft](../../../docs/research/mass-driver-dialogue-redraft-2026-12-07.md).
+
+1. **Emeralda's birthday memory** (train computer, field 397 block 0). A crew message about a fiftieth-birthday cake and candles. Emeralda recalls Kim putting many candles on a cake for her without her knowing why, from her Disc 2 dream monologue. The last service bulletin follows it.
+2. **Rockets foreshadowing** (reserve magazine 5). Elly: "Still... those rockets could fly again someday. For something better." The final assault uses the Mass Driver's rockets, and the magazines already leave them intact and recoverable.
+3. **Initials M.H.** (Miang Hawwa) on the Adviser's Office transfer order (Materials Control, 374 block 8) and the Directive 0320 revision (Defense Archive, 394 block 20). No record names her. "Adviser's signature on release: none." is unchanged. Central Control's "The archives name Miang" is in dormant block 33, so nothing on screen contradicts the initials.
+4. **Elly's narration as bookends**, written as her name tag without quotation marks, in the style of the original Disc 2 narration from The Chair. Opening (361 block 0): "Beneath the ruins of Zeboim lay the Mass Driver." followed by the original line "a graveyard for a race of people who destroyed each other over pride and arrogance." Closing (end of Central Control block 35): the capsule climbs out of sight, the Limiter would fall away, "That was all we wanted." Block 35 is the last dialogue before the field exits, and Central Control's script is pinned with the protected scene, so the closing narration is part of that block rather than a new scene.
+5. **Stairwell contamination scan reconnected** on the upper door of both source-375 stair connectors (fields 375 and 723). The retail stairwell from Deep Sea Girl (1356) asked for a local safety scan, then a reset at another terminal. V173–V177 bypassed it with a pointer edit to the door-open code. V178 restores the retail X entry and applies three size-preserving byte patches (`STAIRWELL_SAFETY_SCAN_EDITS`). The door now shows a containment alert and the retail Begin scan / Cancel choice. A completed scan reports no contamination, returns control and runs the same hardened door-open branch as V177. Cancel shows "SAFETY CLEARANCE NEEDED" and returns control. The retail write to story word 0x014E, the game-progress test and the terminal lock (dialogue 0, now unreachable) are bypassed. No persistent bit is free in Mass Driver's state words (see `shared/resources.json`), so the scan is stateless and repeats on each upward passage; the text is cut to three windows.
+6. **Krelian's virus, hinted only.** Citan's adjustment shows "CAPSULE PROGRAM CHECK / Routines on manifest: 212 / Routines loaded: 213". Citan pauses ("...Hm."), Elly asks, and he says it is nothing. Nobody names the extra routine. Krelian's disclosure stays after the delivery, as in the original chapter 57.
+
+Central Control's whole-file and bundle pins were re-pinned again for block 35. Protected blocks 21–34 and 36, the Central Control script and the protected-scene hash test are unchanged. All **456 profile tests pass** (one existing skip). The stairwell tests now assert the scan bytes, and that the retail state write is absent.
+
+Pending: in-game acceptance on V178, especially the stairwell scan's choice handling (Begin scan, Cancel, and backing out of the choice) on both stair connectors, plus pagination of the new pages.
+
+## V177 dialogue and terminal redraft — December 7, 2026
+
+The user rejected V172's Elly/Emeralda dialogue and terminal flavor text and approved a redraft: shorter, more human, in the game's own voices, and tied to the story. **V177 (`mass-driver-v177-dialogue-20261207`)** is built and active. (An earlier build, `mass-driver-v177-dialogue-redraft-20261207`, has identical game data and was superseded only because this status note changed afterwards.) The approved script with exact installed text is [the December 7 redraft](../../../docs/research/mass-driver-dialogue-redraft-2026-12-07.md).
+
+- **Lore arc, explicit by user request:** Zeboim built the Mass Driver to launch satellites, converted it to launch nuclear weapons, and now it launches the Limiter release. Records say "satellite" and "nuclear" outright.
+- **Emeralda** knows nothing about the Mass Driver, but Zeboim technology feels familiar (the hum, a maintenance robot, the nanomachine capsule). Her voice follows the English release ("Emeralda go first! You just watch."). The user rejected a line tying the facility to the lab where she was found; do not reintroduce it.
+- **Records** follow one family: Aron (systems), Lena (guidance), their daughter Mira, and Mara (payload safety). Orders arrive through "the Adviser's Office" with no signature, setting up the Miang memory without naming her.
+- Station headings, "ARCHIVED … / year" labels, the train's saved shift timetable, clue values and their placement, and every menu are kept.
+
+Scope: 51 live blocks in 24 authored files; their pages drop from 231 to 156. Dormant blocks, signs, menus, item messages, the news broadcast and the protected Miang memory (Central Control 21–34 and 36) are unchanged; its dedicated hash test passes. Pre-change sources are backed up in `work/mass-driver-dialogue-20261207/install-baseline/`.
+
+Evidence: preparing every field with the old and new text changes only the dialogue component of the 24 redrafted fields (`component-audit.json`), and V177's stage differs from V176's in exactly those 24 dialogue components. All 51 blocks decode from the built stage exactly as approved. All **456 profile tests pass** (one existing skip). Central Control's whole-file and bundle identity pins in `build.py` were re-pinned for its live blocks 12 and 35. Tests that pinned retired V173 prose or compiled hashes were updated; the two frozen V173/V175 Defense Archive diffs now check dialogue against the current source and keep every other component frozen.
+
+Pending: in-game acceptance of the new writing, pagination and pacing on V177. `reconstruction_metadata.json` still names V173 as its development candidate, so no V177 transcript was exported; record V177 there before the next build if a generated transcript is wanted.
+
 ## V176 Missile Command controls repair — October 19, 2026
 
 Native testing found that Missile Command's actions labeled Triangle were bound to physical Square. The field opcode reads the configured game input word: physical Triangle produces `0x80`, while Square produces `0x10`. Cross and Circle already match the displayed instructions. V176 corrects the four affected mask operands: title release, title exit, active-game pause and pause release. Cross resumes and Circle exits the paused game.

@@ -1,7 +1,7 @@
 """Isolated, fail-closed fixes for the USA retail battle executable.
 
-This module does not install the Perfect Works battle overlay.  Each correction
-changes one existing MIPS instruction in the user's verified retail resource.
+This module does not install the Perfect Works battle overlay. Corrections
+replace bounded instruction spans in the user's verified retail resource.
 Binary verification is not an emulator playthrough; the receipt says so.
 """
 
@@ -58,6 +58,42 @@ BATTLE_FIXES = (
         "The existing on-foot defense adjustment checks the Def Up flag "
         "0x4000 instead of 0x0100. Upstream reports this also increases blocking; "
         "runtime defense and blocking coverage is still required.",
+    ),
+    BattleFix(
+        "billy_equipped_ether_ammo",
+        "Billy uses the currently equipped Ether ammunition element",
+        0x24878,
+        bytes.fromhex(
+            "0c80033c b034638c 00000000 c25f6290 00000000 fcff4224 "
+            "0200422c 0a004010 00000000 c25f6290 0c80033c fc3d638c "
+            "fdff4224 c0100200 21108200 04004290 00000000 220062a0"
+        ),
+        # The native Billy/loadout gate immediately precedes this span. Keep
+        # attack indices 4/5, but read equipped ammo +70/+71 and its native
+        # element instead of the stale cached attack-element byte. This fits
+        # the original allocation; every load has an independent delay slot.
+        bytes.fromhex(
+            "0c80033c b034638c 0d80013c c25f6290 00252134 fcff4224 "
+            "0200432c 0a006010 21108200 70004290 0c80033c fc3d638c "
+            "ceff4224 00110200 21102200 0c004290 00000000 220062a0"
+        ),
+        "https://github.com/PWBuild-Team/Perfect_Works_Build/commit/7a9f6e74826c623e028793194a5017a71d320a8b",
+        "Billy's two ordinary Ether shots resolve the current equipped ammo's "
+        "native element for each attack. Other actors and attack types retain "
+        "the native gates. No initializer relocation, code cave, new state, "
+        "ammunition stats, damage formula or cached character record changes.",
+    ),
+    BattleFix(
+        "aegissol_mental_immunity_target",
+        "Aegissol writes the native mental-immunity word",
+        0x29678,
+        bytes.fromhex("7e00229600000000feff42347e0022a6"),
+        bytes.fromhex("8200229600000000feff4234820022a6"),
+        "docs/definitive/consumable-verification.md",
+        "The existing mental-immunity item branch reads and writes +0x82 "
+        "instead of the physical-immunity word +0x7E. The separate guarded "
+        "Igissol/Aegissol item-mask corrections select their native branches; "
+        "Play Dead, existing ailments, Gear rejection and all other code remain.",
     ),
 )
 BATTLE_FIX_IDS = tuple(fix.id for fix in BATTLE_FIXES)
@@ -153,7 +189,7 @@ def patch_battle_resource(
             for fix in selected
         ],
         "body_weight": "unchanged; original intended combat formula not established",
-        "coverage": "two isolated battle fixes; not an all-bugs certification",
+        "coverage": "specific isolated battle fixes; not an all-bugs certification",
     }
     return packed, receipt
 
@@ -215,5 +251,5 @@ def build_mechanics_replacements(
         "resources": receipts,
         "runtime_validation": "not tested in emulator",
         "body_weight": "unchanged; original intended combat formula not established",
-        "coverage": "three isolated fixes; not an all-bugs certification",
+        "coverage": "four isolated fixes; not an all-bugs certification",
     }

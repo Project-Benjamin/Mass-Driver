@@ -7,14 +7,14 @@
       "width": 58,
       "height": 5,
       "manual_wrap": true,
-      "text": "<Elly>\n\"The directory is still\nlegible. Control and Research\nis west. Materials Storage\nis below the east wing.\"<New><Elly>\n\"The accelerator interlock\nis north, at Archive Console\nD. Central Gate lies beyond\nit.\"<Close>"
+      "text": "<Elly>\n\"A directory. Control and\nResearch is west. Materials\nStorage is under the east\nwing.\"<New><Emeralda>\n\"And that way?\"<New><Elly>\n\"Archive Console D, then\nCentral Gate. Central\nControl is somewhere past\nit.\"<Close>"
     },
     {
       "id": 1,
       "width": 58,
       "height": 5,
       "manual_wrap": true,
-      "text": "<Elly>\n\"Two separate systems power\nthe Central Gate: the\nAuxiliary Grid and the\naccelerator banks.\"<New><Elly>\n\"There is an authorization\nstation beyond it. The old\nrecords in these wings may\ntell us what it expects.\"<Close>"
+      "text": "<Elly>\n\"Central Gate needs two power\nsupplies: the auxiliary grid\nand the accelerator banks.\"<New><Elly>\n\"Past the gate there's an\nauthorization station. The\nold records here might tell\nus what it wants.\"<Close>"
     },
     {
       "id": 2,

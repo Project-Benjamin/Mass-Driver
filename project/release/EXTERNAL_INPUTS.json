@@ -1,7 +1,7 @@
 {
   "format": "xenogears-external-source-inputs-v1",
   "profile": "mass_driver",
-  "release": "mass-driver-v176-release-candidate-20261019",
+  "release": "mass-driver-v181-destination-title-20261208",
   "payloads_included": false,
   "input_root": "Configure tools.input_root locally; relative paths below are the builder's audited donor contract.",
   "source_discs": {

@@ -7,6 +7,13 @@ Gear accessory weight already has a native battle effect. It does **not**
 certify every food scene, actual memory-card I/O, or an original body-weight
 damage formula.
 
+October23 update: this document retains the original retail investigation.
+The separately requested [body-weight design](body-weight-design.md) now has
+finite r3 native meal, Status, Save/cold Continue and post-meal battle evidence.
+Those results cover one legitimate food route; native acquisition/use of all
+four weight items and controlled combat comparisons remain separate. See the
+[current acceptance limits](../campaign-native-acceptance.md).
+
 ## New correction: a gain item could make a character lose weight
 
 Native field food and inventory items use different limits. The inventory

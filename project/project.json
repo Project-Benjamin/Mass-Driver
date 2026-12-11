@@ -43,7 +43,9 @@
   "tools": {
     "xenoiso": null,
     "input_root": "work",
-    "duckstation": null
+    "duckstation": null,
+    "duckstation_soylent": null,
+    "duckstation_campaign": null
   },
   "modules": {
     "mass_driver": {
@@ -64,7 +66,7 @@
     },
       "soylent_system": {
         "title": "Soylent System",
-        "content_version": "V240",
+        "content_version": "V241",
       "path": "modules/soylent_system",
       "builder": "modules/soylent_system/build.py",
       "content": "modules/soylent_system/content",
@@ -76,7 +78,8 @@
       "source_ids": [
         "pw_disc1",
         "pw_disc2",
-        "mass_driver_base"
+        "mass_driver_base",
+        "retail_disc2"
       ]
     },
     "rico": {
@@ -107,7 +110,7 @@
         "retail_disc1",
         "retail_disc2"
       ],
-      "build_dependencies": [],
+      "build_dependencies": ["mass_driver", "soylent_system"],
       "content_version": "foundation-v1"
     }
   },
@@ -126,11 +129,13 @@
       "modules": [
         "soylent_system"
       ],
+      "emulator_tool": "duckstation_soylent",
       "builder": "modules/soylent_system/build.py",
       "adapter": "soylent_system",
       "source_ids": [
         "pw_disc1",
-        "mass_driver_base"
+        "mass_driver_base",
+        "retail_disc2"
       ]
     },
     "rico": {
@@ -167,6 +172,23 @@
       "source_ids": [
         "retail_disc1",
         "retail_disc2"
+      ]
+    },
+    "campaign": {
+      "modules": [
+        "definitive",
+        "mass_driver",
+        "soylent_system"
+      ],
+      "builder": "modules/definitive/build.py",
+      "adapter": "campaign",
+      "emulator_tool": "duckstation_campaign",
+      "source_ids": [
+        "retail_disc1",
+        "retail_disc2",
+        "pw_disc2",
+        "pw_disc1",
+        "mass_driver_base"
       ]
     }
   }

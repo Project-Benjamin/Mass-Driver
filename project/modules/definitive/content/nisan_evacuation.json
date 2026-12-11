@@ -1,0 +1,217 @@
+{
+  "format": "xenogears-nisan-evacuation-contract-v1",
+  "authorship": "Authored source-conscious Nisan evacuation; not recovered developer content",
+  "owned_resources": [
+    844,
+    845,
+    1840
+  ],
+  "donor_disc_sha256": "39c547a9afc6da15d847ef81a2c6cea1a6516bdfa562cf13b0999b04e8598bda",
+  "donor_bundle": {
+    "size": 194260,
+    "sha256": "45932e004840528ef4889c71821937b80de8bea4f8c1544e56a71eece03673ba",
+    "resource": 792
+  },
+  "donor_graphics": {
+    "size": 466944,
+    "sha256": "2f55ae99907dd81edb4ca78ae7650e37927a6441d2cbd774a1707da860d25e49",
+    "resource": 793
+  },
+  "target_resources": [
+    {
+      "size": 24,
+      "sha256": "aafefb97ceb8e4667c719b99c4250b286e03087315b61848d196300140a95a2c",
+      "resource": 844
+    },
+    {
+      "size": 24,
+      "sha256": "aafefb97ceb8e4667c719b99c4250b286e03087315b61848d196300140a95a2c",
+      "resource": 845
+    }
+  ],
+  "runtime_resources": [
+    {
+      "size": 125304,
+      "sha256": "7735f4e2f204b7afd053d95f2812053b56eb03306c7d2de38c08b2d78ba392dd",
+      "resource": 36
+    },
+    {
+      "size": 4640,
+      "sha256": "79dbb4dc3504c018a4f268bf7bf43f10cc17e8e9b48a811ae42da3974f12ec78",
+      "resource": 492
+    }
+  ],
+  "donor_non_script_assets": [
+    {
+      "size": 4,
+      "sha256": "df3f619804a92fdb4057192dc43dd748ea778adc52bc498ce80524c014b81119",
+      "component": 0
+    },
+    {
+      "size": 19940,
+      "sha256": "851b9262b7ce7501d0d0d8cafc6cfd90e575f756e2d41d6f7673ce0c0f5afff8",
+      "component": 1
+    },
+    {
+      "size": 123704,
+      "sha256": "06f2370a9af2d437454772ce2380f945b46864535b9289e641c3dbacd11e6923",
+      "component": 2
+    },
+    {
+      "size": 99100,
+      "sha256": "96aa83c30365d6476141c394cdb66212a94a122aa06f5666aeb143714bfe8a57",
+      "component": 3
+    },
+    {
+      "size": 12564,
+      "sha256": "986e4576023d1dfcaa4c2f96754faf9502d740f812c1b7b4e9a8ba7d3cf17076",
+      "component": 4
+    },
+    {
+      "size": 528,
+      "sha256": "2eab1befc3d660c39f69076e28f4c55412a7aa445c559ca2704101db430db566",
+      "component": 6
+    },
+    {
+      "size": 288,
+      "sha256": "ac56ca771c3317f42886b48639ed7acf467852182c06f0b8fe0594b7e267129c",
+      "component": 8
+    }
+  ],
+  "donor_native_script_roots": {
+    "director_actor1_init": {
+      "pc": 130,
+      "raw": "bc00"
+    },
+    "Elly_actor3_init": {
+      "pc": 1168,
+      "raw": "160180fe0d018000"
+    },
+    "Elly_actor3_update": {
+      "pc": 1185,
+      "raw": "a700",
+      "policy": "Original0498root has obsolete packed-plot guard; select existing ordinary04A1A7/STOP arm directly"
+    },
+    "screen_prefix": {
+      "start": 92,
+      "end": 112,
+      "instructions": [
+        "bc",
+        "2a",
+        "a0ff8028808081",
+        "9d949100",
+        "e777807780fd80"
+      ]
+    },
+    "menu_policy": "Explicit native FE4F enable, FE9901Save-disabled; no field54 or membermenu added"
+  },
+  "state": {
+    "word": "03CA",
+    "odd_alias": "03CB",
+    "bits": {
+      "0": "INTRO",
+      "1": "RESIDENT_A",
+      "2": "RESIDENT_B",
+      "3": "DEPARTED",
+      "4": "CONFRONTED",
+      "5": "ARRIVED"
+    },
+    "policy": "Per-bit progress; upperbits retained; INTROclear stale subprogress cleared individually before first handoff. CONFRONTEDonly after full original tail returns."
+  },
+  "story": {
+    "source": {
+      "size": 71360,
+      "sha256": "8a0d976a4f8b8efb7388affa901bc2da87752b5c70c2c23d7d091e3adc7b4f42",
+      "resource": 1840
+    },
+    "allowed_prior_variants": [
+      {
+        "size": 71360,
+        "sha256": "8a0d976a4f8b8efb7388affa901bc2da87752b5c70c2c23d7d091e3adc7b4f42",
+        "kind": "retail"
+      },
+      {
+        "size": 71504,
+        "sha256": "0f6658a38dbba5cf7f364479ac06788f6164f340be8bcb724d388f680653701d",
+        "kind": "mass_driver"
+      }
+    ],
+    "slices": [
+      {
+        "size": 57,
+        "sha256": "a0d6145230333e33eafb72f1676dbf3b5656864790061b38280b1a018f13950b",
+        "name": "entries0_to7",
+        "start": 0,
+        "end": 57
+      },
+      {
+        "size": 7,
+        "sha256": "f280214b6f28692f0609f3cf4dcc6b2d5f06e3828d5eb1332407f100d5d55cc4",
+        "name": "init_BC_heal_FE80",
+        "start": 57,
+        "end": 64
+      },
+      {
+        "size": 3,
+        "sha256": "ab5eee183ee391e5b32e0a4d2a50d2a802fc094d738763254b2096d088163185",
+        "name": "native_parameter3_music39",
+        "start": 220,
+        "end": 223
+      },
+      {
+        "size": 108,
+        "sha256": "65ede92c7aa9fd6064c3caffa2f1f52e64a2a6320754be360a5a66c81897502a",
+        "name": "native_Elly_preparation_and_cleanup",
+        "start": 2138,
+        "end": 2246
+      },
+      {
+        "size": 139,
+        "sha256": "6d0eae15b1ef7bc21c4e575ede82ee48371544c478983aee0af683228fe81318",
+        "name": "intro19_to21",
+        "start": 6190,
+        "end": 6329
+      },
+      {
+        "size": 604,
+        "sha256": "55132b2b2bdb5721f6dc5e142958c258cea7f9ed0c194a0d8dc6855a25b24267",
+        "name": "complete_original_Ramsus_tail",
+        "start": 6329,
+        "end": 6933
+      },
+      {
+        "size": 220,
+        "sha256": "301a7385f34d05d6de2e35496555694b63cf688375d575c19a34d251fa28256d",
+        "name": "native_party_helpers",
+        "start": 7622,
+        "end": 7842
+      },
+      {
+        "size": 3,
+        "sha256": "3dfd1a72081e7c467efceef2e022742d26e1ee4834e874b1adfac1fc643c0e31",
+        "name": "debug6176_childcall",
+        "start": 8113,
+        "end": 8116
+      }
+    ],
+    "entry_policy": "Keep seven-byte entries0..7 and original BC/heal body; repoint only actor0/0 and31/12, patch only caller0893threebytes; preserve prior MD9/1header",
+    "resume_presentation": "Exact original182E:1842 +1847:187E +1883:18B4, removing only finished F5+9C pairs19\u201321, then untouched18B9tail",
+    "initial_heal": "First/unrelated native entry BC\u2192003A; strictly active normal3 reentry BC\u2192003E; no new heal opcodes"
+  },
+  "voice_review": "Independent gap-agent61719\u201324 review passes; final line addressed to a still-present guide whose report is authored local context",
+  "resident_walks": {
+    "22": [[-174, 1700]],
+    "23": [[174, 1700]]
+  },
+  "resident_route_policy": "One independent blocking walk per resident to the open road. Reentry reconstructs each helped resident at the same final point with activation disabled. Historical R16 B completed its first leg but stalled on the removed second leg toward80,1900, keeping controls locked; both revised paths and control release require fresh native acceptance. The guide reports authored local context, not a claim these visible residents have entered the cathedral.",
+  "native_acceptance_required": [
+    "genuine pre-firstAnima incoming story6173",
+    "camera4at every new route point",
+    "both assistance orders and actual independentNPCwalking",
+    "native menu/items/Elly-only full-record preservation",
+    "original confrontation/cleanup/private27312/secondAnima progression once",
+    "cold prior ordinary Save forward compatibility; no newCube or Savepoint"
+  ],
+  "source_only_limit": "Historical R16 native automatic camera, menus, records and ordinary player movement passed bounded checks, but resident B's second walking leg softlocked the scene. This source correction removes both second legs; revised A/B walking, control release, original confrontation and genuine forward-save acceptance remain pending.",
+  "status": "source_qualified_native_pending"
+}

@@ -2936,7 +2936,7 @@ class DungeonRouteTests(unittest.TestCase):
             "CIRCUIT DIRECTORY",
             "MAINTENANCE RECORD / 6081",
             "DIRECTIVE 0320",
-            "INSTALLATION NOTE",
+            "ARON / SYSTEMS",
         ):
             self.assertIn(phrase, archive_text)
         for phrase in (
@@ -3482,13 +3482,9 @@ class DungeonContentTests(unittest.TestCase):
         self.assertTrue(all(len(page.splitlines()) <= 5 for page in pages))
         required_sections = (
             "MATERIALS CONTROL",
-            "PAYLOAD TRANSFER RECORD",
-            "MANIFEST CORRECTION",
-            "LAUNCH CREDENTIAL REGISTER",
-            "EMERGENCY HANDOVER",
-            "SAFETY POST / 09:10",
-            "ATTACHED CORRECTION / MARA",
-            "DEFENSE ARCHIVE TERMINAL",
+            "TRANSFER RECORD / 6079",
+            "CODE HOLDERS / 09:10",
+            "ATTACHED / MARA",
         )
         self.assertEqual(
             tuple(archive["text"].index(section) for section in required_sections),
@@ -3523,13 +3519,13 @@ class DungeonContentTests(unittest.TestCase):
             ("field_373_control_research_annex.authored.json", 0, 2,
              "0320", "AUXILIARY RECORDS", "Read maintenance log",
              ("CIRCUIT DIRECTORY", "Connection lost for eleven minutes.",
-              "loss of contact does not cancel a pending launch order",
-              "The two circuits must remain separate.")),
+              "pending launch order proceeds.",
+              "Accelerator power is separate: Archive Console D.")),
             ("field_374_storage_annex.authored.json", 8, 9,
              "A-2 B-5 C-8 D-4", "MATERIALS RECORDS", "Read transfer record",
-             ("PAYLOAD TRANSFER RECORD", "No office may hold more than one.",
+             ("TRANSFER RECORD / 6079", "One code per office.",
               "I was at my post at 09:10.",
-              "Enter 0320 first. Then enter A-2, B-5, C-8, and D-4 separately.")),
+              "Her code handed to Strategic Command.")),
         )
         for name, full_id, summary_id, code, title, read_label, phrases in records:
             with self.subTest(archive=name):
@@ -3652,171 +3648,132 @@ class DungeonContentTests(unittest.TestCase):
         # of the retired letters or of their incidental page count.
         expected_content = {
             "field_361_zeboim_access_tunnel.authored.json": (
-                "Mass Driver", "The hangar has an entrance outside",
-                "Citan will bring our Gears in that way",
-                "He'll meet us at Central Control", "Taura's capsule",
-                "upper atmosphere", "remove the Limiter", "<Elly>", "<Emeralda>",
+                "Mass Driver", "launch satellites", "launched their nuclear missiles",
+                "Citan's bringing our Gears in through the hangar", "meet him at Central Control", "Taura's capsule",
+                "release the Limiter", "<Elly>", "<Emeralda>",
             ),
             "field_397_subway_end.authored.json": (
                 "PERSONNEL TRAIN", "SERVICE SUSPENDED", "No departures scheduled",
-                "SAVED SHIFT TIMETABLE", "Arrival / Departure",
-                "06:00 / 06:15", "14:00 / 14:15", "22:00 / 22:15",
-                "PASSENGER NOTICE", "All passenger runs cancelled",
-                "MAINTENANCE UNIT M-07", "Items", "Gear parts",
-                "You're still working?",
+                "SAVED SHIFT TIMETABLE", "Arrival / Departure", "06:00 / 06:15",
+                "14:00 / 14:15", "22:00 / 22:15", "LAST SERVICE BULLETIN",
+                "All runs cancelled", "MAINTENANCE UNIT M-07", "Items",
+                "Gear parts", "You're still working?",
             ),
             "field_363_zeboim_service_junction.authored.json": (
-                "PRESSURE-LOCK STATION", "Command line: no response",
-                "Pressure lock: sealed", "Release authorization: pending",
-                "personnel still in the vestibule",
+                "PRESSURE-LOCK STATION", "ARCHIVED DUTY LOG", "Lock: sealed",
+                "Command won't answer", "still in the vestibule",
             ),
             "field_366_archive_annex.authored.json": (
-                "PAYLOAD TEST STATION", "BANK TWO: SURVEY CRADLE",
-                "TEST LOAD: INERT CASING", "PAYLOAD: STRATEGIC WARHEAD",
-                "Referred to Payload Safety", "BANK TWO CONVERSION",
-                "MC-4 assembly installed", "Civil Payload Stores",
-                "Instrument connections missing", "Please send them to Stores",
-                "The survey carrier still needs them",
+                "PAYLOAD TEST STATION", "Bank Two: satellite cradle", "Test load: inert casing",
+                "Payload: nuclear warhead", "Referred to Payload Safety", "LAUNCH EQUIPMENT DESK",
+                "Install MC-4 nuclear warhead cradle", "Civil Payload Stores", "Instrument leads: missing",
+                "That satellite is going to fly someday",
             ),
             "field_367_archive_junction.authored.json": (
                 "ARCHIVE BRANCH JUNCTION", "CIVIL PAYLOAD STORES",
                 "STRATEGIC STORES", "LAUNCH SUPPORT",
             ),
             "field_385_storage_treasure_annex.authored.json": (
-                "CIVIL PAYLOAD STORES", "YEAR 6072", "SURVEY CARRIER THREE",
-                "Atmospheric instruments and unmanned probe",
-                "own engines above the atmosphere",
-                "Mira wants to know what the probe will find",
-                "I'll save her a seat", "YEAR 6079 / STOCK UPDATE",
-                "Instrument connections missing", "No launch date assigned",
+                "CIVIL PAYLOAD STORES", "ARCHIVED RECORD / 6078", "Survey Satellite Three",
+                "Mira wants to know what the satellite will see", "Dad's saving her a seat", "STOCK UPDATE / 6079",
+                "Instrument leads: missing", "No launch date",
             ),
             "field_386_storage_treasure_annex.authored.json": (
-                "STRATEGIC PAYLOAD STORES", "MC-4 CRADLE ASSEMBLY",
-                "Strategic Command", "Launch certification is refused",
-                "strategic warhead cradle", "Launch Charter 11",
-                "alternate approval", "Safety refusal retained with receipt",
+                "STRATEGIC PAYLOAD STORES", "MC-4 nuclear warhead cradle", "I won't certify it",
+                "built for satellites", "alternate approval", "Safety refusal filed",
             ),
             "field_368_archive_annex.authored.json": (
-                "ACCELERATOR INTERLOCK", "Accelerator supply restored",
-                "Accelerator power requirement satisfied",
-                "ARCHIVED SHIFT LOG / 6081", "thermal limit",
-                "bypassing the thermal cutoff", "Bypass fitted by Aron",
+                "ACCELERATOR INTERLOCK", "Accelerator supply restored", "Accelerator power requirement satisfied",
+                "ARCHIVED SHIFT LOG / 6081", "thermal limit", "bypassing the thermal cutoff",
+                "Bypass fitted by Aron",
             ),
             "field_369_archive_annex.authored.json": (
-                "GUIDANCE DATA STATION", "STRATEGIC TARGET TABLES",
-                "same carrier numbers as the survey flights",
-                "check the payload manifest against the course file",
-                "GUIDANCE CONTROL DESK", "Bank Two's bearing display lagged",
-                "Bank Four", "has not been checked",
+                "GUIDANCE DATA STATION", "Nuclear target tables", "reuse the satellite flight numbers",
+                "GUIDANCE CONTROL DESK", "Bank Four", "Report both banks ready",
+                "until someone checks it",
             ),
             "field_370_archive_annex.authored.json": (
-                "AUXILIARY POWER STATION", "Two portable units tested under load",
-                "DESTINATION: CAPITAL CLINICS", "Transport release pending",
-                "EQUIPMENT DISPATCH DESK", "REQUEST: MEDICAL BUREAU",
-                "Transfer cancelled by Command", "Clinic crew departed without equipment",
-                "Command decided to keep them",
+                "AUXILIARY POWER STATION", "Two standby generators tested", "DESTINATION: CAPITAL CLINICS",
+                "Ready for collection", "EQUIPMENT DISPATCH DESK", "Medical Bureau request",
+                "Transfer cancelled by Command", "crew left with nothing", "It was available",
             ),
             "field_371_archive_annex.authored.json": (
-                "PAYLOAD SAFETY STATION", "INSPECTOR: MARA",
-                "technician was still checking its locks", "No injury reported",
-                "clearance from the loading crew", "PERSONNEL ACCESS DESK",
-                "Civil project passes no longer permit entry",
-                "Lena / Guidance", "recover survey equipment", "No reply recorded",
+                "PAYLOAD SAFETY STATION", "INSPECTOR: MARA", "with a tech still behind it",
+                "keeps the movement key", "PERSONNEL ACCESS DESK", "civil passes no longer valid",
+                "Lena / Guidance", "recover satellite equipment", "No reply",
             ),
             "field_373_control_research_annex.authored.json": (
-                "CONTROL AND RESEARCH", "CIRCUIT DIRECTORY",
-                "auxiliary grid", "accelerator banks use a separate supply",
-                "Archive Console D", "Connection lost for eleven minutes",
-                "loss of contact does not cancel a pending launch order",
-                "Proceed unless a recall has been received",
-                "The two circuits must remain separate", "0320",
-                "Defense Archive terminal beyond Central Gate",
+                "CONTROL AND RESEARCH", "CIRCUIT DIRECTORY", "auxiliary grid",
+                "Accelerator power is separate", "Archive Console D", "Connection lost for eleven minutes",
+                "pending launch order proceeds", "Who signed this?", "0320",
+                "Defense Archive terminal, beyond Central Gate", "Central Gate auxiliary supply: ready",
             ),
             "field_374_storage_annex.authored.json": (
-                "You have too many", "Received", "PAYLOAD TRANSFER RECORD / 6079",
-                "University weather package: removed from launch queue",
-                "Receiving authority: Strategic Command",
-                "Retain both schedules", "LAUNCH CREDENTIAL REGISTER",
-                "A-2 B-5 C-8 D-4", "No office may hold more than one",
-                "Executive Office may appoint replacements",
-                "I was at my post at 09:10", "I did not authorize a replacement",
-                "Receipt and closure times are identical",
-                "Enter 0320 first", "A-2, B-5, C-8, and D-4 separately",
+                "You have too many", "Received", "MATERIALS CONTROL",
+                "TRANSFER RECORD / 6079", "Weather satellite: removed from the launch queue", "Replacement: nuclear warheads",
+                "Adviser's Office", "LAUNCH CREDENTIAL REGISTER", "A-2 B-5 C-8 D-4",
+                "One code per office", "I was at my post at 09:10", "I authorized no one",
+                "Received and closed in the same minute", "enter 0320 first",
             ),
             "field_377_inner_access.authored.json": (
                 "PERSONNEL DESK", "STORED SHIFT NOTICE", "Clock in",
-                "Record your departure", "Do not leave an operating control station unattended",
-                "Do not lend access badges",
+                "Never leave a live console unattended", "Do not lend access badges",
             ),
             "field_673_silo_vault_1.authored.json": (
-                "RESERVE MAGAZINE 01 / 05", "STORAGE INVENTORY",
-                "Strategic missiles and rockets", "Target network: no connection",
+                "RESERVE MAGAZINE 01 / 05", "STORAGE INVENTORY", "Nuclear missiles, rockets",
+                "Target link: none", "Who were they all for?",
             ),
             "field_673_silo_vault_2.authored.json": (
-                "RESERVE MAGAZINE 02 / 05", "PAYLOAD HANDLING NOTICE",
-                "does not make a stored warhead safe to handle",
-                "Leave loaded rockets in their cradles", "DISPATCH RECORD / 6083",
-                "Battery release confirmed", "Counterstrikes detected",
+                "RESERVE MAGAZINE 02 / 05", "PAYLOAD HANDLING NOTICE", "Leave loaded rockets in their cradles",
+                "DISPATCH RECORD / 6083", "Battery release confirmed", "Counterstrikes detected",
             ),
             "field_673_silo_vault_3.authored.json": (
-                "RESERVE MAGAZINE 03 / 05", "TARGETING LINK: DISCONNECTED",
-                "STORAGE CRADLES: POWERED", "disconnected before evacuation",
-                "Leave it disconnected when restoring power",
-                "storage cradles use a separate circuit",
+                "RESERVE MAGAZINE 03 / 05", "TARGETING LINK: DISCONNECTED", "Storage cradles: powered",
+                "Target link cut by hand", "Leave it cut",
             ),
             "field_673_silo_vault_4.authored.json": (
-                "RESERVE MAGAZINE 04 / 05", "COMMUNICATIONS RECORD",
-                "Central Command: no connection", "Shelters: no connection",
-                "Repeated calls: no reply", "Recording ended at grid failure",
+                "RESERVE MAGAZINE 04 / 05", "COMMUNICATIONS RECORD", "Calling Central Command... No answer",
+                "Calling Shelter Four... No answer", "Recording ended when the power failed",
             ),
             "field_673_silo_vault_5.authored.json": (
-                "RESERVE MAGAZINE 05 / 05", "Target data: lost",
-                "Central Control: north exit", "they look like tombstones",
+                "RESERVE MAGAZINE 05 / 05", "Target data: lost", "Central Control: north exit",
+                "they look like tombstones",
             ),
             "field_394_defense_archive.authored.json": (
-                "DIRECTIVE NUMBER REQUIRED", "FOUR AUTHORITY CODES REQUIRED",
-                "Enter directive number", "Enter codes in order, A to D",
-                "ACCESS: east service stairs",
-                "Directive 0320", "A-2, B-5, C-8, and D-4",
-                "Custodian defense: active", "check our equipment",
-                "It does not shut down the Custodian defense system",
-                "west bulkhead has a separate control panel",
-                "CIVIL DEFENSE", "SAVED DIRECTOR'S BRIEFING",
-                "Shelter capacity is unchanged",
-                "full nuclear exchange", "Projected civilian survival",
-                "LAUNCH ORDER CONTROL", "Expiration clause removed",
-                "LAUNCH DUTY REGISTER", "Adviser's signature on release: none",
-                "ZBC EVENING REPORT / 6081", "EMERGENCY BROADCAST / 6083",
-                "Video Disk accepted", "MEDIA TERMINAL", "Read safety report",
+                "DIRECTIVE NUMBER REQUIRED", "FOUR AUTHORITY CODES REQUIRED", "Enter directive number",
+                "Enter codes in order, A to D", "ACCESS: east service stairs", "Directive 0320",
+                "A-2, B-5, C-8, and D-4", "Custodian defense: active", "Let's get ready first",
+                "The Custodian guards the bay", "west bulkhead stays locked", "CIVIL DEFENSE",
+                "SAVED DIRECTOR'S BRIEFING", "Shelter capacity is unchanged", "full nuclear exchange",
+                "Projected civilian survival", "LAUNCH ORDER CONTROL", "Expiration clause removed",
+                "LAUNCH DUTY REGISTER", "Adviser's signature on release: none", "ZBC EVENING REPORT / 6081",
+                "EMERGENCY BROADCAST / 6083", "Video Disk accepted", "MEDIA TERMINAL",
+                "Read safety report",
             ),
             "field_260_goliath_factory_hall.authored.json": (
-                "VIERGE", "PILOT LINK: ELLY", "CRESCENS", "PILOT LINK: EMERALDA",
-                "Citan got them inside", "Defense inhibit rejected",
-                "Custodian frame deploying", "Emeralda, get to Crescens",
-                "Custodian core offline", "West bulkhead release enabled",
-                "control panel is upstairs", "won't fit through the passage upstairs",
-                "come back for them after the launch", "NORTH TRANSFER DOOR",
-                "SOUTH PERSONNEL ACCESS", "CLEARANCE: HUMAN SCALE ONLY",
+                "VIERGE", "PILOT LINK: ELLY", "CRESCENS",
+                "PILOT LINK: EMERALDA", "Citan got them in", "Custodian frame deploying",
+                "Emeralda, to Crescens", "Custodian core offline", "West bulkhead release enabled",
+                "bulkhead control is upstairs", "The Gears won't fit up there", "come back for them after the launch",
+                "NORTH TRANSFER DOOR", "SOUTH PERSONNEL ACCESS", "CLEARANCE: HUMAN SCALE ONLY",
             ),
             "field_724_archive_annex.authored.json": (
-                "LAUNCH DUTY STATION", "ARCHIVED FINAL SHIFT / 6083",
-                "Local abort refused", "Mira is in Shelter Four",
-                "Don't come back here for me", "No later entry recovered",
-                "What happened to Mira", "I don't know",
-                "LAUNCH CONTROL DESK", "DIRECTIVE 0320",
-                "ARCHIVED RECALL RECORD / 6083", "Recall requested",
-                "Executive response: not authorized", "Strategic release confirmed",
-                "Command link lost", "Reserve magazines sealed",
+                "LAUNCH DUTY STATION", "ARCHIVED FINAL SHIFT / 6083", "Abort refused",
+                "Mira's in Shelter Four", "Don't come back for me", "Mira, it's Mom",
+                "Did Mira's mom find her?", "I don't know", "LAUNCH CONTROL DESK",
+                "Directive 0320", "ARCHIVED RECALL RECORD / 6083", "Recall requested",
+                "Executive Office: denied", "Strategic release confirmed", "Command link lost",
+                "Reserve magazines sealed",
             ),
             "field_384_launch_support.authored.json": (
-                "CENTRAL GATE", "Auxiliary supply unavailable",
-                "Control and Research Annex", "Auxiliary grid floor controls",
-                "Accelerator supply unavailable", "Archive Console D",
-                "Accelerator interlock", "Both the auxiliary supply and accelerator power",
+                "CENTRAL GATE", "Auxiliary supply: none", "Control and Research floor controls",
+                "Accelerator supply: none", "Archive Console D", "Accelerator power is also required",
+                "Auxiliary power is also required",
             ),
             "field_369_archive_control.authored.json": (
                 "Central Control", "doesn't look like the other terminals",
-                "It keeps drifting", "we could lose the capsule",
+                "keeps drifting", "we could lose the capsule",
+                "free everyone from the Limiter",
                 "Citan should be here soon", "I can adjust it from here",
                 "The course is holding", "let it reach everyone",
                 "LAUNCH SEQUENCE ARMED", "Magnetic banks synchronized",
@@ -3923,7 +3880,7 @@ class DungeonContentTests(unittest.TestCase):
                         blocks[0].replace("<New>", " ").split()
                     )
                     self.assertIn(
-                        "Citan will bring our Gears in that way",
+                        "Citan's bringing our Gears in through the hangar",
                         normalized,
                     )
                     self.assertNotIn("<Citan>", blocks[0])
@@ -23477,6 +23434,36 @@ class DungeonContentTests(unittest.TestCase):
         )
         self.assertIsNone(CLONES[-1].finale)
 
+    def _assert_stairwell_safety_scan(self, script: AtelScript) -> None:
+        """The retail stairwell scan gates the upper door, then opens it."""
+
+        code = script.bytecode
+        # X entry skips the retail progress test to START_CINEMATIC, then
+        # jumps past the retail terminal lock (dialogue 0) to the scan.
+        self.assertEqual(code[0x00F1:0x00F4], bytes.fromhex("01 1E 01"))
+        self.assertEqual(code[0x011E:0x0123], bytes.fromhex("FE 54 01 32 01"))
+        # Status, Begin scan / Cancel choice, retail choice-1 test.
+        self.assertEqual(
+            code[0x0132:0x0146],
+            bytes.fromhex(
+                "F5 01 00 01 9C D2 02 00 00 A9 12 9C 02 14 00 01 00 40 54 01"
+            ),
+        )
+        # Scan complete: return control, then run the hardened door branch.
+        self.assertEqual(
+            code[0x0146:0x0150],
+            bytes.fromhex("F5 03 00 00 9C FE 53 01 07 01"),
+        )
+        # Cancel shows dialogue 4 and returns control.
+        self.assertEqual(
+            code[0x0154:0x0169],
+            bytes.fromhex(
+                "02 14 00 02 00 40 64 01 F5 04 00 00 9C 01 64 01 FE 53 74 00 80"
+            ),
+        )
+        # The retail scan's story-word write (0x014E) is gone.
+        self.assertNotIn(bytes.fromhex("3A 4E 01"), code)
+
     def _assert_hardened_external_door(
         self,
         script: AtelScript,
@@ -23491,10 +23478,18 @@ class DungeonContentTests(unittest.TestCase):
         destination: int,
         parameter: int,
         tail: bytes = b"\x00",
+        entry_pointer: int | None = None,
     ) -> None:
-        """Assert the exact finite action used by a reciprocal route door."""
+        """Assert the exact finite action used by a reciprocal route door.
 
-        self.assertEqual(script.get_script_pointer(entity, 2), action_pointer)
+        entry_pointer names the X entry when a checked prelude (the stairwell
+        safety scan) runs before it jumps to the door action.
+        """
+
+        self.assertEqual(
+            script.get_script_pointer(entity, 2),
+            action_pointer if entry_pointer is None else entry_pointer,
+        )
         self.assertEqual(script.get_script_pointer(entity, 3), collision_pointer)
         expected_action = (
             b"\x07\xFF"
@@ -27123,8 +27118,8 @@ class DungeonContentTests(unittest.TestCase):
                 ).hexdigest(),
             ),
             (
-                189_924,
-                "669ba73f4324f2f687e358ec400bbf6e9383ed83014efff9f43e7b83cfb0d7a0",
+                188_860,
+                "469f1faa354e04e4a5d4e87c6afb3f33a24fed3b67ad0d331459c1ab495ae3d9",
                 DEFENSE_ARCHIVE_RECORD_SCRIPT_SIZE,
                 28,
                 47_233,
@@ -27847,12 +27842,12 @@ class DungeonContentTests(unittest.TestCase):
         required_record_text = {
             16: (
                 "CIVIL DEFENSE", "SAVED DIRECTOR'S BRIEFING",
-                "requested increased military readiness", "Shelter capacity is unchanged",
+                "requests higher military readiness", "Shelter capacity is unchanged",
             ),
             17: ("DEFENSE PROCUREMENT AUDIT", "CIVIL REVIEW HAD BEGUN"),
-            18: ("DEFENSE BAY", "does not shut down the Custodian defense system"),
+            18: ("DEFENSE BAY", "The Custodian guards the bay"),
             19: ("CIVIL DEFENSE REVIEW", "full nuclear exchange"),
-            20: ("LAUNCH ORDER CONTROL", "unless a recall has been received"),
+            20: ("LAUNCH ORDER CONTROL", "launch unless recalled"),
             21: ("LAUNCH DUTY REGISTER", "Adviser's signature on release: none"),
         }
         for dialogue_id, excerpts in required_record_text.items():
@@ -27861,7 +27856,7 @@ class DungeonContentTests(unittest.TestCase):
             self.assertEqual((block["width"], block["height"]), (58, 5))
             self.assertTrue(all(excerpt in " ".join(block["text"].replace("<New>", " ").split()) for excerpt in excerpts))
         required_video_themes = {
-            22: ("video disk", "computer to the right"),
+            22: ("video disk", "computer on the right"),
             23: ("zbc archive", "insert a video disk"),
             24: ("zbc news archive", "recordings: 6081-6083", "starting playback"),
             25: (
@@ -27966,8 +27961,8 @@ class DungeonContentTests(unittest.TestCase):
                 ).hexdigest(),
             ),
             (
-                6506,
-                "b7eeec00df9a2ea53a702448f36998f53293d6aad9f68e7f1ef5b04e88880f6a",
+                5_561,
+                "661ab448163bdd4f928f89189cb219b74524b5292bf4188dbfa2655f6c6603dc",
             ),
         )
         self.assertEqual(
@@ -28133,14 +28128,14 @@ class DungeonContentTests(unittest.TestCase):
                 ).hexdigest(),
             ),
             (
-                189_924,
-                "669ba73f4324f2f687e358ec400bbf6e9383ed83014efff9f43e7b83cfb0d7a0",
+                188_860,
+                "469f1faa354e04e4a5d4e87c6afb3f33a24fed3b67ad0d331459c1ab495ae3d9",
                 49_157,
                 28,
                 47_233,
                 "8738db79258c60265f94e61b6671cfc59a91ea3ca20f0d5c10b932fc57480482",
-                6_506,
-                "b7eeec00df9a2ea53a702448f36998f53293d6aad9f68e7f1ef5b04e88880f6a",
+                5_561,
+                "661ab448163bdd4f928f89189cb219b74524b5292bf4188dbfa2655f6c6603dc",
             ),
         )
 
@@ -29532,9 +29527,9 @@ class DungeonContentTests(unittest.TestCase):
                 ).hexdigest(),
             ),
             (
-                189_924,
-                "669ba73f4324f2f687e358ec400bbf6e9383ed83014efff9f43e7b83cfb0d7a0",
-                "0cfb4787e61d55968f338f7979757dd8a4651610ca053c82dd9c7de42457073a",
+                188_860,
+                "469f1faa354e04e4a5d4e87c6afb3f33a24fed3b67ad0d331459c1ab495ae3d9",
+                "a1c337b9746a53ab748d5545470c14283ce53b423b5909f6d34457e2e776caf9",
                 49_157,
                 47_233,
                 "8738db79258c60265f94e61b6671cfc59a91ea3ca20f0d5c10b932fc57480482",
@@ -30783,8 +30778,8 @@ class DungeonContentTests(unittest.TestCase):
             ),
             (
                 2062,
-                126_004,
-                "588a6c55249532794abaf4f1e5dd0f3aaf7212cfa5c3027c2d19c177806a7b85",
+                126_392,
+                "8538748cf8fa8e119aead66390801fb5730321fbe805857c3c90ae28bd0a6e29",
                 3_593,
                 "39f7a1cf08cbe8721ac39fa471a29b69a9e5ca1a944948c88cbd0f6bda73c020",
             ),
@@ -30893,7 +30888,7 @@ class DungeonContentTests(unittest.TestCase):
                 + (len(item.graphics) if item.graphics is not None else 0)
                 for item in prepared
             ),
-            11_869_142,
+            11_864_138,
         )
         canonical_replacements = sorted(
             (
@@ -30922,8 +30917,8 @@ class DungeonContentTests(unittest.TestCase):
             ),
             (
                 166,
-                "5a51ac0abeac66bd05e7f20db8db97a10be9d44a67445fe90b6bcaf7f4bf81a7",
-                "84d2a01b40fd447a3524beea60937400d4823717e4dc1ca974b7b7435df7b5fe",
+                "8e2b01480d34fb1b8a298097ff0ed5dca342e6feb15b1820cc32516115259e3b",
+                "f63c1d1c53a6b1f2246134ecc085ecc3bb37e1c8d35cda3da13e46792a43a43b",
             ),
         )
         with tempfile.TemporaryDirectory(dir=project / "work") as temporary:
@@ -30946,8 +30941,8 @@ class DungeonContentTests(unittest.TestCase):
             self.assertEqual(
                 (len(manifest_bytes), hashlib.sha256(manifest_bytes).hexdigest()),
                 (
-                    274_885,
-                    "c03b89422c0187ca1e9a46c2495a3dad0e3a0e2075a29f227b5aaa1ccb465ad4",
+                    275_527,
+                    "b4e6261036c754361293ab42a183e3129e7f54c6050e8080ebf2d5bbc4707ffb",
                 ),
             )
             manifest = json.loads(manifest_bytes.decode("utf-8"))
@@ -31247,13 +31242,13 @@ class DungeonContentTests(unittest.TestCase):
                         ),
                         "small_archive_dialogue_pages": 1,
                         "small_archive_writes_progression_state": False,
-                        "authored_dialogue_size": 8_731,
+                        "authored_dialogue_size": 9_140,
                         "authored_dialogue_sha256": (
-                            "9e9814b54d42540e45d508b84c4fd39947845294267ca3c7765259068fd14ae2"
+                            "41a5ef02f85e5cac50f905579bcefe0a5cd623abf2584754106fecfe427c8f37"
                         ),
-                        "compiled_dialogue_size": 4_107,
+                        "compiled_dialogue_size": 4_451,
                         "compiled_dialogue_sha256": (
-                            "2c28e8663703d7a4d696e9bac893621ab074bddf996a69c5a67cdcdbfe2fabf3"
+                            "bd9a943c34931118d1c75ae6c3af8cc7cf2cd65316446b7bbcdf35e2793fcc56"
                         ),
                         "main_launch_entity": 13,
                         "main_launch_controller_count": 1,
@@ -31568,7 +31563,7 @@ class DungeonContentTests(unittest.TestCase):
             )
             self.assertEqual(
                 sum(replacement["size"] for replacement in replacements),
-                11_869_142,
+                11_864_138,
             )
             video_records = tuple(
                 replacement
@@ -32602,7 +32597,7 @@ class DungeonContentTests(unittest.TestCase):
         normalized_victory = " ".join(victory_text.replace("<New>", " ").split())
         for instruction in (
             "Custodian core offline", "West bulkhead release enabled",
-            "control panel is upstairs", "won't fit through the passage upstairs",
+            "bulkhead control is upstairs", "The Gears won't fit up there",
             "come back for them after the launch",
         ):
             self.assertIn(instruction, normalized_victory)
@@ -32789,8 +32784,10 @@ class DungeonContentTests(unittest.TestCase):
                 )
                 for edit in spec.pointer_edits
             ],
-            [(13, 2, 0x00F1, 0x0107)],
+            [],
         )
+        self.assertEqual(spec.byte_edits, mass_driver.STAIRWELL_SAFETY_SCAN_EDITS)
+        self._assert_stairwell_safety_scan(transformed)
         self.assertEqual(
             (
                 donor.get_script_pointer(12, 2),
@@ -32816,11 +32813,12 @@ class DungeonContentTests(unittest.TestCase):
             _change_field(371, 0),
         )
         self.assertEqual(donor.get_script_pointer(13, 2), 0x00F1)
-        self.assertEqual(transformed.get_script_pointer(13, 2), 0x0107)
+        self.assertEqual(transformed.get_script_pointer(13, 2), 0x00F1)
         self._assert_hardened_external_door(
             transformed,
             entity=13,
             action_pointer=0x0107,
+            entry_pointer=0x00F1,
             collision_pointer=0x0181,
             helpers=(14,),
             party_script=31,
@@ -32876,8 +32874,10 @@ class DungeonContentTests(unittest.TestCase):
                 )
                 for edit in spec.pointer_edits
             ],
-            [(13, 2, 0x00F1, 0x0107)],
+            [],
         )
+        self.assertEqual(spec.byte_edits, mass_driver.STAIRWELL_SAFETY_SCAN_EDITS)
+        self._assert_stairwell_safety_scan(transformed)
         self._assert_hardened_external_door(
             transformed,
             entity=12,
@@ -32899,6 +32899,7 @@ class DungeonContentTests(unittest.TestCase):
             transformed,
             entity=13,
             action_pointer=0x0107,
+            entry_pointer=0x00F1,
             collision_pointer=0x0181,
             helpers=(14,),
             party_script=31,
@@ -33911,8 +33912,8 @@ class DungeonContentTests(unittest.TestCase):
         self.assertEqual(
             (len(authored_source), hashlib.sha256(authored_source).hexdigest()),
             (
-                8_731,
-                "9e9814b54d42540e45d508b84c4fd39947845294267ca3c7765259068fd14ae2",
+                9_140,
+                "41a5ef02f85e5cac50f905579bcefe0a5cd623abf2584754106fecfe427c8f37",
             ),
         )
         authored_document = json.loads(authored_source.decode("utf-8"))
@@ -33969,8 +33970,8 @@ class DungeonContentTests(unittest.TestCase):
         self.assertEqual(
             (len(authored_dialogue), hashlib.sha256(authored_dialogue).hexdigest()),
             (
-                4_107,
-                "2c28e8663703d7a4d696e9bac893621ab074bddf996a69c5a67cdcdbfe2fabf3",
+                4_451,
+                "bd9a943c34931118d1c75ae6c3af8cc7cf2cd65316446b7bbcdf35e2793fcc56",
             ),
         )
         historical_dialogue = (
@@ -35526,12 +35527,12 @@ class DungeonContentTests(unittest.TestCase):
                 "e09e0ca20423abd18fbbbee63c37b47e0d89c8a7a1cb32a61d54d37de452b805",
                 180_224,
                 "201c89767211545e039422ab8791b48ff5a22f3f5383c4d0b234387a3c25aef7",
-                126_004,
-                "588a6c55249532794abaf4f1e5dd0f3aaf7212cfa5c3027c2d19c177806a7b85",
+                126_392,
+                "8538748cf8fa8e119aead66390801fb5730321fbe805857c3c90ae28bd0a6e29",
                 3_593,
                 "39f7a1cf08cbe8721ac39fa471a29b69a9e5ca1a944948c88cbd0f6bda73c020",
-                4_107,
-                "2c28e8663703d7a4d696e9bac893621ab074bddf996a69c5a67cdcdbfe2fabf3",
+                4_451,
+                "bd9a943c34931118d1c75ae6c3af8cc7cf2cd65316446b7bbcdf35e2793fcc56",
             ),
         )
         self.assertEqual(
@@ -35603,7 +35604,7 @@ class DungeonContentTests(unittest.TestCase):
             (len(packed.header), hashlib.sha256(packed.header).hexdigest()),
             (
                 1_104,
-                "c4c96d60fc0e5e26f1103ab74d4446e4112c827f3dfbe97fe04fb81b681fd8b3",
+                "c3e21f91b4f3fbc3dd3905489dc53fc0b1215c414c409695b8de149746d705ae",
             ),
         )
         self.assertEqual(
@@ -35970,7 +35971,8 @@ class DungeonContentTests(unittest.TestCase):
                     self.assertLessEqual(len(line) * 2, capacity)
         self.assertEqual(
             " ".join(blocks[3]["text"].split()),
-            '<Elly> "Oh... You\'re still working?"<Close>',
+            '<Elly> "Oh... You\'re still working?"<New><Emeralda> '
+            '"Kim had robots like this! ...Emeralda think so."<Close>',
         )
 
 

@@ -2,6 +2,7 @@ from __future__ import annotations
 
 from shared.paths import PROJECT_ROOT as REPOSITORY_ROOT
 from modules.soylent_system.tests.disc_fixtures import source_disc_path
+from modules.soylent_system.tools import surface_soylent_canonical_dialogue as canonical_dialogue
 from modules.soylent_system.tools import surface_soylent_final_guidance as final_guidance
 
 from collections import deque
@@ -622,7 +623,11 @@ def _run_appointment_vm(
 
     This is intentionally independent of the production builders.  Cross is
     modeled as released, arithmetic wraps to one word, and WAIT 0 may be used
-    as the observable scheduler-yield boundary for the timer poll.
+    as the observable scheduler-yield boundary for the timer poll. Camera,
+    tint, actor and background/presentation instructions produce events, not
+    rendered output. The original presentation's native wait is modeled as a
+    successful completion; this cannot establish the appearance or media type
+    of the asset on an emulator.
     """
 
     values = {address: value & 0xFFFF for address, value in variables.items()}
@@ -644,6 +649,10 @@ def _run_appointment_vm(
     control_suspends = 0
     control_restores = 0
     field_change: tuple[int, int] | None = None
+    events: list[tuple] = []
+    camera_mode = 0
+    presentation_request: tuple[int, ...] | None = None
+    presentation_requests: list[tuple[int, ...]] = []
 
     def operand_value(raw: int, flags: int) -> int:
         if flags == 0x00:
@@ -685,6 +694,7 @@ def _run_appointment_vm(
             continue
         if opcode == 0x07:  # RUN_ENTITY_SCRIPT_ASYNC
             entity, selector = bytecode[pc + 1 : pc + 3]
+            events.append(("async", entity, selector))
             if (
                 entity in campaign.CLINIC_SECURITY_ENTITIES
                 and selector & 0x1F == campaign.CLINIC_SECURITY_ENTRY_SCRIPT
@@ -698,21 +708,34 @@ def _run_appointment_vm(
             continue
         if opcode == 0x09:  # RUN_ENTITY_SCRIPT_BLOCKING
             blocking_calls.append(tuple(bytecode[pc + 1 : pc + 3]))
+            events.append(("blocking", *blocking_calls[-1]))
             pc += 3
             continue
         if opcode == 0x19:  # SET_ACTOR_POSITION_2D
+            events.append(("actor_position", bytes(bytecode[pc + 1:pc + 6])))
             pc += 6
             continue
         if opcode == 0x1A:  # actor walkmesh placement after a waypoint
+            events.append(("actor_walkmesh", bytecode[pc + 1]))
             pc += 2
             continue
         if opcode == 0x20:  # SET_CURRENT_ACTOR_FLAGS
+            events.append(("actor_flags", struct.unpack_from("<H", bytecode, pc + 1)[0]))
+            pc += 3
+            continue
+        if opcode == 0x21:  # SET_TIME_SCALE; native actor animation speed
+            events.append(("actor_time_scale", struct.unpack_from("<H", bytecode, pc + 1)[0]))
             pc += 3
             continue
         if opcode in (0x23,):  # MAKE_INVISIBLE_ACTIVE
             pc += 1
             continue
         if opcode == 0x24:  # MAKE_VISIBLE_ACTIVE
+            events.append(("actor_visibility", bytecode[pc + 1], True))
+            pc += 2
+            continue
+        if opcode == 0x25:  # MAKE_INVISIBLE_BY_ID
+            events.append(("actor_visibility", bytecode[pc + 1], False))
             pc += 2
             continue
         if opcode == 0x2A:  # DISABLE_DIALOG_ACTIVATION
@@ -720,10 +743,15 @@ def _run_appointment_vm(
             continue
         if opcode == 0x26:
             frames = struct.unpack_from("<H", bytecode, pc + 1)[0] & 0x7FFF
+            events.append(("wait", frames))
             pc += 3
             if frames == 0 and stop_on_zero_wait:
                 reason = "yield"
                 break
+            continue
+        if opcode == 0x2C:  # PLAY_ANIMATION on this actor
+            events.append(("actor_animation", bytecode[pc + 1]))
+            pc += 2
             continue
         if opcode == 0x31:  # model Cross as already released
             pc = struct.unpack_from("<H", bytecode, pc + 3)[0]
@@ -734,6 +762,7 @@ def _run_appointment_vm(
         if opcode == 0x35:
             destination, raw = struct.unpack_from("<HH", bytecode, pc + 1)
             values[destination] = operand_value(raw, bytecode[pc + 5]) & 0xFFFF
+            events.append(("variable", destination, values[destination]))
             pc += 6
             continue
         if opcode in (0x38, 0x39, 0x3E, 0xDE):
@@ -757,6 +786,7 @@ def _run_appointment_vm(
                 raise AssertionError(f"unexpected OP3A mode at 0x{pc:04X}")
             values[destination] = values.get(destination, 0) | (1 << bit_index)
             bit_writes.append((pc, destination, bit_index))
+            events.append(("bit_set", destination, bit_index))
             pc += 6
             continue
         if opcode == 0x3B:
@@ -765,6 +795,7 @@ def _run_appointment_vm(
                 raise AssertionError(f"unexpected OP3B mode at 0x{pc:04X}")
             values[destination] = values.get(destination, 0) & ~(1 << bit_index)
             bit_clears.append((pc, destination, bit_index))
+            events.append(("bit_clear", destination, bit_index))
             pc += 6
             continue
         if opcode == 0x42:
@@ -773,12 +804,33 @@ def _run_appointment_vm(
             pc += 5
             continue
         if opcode == 0x4B:  # bounded actor waypoint, movement is not simulated
+            events.append(("actor_waypoint", bytes(bytecode[pc + 1:pc + 8])))
             pc += 8
             continue
         if opcode == 0x5F:  # SET_ACTOR_DIRECTION
+            events.append(("actor_direction", bytecode[pc + 1]))
             pc += 2
             continue
+        if opcode in (0x60, 0x64):  # capture current camera target/eye
+            events.append(("camera_capture", "target" if opcode == 0x60 else "eye"))
+            pc += 1
+            continue
+        if opcode in (0x61, 0x65):  # immediate native camera override vector
+            if bytecode[pc + 7] != 0xE0:
+                raise AssertionError(f"unsupported camera override mode at 0x{pc:04X}")
+            events.append(("camera_override", "target" if opcode == 0x61 else "eye",
+                           *struct.unpack_from("<hhh", bytecode, pc + 1)))
+            pc += 8
+            continue
+        if opcode in (0x63, 0xA3):  # desired camera target/eye vector
+            if bytecode[pc + 7] != 0xE0:
+                raise AssertionError(f"unsupported camera vector mode at 0x{pc:04X}")
+            events.append(("camera_vector", "target" if opcode == 0x63 else "eye",
+                           *struct.unpack_from("<hhh", bytecode, pc + 1)))
+            pc += 8
+            continue
         if opcode == 0x6F:  # face interacting actor; movement not simulated
+            events.append(("actor_face", bytecode[pc + 1]))
             pc += 2
             continue
         if opcode == 0x79:  # RESTORE_PARTY_HP
@@ -799,9 +851,11 @@ def _run_appointment_vm(
             battle_ids.append(
                 struct.unpack_from("<H", bytecode, pc + 1)[0] & 0x7FFF
             )
+            events.append(("battle", battle_ids[-1]))
             pc += 3
             continue
         if opcode == 0x75:  # PLAY_MUSIC
+            events.append(("music", struct.unpack_from("<H", bytecode, pc + 1)[0] & 0x7FFF))
             pc += 3
             continue
         if opcode == 0x98:  # CHANGE_FIELD_WHEN_READY2
@@ -810,7 +864,55 @@ def _run_appointment_vm(
             reason = "field_change"
             break
         if opcode == 0x9C:
+            events.append(("dialogue_complete", current_dialogue))
             pc += 1
+            continue
+        if opcode == 0x99:  # enter native fixed-camera interpolation mode
+            camera_mode = 1
+            events.append(("camera_mode", camera_mode))
+            pc += 1
+            continue
+        if opcode == 0x9A:  # native zero-frame return to tracked camera
+            if bytecode[pc + 1:pc + 3] != b"\x00\x80":
+                raise AssertionError(f"unsupported camera return at 0x{pc:04X}")
+            if camera_mode == 1:
+                # Native OP9A advances twice on its immediate-zero path.
+                # The checked WAIT2 pad is deliberately not executed.
+                if bytecode[pc + 3:pc + 6] != b"\x26\x02\x80":
+                    raise AssertionError(f"missing camera return pad at 0x{pc:04X}")
+                pc += 6
+            elif camera_mode == 0:
+                pc += 3
+            else:
+                raise AssertionError("unsupported camera interpolation state")
+            camera_mode = 0
+            events.append(("camera_mode", camera_mode))
+            continue
+        if opcode == 0x9B:  # camera target/eye tracking rates
+            rates = struct.unpack_from("<HH", bytecode, pc + 1)
+            if not all(value & 0x8000 for value in rates):
+                raise AssertionError(f"unsupported camera rate mode at 0x{pc:04X}")
+            events.append(("camera_rates", *(value & 0x7FFF for value in rates)))
+            pc += 5
+            continue
+        if opcode == 0xB6:  # immediate native projection/focal length and duration
+            focal, duration = struct.unpack_from("<HH", bytecode, pc + 1)
+            if not (focal & 0x8000 and duration & 0x8000):
+                raise AssertionError(f"unsupported camera focal mode at 0x{pc:04X}")
+            events.append(("camera_focal", focal & 0x7FFF, duration & 0x7FFF))
+            pc += 5
+            continue
+        if opcode == 0xA7:  # native ordinary party update, motion not simulated
+            events.append(("party_update",))
+            pc += 1
+            continue
+        if opcode == 0xAC:  # native interpolation setup for target/eye
+            selector = bytecode[pc + 1]
+            frames = struct.unpack_from("<H", bytecode, pc + 2)[0]
+            if selector not in (0, 1, 0x80, 0x81) or not frames & 0x8000:
+                raise AssertionError(f"unsupported camera interpolation at 0x{pc:04X}")
+            events.append(("camera_interpolation", selector, frames & 0x7FFF))
+            pc += 4
             continue
         if opcode == 0xA9:
             if current_dialogue not in choices:
@@ -823,17 +925,47 @@ def _run_appointment_vm(
         if opcode == 0xD2:
             current_dialogue = struct.unpack_from("<H", bytecode, pc + 1)[0]
             dialogue_ids.append(current_dialogue)
+            events.append(("dialogue", current_dialogue, None))
             pc += 4
+            continue
+        if opcode == 0xEF:  # wait for native camera interpolation to complete
+            mask = struct.unpack_from("<H", bytecode, pc + 1)[0]
+            if mask != 0x8003:
+                raise AssertionError(f"unsupported camera wait at 0x{pc:04X}")
+            events.append(("camera_complete", mask & 0x7FFF))
+            pc += 3
+            continue
+        if opcode == 0xF1:  # native screen effect mode/R/G/B/duration
+            parameters = struct.unpack_from("<5H", bytecode, pc + 1)
+            if not all(value & 0x8000 for value in parameters):
+                raise AssertionError(f"unsupported screen-effect operands at 0x{pc:04X}")
+            events.append(("screen_effect", *(value & 0x7FFF for value in parameters)))
+            pc += 11
             continue
         if opcode == 0xF4:  # RESET_DIALOG_WINDOW_STATE
             if bytecode[pc + 1] != 0x01:
                 raise AssertionError(f"unexpected OPF4 mode at 0x{pc:04X}")
             pc += 2
             continue
+        if opcode == 0xF7:  # native encounter timer; immediate scene inputs
+            period, count = struct.unpack_from("<HH", bytecode, pc + 1)
+            if not (period & 0x8000 and count & 0x8000):
+                raise AssertionError(f"unsupported encounter operands at 0x{pc:04X}")
+            events.append(("encounter_timer", period & 0x7FFF, count & 0x7FFF))
+            pc += 5
+            continue
         if opcode == 0xF5:
             current_dialogue = struct.unpack_from("<H", bytecode, pc + 1)[0]
             dialogue_ids.append(current_dialogue)
+            events.append(("dialogue", current_dialogue, None))
             pc += 4
+            continue
+        if opcode == 0xFC:  # original actor-relative portrait/window dialogue
+            actor = bytecode[pc + 1]
+            current_dialogue = struct.unpack_from("<H", bytecode, pc + 2)[0]
+            dialogue_ids.append(current_dialogue)
+            events.append(("dialogue", current_dialogue, actor))
+            pc += 5
             continue
         if opcode == 0xF8:  # audited actor-local doorway traversal override
             if bytecode[pc + 1:pc + 4] not in (b"\x02\x38\x00", b"\x06\x38\x00"):
@@ -844,16 +976,20 @@ def _run_appointment_vm(
             extension = bytecode[pc + 1]
             if extension == 0x53:
                 control_restores += 1
+                events.append(("control_restore",))
                 pc += 2
                 continue
             if extension == 0x54:
                 control_suspends += 1
+                events.append(("control_suspend",))
                 pc += 2
                 continue
             if extension == 0x0D:
+                events.append(("portrait", struct.unpack_from("<H", bytecode, pc + 2)[0] & 0x7FFF))
                 pc += 4
                 continue
             if extension == 0x17:  # face another entity; movement not simulated
+                events.append(("face", bytecode[pc + 2], bytecode[pc + 3]))
                 pc += 4
                 continue
             if extension == 0x08:  # diagnostic relay scale; no campaign state
@@ -861,6 +997,35 @@ def _run_appointment_vm(
                 continue
             if extension == 0x7F:  # postbattle field synchronization
                 battle_syncs += 1
+                events.append(("battle_sync",))
+                pc += 2
+                continue
+            if extension == 0x4A:  # load the native actor special animation
+                events.append(("special_animation_load", struct.unpack_from("<H", bytecode, pc + 2)[0] & 0x7FFF))
+                pc += 4
+                continue
+            if extension == 0x4B:  # wait for special animation asset load
+                events.append(("special_animation_ready",))
+                pc += 2
+                continue
+            if extension == 0x4D:  # play native actor special animation
+                events.append(("special_animation", bytecode[pc + 2]))
+                pc += 3
+                continue
+            if extension == 0x60:  # original Elly blood-mercy presentation request
+                parameters = struct.unpack_from("<4H", bytecode, pc + 2)
+                if parameters != (0x8008, 0x8000, 0x8384, 0x8002) or presentation_request is not None:
+                    raise AssertionError(f"unsupported or overlapping presentation request at 0x{pc:04X}")
+                presentation_request = tuple(value & 0x7FFF for value in parameters)
+                presentation_requests.append(presentation_request)
+                events.append(("presentation_begin", *presentation_request))
+                pc += 10
+                continue
+            if extension == 0x61:  # model successful native playback return
+                if presentation_request is None:
+                    raise AssertionError(f"presentation wait without request at 0x{pc:04X}")
+                events.append(("presentation_complete", *presentation_request))
+                presentation_request = None
                 pc += 2
                 continue
             if extension == 0x84:  # fixed formation; model its successful return
@@ -913,6 +1078,8 @@ def _run_appointment_vm(
         "control_suspends": control_suspends,
         "control_restores": control_restores,
         "field_change": field_change,
+        "events": tuple(events),
+        "presentation_requests": tuple(presentation_requests),
     }
 
 
@@ -1016,7 +1183,10 @@ class SurfaceSoylentCampaignTests(unittest.TestCase):
             item.identity.scene: item for item in cls.base_exam_rooms
         }
         cls.clinic_pre_door = campaign._prepare_clinic_office(DONOR_DISC)
-        cls.fields, cls.donors, cls.title = campaign.prepare_campaign(
+        # Retain the exact V240 construction contract independently of later
+        # canonical-release adapters. Current public preparation is exercised
+        # by the completion-route, native-title and final-content suites.
+        cls.fields, cls.donors, cls.title = campaign._prepare_v240_foundation(
             SOURCE_DISC, DONOR_DISC
         )
         cls.field_by_scene = {item.spec.identity.scene: item for item in cls.fields}
@@ -10851,7 +11021,9 @@ class SurfaceSoylentCampaignTests(unittest.TestCase):
                         campaign.SERVICE_FUTURE_LAB_HANDOFF_DIALOGUE_ID
                     ),
                     "dialogue": (
-                        final_guidance.TEXT[565].removesuffix(
+                        canonical_dialogue.resolve_text(
+                            565, final_guidance.TEXT[565]
+                        ).removesuffix(
                             "<Close>"
                         )
                     ),
@@ -11424,9 +11596,12 @@ class SurfaceSoylentCampaignTests(unittest.TestCase):
                         {
                             "entity": entity,
                             "dialogue_id": dialogue_id,
-                            "text": campaign.INTAKE_WAITING_AREA_HOPEFUL_DIALOGUES[
-                                dialogue_id
-                            ].removesuffix("<Close>"),
+                            "text": canonical_dialogue.resolve_text(
+                                621,
+                                campaign.INTAKE_WAITING_AREA_HOPEFUL_DIALOGUES[
+                                    dialogue_id
+                                ],
+                            ).removesuffix("<Close>"),
                         }
                         for entity, (_action_pc, dialogue_id) in sorted(
                             campaign.INTAKE_NATIVE_DIALOGUE_ACTIONS.items()
@@ -11441,7 +11616,10 @@ class SurfaceSoylentCampaignTests(unittest.TestCase):
                     "field": 621,
                     "entity": campaign.INTAKE_BOY_ENTITY,
                     "dialogue_id": campaign.INTAKE_BOY_DIALOGUE_ID,
-                    "text": "I like turtles!",
+                    "text": (
+                        "When I get better, I want to\n"
+                        "go home and see my turtle."
+                    ),
                 },
             )
             self.assertEqual(len(manifest["door_animations"]), 4)

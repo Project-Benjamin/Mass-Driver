@@ -9,7 +9,6 @@ PENDING = {
     "retranslation": "Fan script imported; ROM block mapping and layout review are incomplete.",
     "story_mode": "One-hit kills require testing against scripted battles and invulnerable phases.",
     "max_gold": "Persistent money patch has not been audited against spending and save/load.",
-    "weight_fix": "The proven Bulimy cap correction is included in bug_fixes; a new body-weight combat formula would be a balance change.",
 }
 
 
@@ -17,6 +16,21 @@ PENDING = {
 class Options:
     bug_fixes: bool = True
     yellow_names: bool = False
+    green_names: bool = False
+    mass_driver: bool = False
+    soylent: bool = False
+    nisan: bool = False
+    mahanon: bool = False
+    merkava: bool = False
+    nortune: bool = False
+    mutation: bool = False
+    anima: bool = False
+    evacuation: bool = False
+    golgoda: bool = False
+    merkava_search: bool = False
+    refuge: bool = False
+    assault_preparation: bool = False
+    assault_screening: bool = False
     double_xp: bool = False
     encounters: str = "normal"
     hd_portraits: bool = False
@@ -36,6 +50,13 @@ class Options:
                 raise ValueError(f"{key} must be true or false")
             elif value and key in PENDING:
                 raise ValueError(f"{key}: {PENDING[key]}")
+        if self.green_names and self.yellow_names:
+            raise ValueError("Select green_names or yellow_names, not both")
+        if self.assault_screening:
+            required = ('bug_fixes', 'weight_fix', 'mass_driver', 'soylent', 'nisan', 'mahanon', 'merkava', 'nortune', 'mutation', 'anima', 'evacuation', 'golgoda', 'merkava_search', 'refuge', 'assault_preparation')
+            missing = [key for key in required if not getattr(self, key)]
+            if missing:
+                raise ValueError("assault_screening requires the qualified complete campaign preset; missing: " + ", ".join(missing))
         return self
 
     @classmethod

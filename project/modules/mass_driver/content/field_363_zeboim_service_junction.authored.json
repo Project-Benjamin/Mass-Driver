@@ -30,7 +30,7 @@
       "id": 4,
       "width": 52,
       "height": 4,
-      "text": "PRESSURE-LOCK STATION\nARCHIVED DUTY LOG<New>Shift transfer suspended.\nCommand line: no response.\nPressure lock: sealed.<New>Release authorization:\npending.<New>DUTY OFFICER<New>Request release for the\npersonnel still in the\nvestibule.<New>The next shift cannot\nenter while they are held\nhere.<New>No later entry stored.<Close>",
+      "text": "PRESSURE-LOCK STATION\nARCHIVED DUTY LOG\nShift change suspended.\nLock: sealed.<New>Night crew is still in the\nvestibule. Command won't\nanswer. Please let them\nout. - Duty officer<New>No later entry stored.<Close>",
       "manual_wrap": true
     }
   ]

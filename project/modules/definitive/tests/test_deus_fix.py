@@ -55,7 +55,7 @@ class DeusBinaryTests(unittest.TestCase):
                 self.assertEqual(result[2602], existing[2602])
                 self.assertEqual([i for i, (a, b) in enumerate(zip(data[2746], result[2746])) if a != b], [0xC25])
                 for fix in mechanics.BATTLE_FIXES:
-                    self.assertEqual(after[fix.offset:fix.offset + 4], fix.after)
+                    self.assertEqual(after[fix.offset:fix.offset + len(fix.after)], fix.after)
                 # XP can compose after this without removing the script flag.
                 rewards, _ = qol.patch_rewards(data.__getitem__, result)
                 self.assertEqual(rewards[2746][0xC25], 1)

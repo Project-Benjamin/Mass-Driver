@@ -1,0 +1,130 @@
+{
+  "format": "xenogears-assault-preparation-contract-v1",
+  "canonical_pair": [
+    {
+      "field": 384,
+      "bundle_sha256": "9dfbdc56b56dcf267c734f9d0c721ab5f619b87cf3954b696efbf68b18d0b1fe",
+      "graphics_sha256": "a00a98333854e61e3e9f0e62a37866487f0362cce4574de96eae976a642a09d5"
+    },
+    {
+      "field": 377,
+      "bundle_sha256": "e6ddca79e070ac83c078f3412f0d92c3731e9d8ce0b944d2784598772c79d77c",
+      "graphics_sha256": "395e3907406464ec1746cba8097008a19eebf05babf9e19a34bdef71d9832f50"
+    }
+  ],
+  "retail_pins": [
+    {
+      "resource": 36,
+      "size": 125304,
+      "sha256": "7735f4e2f204b7afd053d95f2812053b56eb03306c7d2de38c08b2d78ba392dd"
+    },
+    {
+      "resource": 492,
+      "size": 4640,
+      "sha256": "79dbb4dc3504c018a4f268bf7bf43f10cc17e8e9b48a811ae42da3974f12ec78"
+    },
+    {
+      "resource": 852,
+      "size": 24,
+      "sha256": "aafefb97ceb8e4667c719b99c4250b286e03087315b61848d196300140a95a2c"
+    },
+    {
+      "resource": 853,
+      "size": 24,
+      "sha256": "aafefb97ceb8e4667c719b99c4250b286e03087315b61848d196300140a95a2c"
+    },
+    {
+      "resource": 854,
+      "size": 24,
+      "sha256": "aafefb97ceb8e4667c719b99c4250b286e03087315b61848d196300140a95a2c"
+    },
+    {
+      "resource": 855,
+      "size": 24,
+      "sha256": "aafefb97ceb8e4667c719b99c4250b286e03087315b61848d196300140a95a2c"
+    },
+    {
+      "resource": 1194,
+      "size": 84480,
+      "sha256": "84749ea5f2df9de587b8a1c8f4426299e7372cb24bb1d961fe9e4172684c8e8c"
+    },
+    {
+      "resource": 1412,
+      "size": 133180,
+      "sha256": "1e25bdeddea0c9e47a7d8f692cc439c49257ea8c5f223b527d45b8c93dc22465"
+    },
+    {
+      "resource": 1842,
+      "size": 71412,
+      "sha256": "5f37c668086d6f59339ffeee009e5eb4f56ef0428978130a1831323ef5f3dd44"
+    },
+    {
+      "resource": 1944,
+      "size": 71952,
+      "sha256": "e274f696a51ccca6a15bf8cce7e056b88b9e66f9edc160b1313481108e59dcdc"
+    },
+    {
+      "resource": 2062,
+      "size": 81636,
+      "sha256": "2b7decfea1f6c5a09f74ef76ca41ba2da40d7384fe33a48e7e1ac9509f1e3a1a"
+    },
+    {
+      "resource": 2063,
+      "size": 477184,
+      "sha256": "9ef34fa5dc4535911174462dbed52bbd96d405afdbe8f35b312015003c42df8d"
+    },
+    {
+      "resource": 2630,
+      "size": 5775,
+      "sha256": "dd0567993af22f222652c756b77df29c785bd883e655e5c06f4a7689b0bcdf15"
+    },
+    {
+      "resource": 2631,
+      "size": 144432,
+      "sha256": "b70b7437dffac87e591ed3a452fc20758d0fd02999d47b32130111b10c97a589"
+    },
+    {
+      "resource": 2821,
+      "size": 126636,
+      "sha256": "7753ce9aff76adec0171e23957959a7769b92727c654c2c9c92ca6e1d7302bc4"
+    },
+    {
+      "resource": 2822,
+      "size": 1980,
+      "sha256": "bda7bfe419c1063027cb49e854efcad68aa9bec09d374a3feb5a279f7c6cd370"
+    }
+  ],
+  "formation": {
+    "source_field": 403,
+    "source_slot": 4,
+    "original_raw": "06001e0000000000020202ffffffffff000000ffffffffff000102ffffffffff",
+    "raw": "0640170000000000020202ffffffffff000000ffffffffff000100ffffffffff",
+    "deliberate_header_changes": {
+      "1": "00\u219240, native noCallGear; Escape remains available",
+      "2": "1E\u219217, existing Mass Driver on-foot environment"
+    },
+    "stage": "OriginalLighthouse402 entrance requiresGP>0153. Not accessible at incoming014A; native late foot enemy data used without Gear upgrade dependency.",
+    "deliberate_position_change": "Formation byte 0x1A: 02 to 00. Native arena17 rejects foot targets in position2 from party0/1; position0 ordinal1 is distinct and reachable. Three original enemies retained.",
+    "balance_and_render": "PENDING_NATIVE_REPAIR_RETEST"
+  },
+  "presentation_repair": {"console_position": [0, 0, -900], "console_yaw": -1024, "hotspot": [0, -900], "magazine_entry_camera": 4, "native_status": "PENDING_RETEST"},
+  "console_surface_repair": {"model": 53, "source_sha256": "ea8ba6b044f48b2d5e8c5f23cce0dd3fe7fab7c9082d292fe3296bd74635cf6c", "output_sha256": "30b4665b6143f5a94117c2be9f00456c3d043a3db4ea05b5e02877802fb924ff", "bytes": 4460, "vertices": 164, "triangles": 256, "native_two_buffer_bytes": 10240, "scope": "closed integer grid and shared fan hood; same pose, palette, textures and VRAM", "native_status": "R23_PENDING"},
+  "runtime_status": "PENDING",
+  "allocation_receipt": "shared/resources.json#independent_campaign_profiles.campaign.assault_preparation",
+  "fields": [
+    123,
+    124
+  ],
+  "persistent_word": {
+    "operand": "0x03C6",
+    "odd_alias": "0x03C7",
+    "mask": "0x000F"
+  },
+  "owned_resources": [
+    852,
+    853,
+    854,
+    855,
+    1944
+  ]
+}

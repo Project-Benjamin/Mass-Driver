@@ -270,6 +270,7 @@ def audit_weight(reader):
     result["tested_blocks_passed"] = (
         all(variants.values()) and all(not row["failed_inputs"] for row in result["body_items"])
         and not result["body_display"]["failed_inputs"] and result["body_save_buffer"]["passed"]
+        and not result["body_gain_cap_regression"]["remaining_bug"]
         and not result["gear_penalty"]["failed_inputs"] and not result["gear_battle"]["failures"]
         and all(row["passed"] for row in result["atb"]["rows"]))
     return result

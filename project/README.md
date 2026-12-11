@@ -1,10 +1,12 @@
 # Xenogears Reimagined
 
-The workspace for **Mass Driver**, **Soylent System**, and **Rico's Backstory**, with shared tools and an optional combined Disc 2 build.
+The workspace for **Xenogears' original campaign**, **Mass Driver**, **Soylent System**, and **Rico's Backstory**, with shared tools and an optional anthology build.
 
 ## Start here
 
-The current focus is **Mass Driver V176**. It includes random battles, the approved dialogue, native New Game/Continue/Sound, the repaired north lift and early save entry, and corrected Missile Command Triangle controls. Use [PLAY_MASS_DRIVER.cmd](PLAY_MASS_DRIVER.cmd) to launch the selected verified build. Read the [V176 notes](docs/mass-driver-v176.md), [dialogue transcript](docs/mass-driver-dialogue-v173.md), or [release QA](docs/mass-driver-release-qa.md) for measured coverage and limits.
+The current project is the [original-campaign restoration](docs/campaign-restoration.md): repairs across both discs, green speaker names and integrated Mass Driver, Soylent, Nisan and Mahanon chapters, with Nortune, first response and first Merkava under test. The `campaign` profile preserves the original New Game and chronology. [Native acceptance](docs/campaign-native-acceptance.md) records exact-build results and remaining checks. This is a development branch: substantial Disc 2 work and a full-game playthrough remain in the [24-segment plan](modules/definitive/content/disc2_restoration_plan.json). Use `project.py status campaign` before launching [the campaign player](PLAY_XENOGEARS_CAMPAIGN.cmd).
+
+The latest standalone **Soylent System V241**, `soylent-v241-normal-final-20261020`, uses normal combat. Native checks passed the clinic, both Security Cube patrol formations, victory rewards, Escape, Sufal and the completed original ending. Enemy HP and AI retain their audited donor values. Earlier content also established production controls, emergency return and native Save/Continue; these installed resources are unchanged. Soylent saves are separate from Mass Driver. Read the [V241 notes and evidence](docs/soylent-system-v241.md) and [module guide](modules/soylent_system/README.md). Use `project.py status` to identify the selected build before [Play Soylent](PLAY_SOYLENT_SYSTEM.cmd).
 
 The [public Windows player](docs/mass-driver-public-player.md) bundles the patcher and GPL-era emulator. First Play asks for your untouched USA Disc 2 BIN and USA PlayStation BIOS, builds its own game copy and remembers setup. The public download contains no game image or BIOS. The [private all-in-one installer](docs/mass-driver-private-installer.md) is historical local packaging and is excluded from the public release.
 

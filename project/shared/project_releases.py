@@ -248,7 +248,7 @@ def _media(directory: Path, receipt: dict[str, Any], profile: str, checks: _Chec
 
     playlists = [path for path in outputs if path.parent == directory and path.suffix.lower() == ".m3u"]
     cues = [path for path in outputs if path.parent == directory and path.suffix.lower() == ".cue"]
-    if checks.registry["profiles"][profile]["adapter"] in ("rico", "definitive"):
+    if checks.registry["profiles"][profile]["adapter"] in ("rico", "definitive", "campaign"):
         if len(playlists) != 1:
             raise project.ProjectError("Two-disc build must have one unambiguous root playlist")
         members = playlist_references[playlists[0]]

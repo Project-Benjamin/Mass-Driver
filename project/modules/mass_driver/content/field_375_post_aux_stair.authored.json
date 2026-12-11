@@ -12,7 +12,7 @@
       "id": 1,
       "width": 54,
       "height": 4,
-      "text": "<Opcode:01:FF>EMERGENCY STATUS\nCONTAINMENT ALERT<New><Opcode:01:FF>A containment alarm remains\nin effect.<New><Opcode:01:FF>Before passing the seal,\nperform a local safety scan.<New><Opcode:01:FF>After clearance, reset the\nemergency status at the next\nterminal.<Close>"
+      "text": "<Opcode:01:FF>CONTAINMENT ALERT\nPerform a local safety scan\nbefore passing the seal.<Close>"
     },
     {
       "id": 2,
@@ -24,7 +24,7 @@
       "id": 3,
       "width": 44,
       "height": 4,
-      "text": "<Opcode:01:FF>SCAN COMPLETE\nNo active contamination\nfound.<New><Opcode:01:FF>PASSAGE CLEAR\nReset emergency status at\nthe nearest terminal.<Close>"
+      "text": "<Opcode:01:FF>SCAN COMPLETE\nNo active contamination\nfound. Seal released.<Close>"
     },
     {
       "id": 4,

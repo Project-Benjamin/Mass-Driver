@@ -5,6 +5,7 @@ from __future__ import annotations
 
 import argparse
 from dataclasses import dataclass
+import json
 from pathlib import Path
 import re
 import struct
@@ -177,6 +178,20 @@ def load_noah_metadata(path: Path | str) -> tuple[dict[int, OpcodeInfo], dict[in
     )
 
 
+def load_native_metadata() -> tuple[dict[int, OpcodeInfo], dict[int, OpcodeInfo]]:
+    """Checked retail operand facts, independent of a local decompiler checkout.
+
+    The committed table records its source identity and native corrections.
+    Handler bytes and computed Gear-model jump tables have separate tests.
+    """
+    source = json.loads((Path(__file__).parents[1] / "data" / "atel_opcodes.json").read_text(encoding="utf-8"))
+    if source.get("format") != "xenogears-retail-atel-metadata-v1":
+        raise AtelFormatError("Unsupported retail ATEL metadata")
+    return tuple({int(op): OpcodeInfo(int(op), row["name"], row["size"],
+        tuple(OpcodeArgument(*arg) for arg in row["arguments"]), row["breaks_flow"], extended)
+        for op, row in source[name].items()} for name, extended in (("basic", False), ("extended", True)))
+
+
 def _dynamic_size(bytecode: bytes, pc: int, opcode: int) -> tuple[int, str] | None:
     if opcode == 0x02:
         return 8, "JUMP_IF"
@@ -192,7 +207,7 @@ def _dynamic_size(bytecode: bytes, pc: int, opcode: int) -> tuple[int, str] | No
         if pc + 2 > len(bytecode):
             raise AtelFormatError("Truncated dynamic opcode 0x57")
         mode = bytecode[pc + 1] & 3
-        if mode in (0, 1):
+        if mode in (0, 1, 2):
             return 11, "OP_57_MOVE"
         if mode == 3:
             return 2, "OP_57_MODE3"
@@ -202,6 +217,8 @@ def _dynamic_size(bytecode: bytes, pc: int, opcode: int) -> tuple[int, str] | No
 def _dynamic_extended_size(
     bytecode: bytes, pc: int, extended_opcode: int
 ) -> tuple[int, str] | None:
+    if extended_opcode not in (0x27, 0x5C, 0x77, 0xDD):
+        return None
     if pc + 3 > len(bytecode):
         raise AtelFormatError(f"Truncated dynamic extended opcode at 0x{pc:04X}")
     mode = bytecode[pc + 2]
@@ -220,6 +237,14 @@ def _dynamic_extended_size(
             return 3, "LOAD_TIM_TO_VRAM"
         if mode == 1:
             return 12, "LOAD_TIM_TO_VRAM"
+    if extended_opcode == 0xDD:
+        # Retail800871B0: modes0/1 advance6 from the extended opcode;
+        # modes2/3 advance2. Include the preceding FE byte here.
+        if mode in (0, 1):
+            return 7, "NATIVE_FIELD_BUFFER"
+        if mode in (2, 3):
+            return 3, "NATIVE_FIELD_BUFFER"
+        raise AtelFormatError(f"Unknown native FE DD mode {mode:02X} at 0x{pc:04X}")
     return None
 
 
@@ -276,6 +301,34 @@ def decode_instruction(
     )
 
 
+def variable_operands(instruction: Instruction) -> list[tuple[int, int]]:
+    """Return actual ordinary variable operand offsets and byte addresses.
+
+    Signed-control bits identify literals even when a literal resembles a
+    variable. Packed FE0A/FE0B/FB operands are deliberately handled separately:
+    their address is encoded>>4, then odd addresses alias the preceding word.
+    """
+    ins = instruction
+    if ins.opcode == 2:
+        return [(offset, _u16(ins.raw, offset)) for offset, mask in ((1, 0x80), (3, 0x40))
+                if not ins.raw[5] & mask]
+    if ins.info is None:
+        return []
+    prefix = 2 if ins.extended_opcode is not None else 1
+    flags = next((ins.raw[prefix + arg.offset - 1] for arg in ins.info.arguments
+                  if arg.method == "addSignControlByte"), None)
+    result = []
+    for arg in ins.info.arguments:
+        if arg.method not in ("addArgumentVarIndex", "addArgumentU16OrVar", "addArgumentS16OrVar"):
+            continue
+        offset = prefix + arg.offset - 1
+        value = _u16(ins.raw, offset)
+        literal = (flags & (0x80 >> ((arg.offset - 1) // 2))) if flags is not None else value & 0x8000
+        if arg.method == "addArgumentVarIndex" or not literal:
+            result.append((offset, value))
+    return result
+
+
 def scan_raw_transitions(script: AtelScript) -> list[Transition]:
     transitions = []
     data = script.bytecode
@@ -312,6 +365,22 @@ def reachable_instructions(
 
             if instruction.opcode == 0x01:
                 pending.append(_u16(instruction.raw, 1))
+                break
+            if instruction.opcode == 0xA6 and instruction.size == 3:
+                # Native80097410 jumps PC+3+3*selector. Gear-model tables are
+                # consecutive three-byte JUMPs; inspect every arm rather than
+                # only selector0. This is conservative reachability, not an
+                # assertion that every selector is valid in the current party.
+                arm = pc + 3
+                while arm + 3 <= len(script.bytecode) and script.bytecode[arm] == 1:
+                    target = _u16(script.bytecode, arm + 1)
+                    if target >= len(script.bytecode):
+                        errors.append(f"Computed jump target outside script at0x{arm:04X}")
+                    else:
+                        pending.append(arm)
+                    arm += 3
+                if arm == pc + 3:
+                    errors.append(f"Unresolved computed jump table at0x{pc:04X}")
                 break
             if instruction.opcode == 0x02:
                 pending.append(_u16(instruction.raw, 6))

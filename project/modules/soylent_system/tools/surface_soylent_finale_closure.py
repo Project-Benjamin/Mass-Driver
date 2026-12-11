@@ -83,6 +83,8 @@ def prepare_finale_closure(prepared: base.PreparedField) -> base.PreparedField:
 
 
 def closure_metadata(prepared):
+    from modules.soylent_system.tools import surface_soylent_canonical_dialogue as wording
+
     editor = AtelScript(prepared.components[5])
     blocks = parse_dialogue(prepared.components[7]).blocks
     return {
@@ -90,7 +92,7 @@ def closure_metadata(prepared):
         "completion": "Native Sufal victory and complete epilogue before persistent secured flag",
         "survivor_entities": list(AFTERMATH),
         "survivor_action_pcs": [editor.get_script_pointer(entity, 2) for entity in AFTERMATH],
-        "survivor_dialogue_ids": [next(block.block_id for block in blocks if block.text == text) for text in AFTERMATH.values()],
+        "survivor_dialogue_ids": [wording.dialogue_id_for_text(SCENE, blocks, text) for text in AFTERMATH.values()],
         "battle_save_recovery_and_return": "Preserved byte-for-byte",
         "scope": "This Ignas node; survivors remain people in need of care; other Surface systems remain",
     }

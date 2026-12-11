@@ -1,0 +1,187 @@
+{
+  "format": "xenogears-mahanon-campaign-contract-v1",
+  "fields": [
+    {
+      "field": 653,
+      "bundle_id": 1912,
+      "graphics_id": 1913,
+      "bundle": {
+        "size": 95700,
+        "sha256": "be8b573666c1f55d24260b7bdeacad98ac6a3351ef6a733a4a1813bedf131a72"
+      },
+      "graphics": {
+        "size": 260096,
+        "sha256": "a3a01f72f295641293d18f78b7234fdd0edb63afb4f890d3b951549eb16a4d24"
+      },
+      "components": [
+        {
+          "size": 4,
+          "sha256": "df3f619804a92fdb4057192dc43dd748ea778adc52bc498ce80524c014b81119"
+        },
+        {
+          "size": 12080,
+          "sha256": "676c51bc51226460c8d32ab25208a5b4bac719c2921e6c7cd039a8719b0007ee"
+        },
+        {
+          "size": 118964,
+          "sha256": "9d599a683d04e98dd8c0c1cd013d458822a88ddfb6c3091675563fd9df79b3e1"
+        },
+        {
+          "size": 3996,
+          "sha256": "f84a626b32efd650069e635576ba51a420e4dfd2061f8323278737ef1761df5f"
+        },
+        {
+          "size": 9876,
+          "sha256": "96902a4a530809dee1c9fb6eb01ec046205ff6a04ff81e445acac3ab3a4052e2"
+        },
+        {
+          "size": 1064,
+          "sha256": "5a854d34fda36e16279c4ebd7c53c539d51b5c448e7085ca4764dbf8104a65ed"
+        },
+        {
+          "size": 528,
+          "sha256": "54325752ea0b7e2c679501792acf113e86495454e3a238acdaf63eaa7db06e16"
+        },
+        {
+          "size": 736,
+          "sha256": "fdf15f427075afd9c1e1755c6f17d42ba2761b967891e91b774a8a4142e49c59"
+        },
+        {
+          "size": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      ],
+      "entity_count": 5
+    },
+    {
+      "field": 655,
+      "bundle_id": 1916,
+      "graphics_id": 1917,
+      "bundle": {
+        "size": 121300,
+        "sha256": "932582e332efadfb5becc73edc4930f550dc28c581802ab9c2fb79f36cefcc10"
+      },
+      "graphics": {
+        "size": 366592,
+        "sha256": "955767217395b0e0d964d956c96903621535cd130a8633f4cc5519566ac7fe84"
+      },
+      "components": [
+        {
+          "size": 4,
+          "sha256": "df3f619804a92fdb4057192dc43dd748ea778adc52bc498ce80524c014b81119"
+        },
+        {
+          "size": 12364,
+          "sha256": "715f739b9328a2a7eee76b771833f9422f8bbad935d63150e8713dadea1a77c0"
+        },
+        {
+          "size": 108844,
+          "sha256": "7d061dc006ac0174e6fcf8803564d42b00456e0f31c51001827b40d2e1e85204"
+        },
+        {
+          "size": 5840,
+          "sha256": "a9b3832e9a71f0a2989d31591dae8ba897fd54cb059ec36812882323e5a26e08"
+        },
+        {
+          "size": 64068,
+          "sha256": "6d3b9450e0f22acab4fb48cdb560f4d717ee38cc81c0d574f998fc2b59d59290"
+        },
+        {
+          "size": 5232,
+          "sha256": "e666e594d94fdc2cb7e9af3dafc3c1cbdfdb06c39f57597c3c923f596c733c39"
+        },
+        {
+          "size": 528,
+          "sha256": "328d253e584ffcd3b038aef7c242e6458b2a7ef0783b0af3dd0d2c79689170f8"
+        },
+        {
+          "size": 1794,
+          "sha256": "74f6cfb7d74b5b262c3978e55c991f312cf747db5728d3f9b30e711ca7df09c5"
+        },
+        {
+          "size": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      ],
+      "entity_count": 31
+    }
+  ],
+  "protected_resources": [
+    {
+      "resource": 1910,
+      "size": 53420,
+      "sha256": "c5654fd4c851520d055dd6b785bead89c2e2df4b5529245ad917e383e9702f3c"
+    },
+    {
+      "resource": 1914,
+      "size": 97688,
+      "sha256": "e352793fc2872d50b4dc74e2b506d1a7159ddfb300b329cdd9cb16f7c7b69c58"
+    },
+    {
+      "resource": 1918,
+      "size": 99440,
+      "sha256": "b357c6521c7826e8a773784e6bd41714652b36682958d5ade3962b008669621c"
+    },
+    {
+      "resource": 1592,
+      "size": 47100,
+      "sha256": "ecd7f1b4f1782c4ce07f77804e0ebd4f78935b4d1cf1afab1e90c49cbf164eaf"
+    },
+    {
+      "resource": 1840,
+      "size": 71360,
+      "sha256": "8a0d976a4f8b8efb7388affa901bc2da87752b5c70c2c23d7d091e3adc7b4f42"
+    },
+    {
+      "resource": 1920,
+      "size": 83296,
+      "sha256": "08c19244043ba67805c3937602d2de8bb88265c64fae7125ca97b696c3e5d0d4"
+    },
+    {
+      "resource": 1844,
+      "size": 76928,
+      "sha256": "c13bb1ba7caa7918d74cfd27ff64f9ed735426d51656007ac2d98cd7e20fea43"
+    },
+    {
+      "resource": 1152,
+      "size": 113280,
+      "sha256": "240d9f83c962f976ba961fdc25fc3f08b4903e6b58ddf14d41f3f55f93c7e777"
+    },
+    {
+      "resource": 1950,
+      "size": 130864,
+      "sha256": "777a17fd8664fe0e0ab4f2607202ffb9d8462bfccd3137845b850274a8ae2f4a"
+    }
+  ],
+  "state_audit": {
+    "operand": "0x03D6",
+    "method": "Both discs typed operands, all raw aliases classified; native packed(encoded>>4)&~1 including03D7; both initials0000",
+    "fields": {
+      "1": 730,
+      "2": 205
+    },
+    "actual_typed_references": 0,
+    "packed_references": 0,
+    "unclassified_aliases": 0
+  },
+  "native_boundaries": {
+    "deus_battle": {
+      "field": 654,
+      "pc": "0x4F7B",
+      "hex": "710c80fe7f"
+    },
+    "grahf_battle": {
+      "field": 655,
+      "pc": "0x08F1",
+      "hex": "fe840d80048090820080fe7f"
+    },
+    "postcapture": {
+      "field": 656,
+      "pc": "0x01FA",
+      "destination": [
+        493,
+        0
+      ]
+    }
+  }
+}

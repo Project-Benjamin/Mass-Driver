@@ -684,15 +684,15 @@ class ServiceJunctionTerminalTests(unittest.TestCase):
         self.assertEqual(
             (len(dialogue), _sha256(dialogue)),
             (
-                483,
-                "a0eff0db6e7485927a1b973fc86671c496b574e552b3acb7dcdb699d842c3299",
+                384,
+                "859060fb9ee94e131cbbef85e13ed090a9f6a73347f00664c69a8b9d7f033927",
             ),
         )
         self.assertEqual(
             (len(prepared.bundle), _sha256(prepared.bundle)),
             (
-                21_416,
-                "bfed6eb354d18369e3053ac2989870c23707bf0527bbc7c87956e3810c0f652f",
+                21_296,
+                "482f42a1be6452e895566bba29eded73cfb61a965cbda34449c01c6fde9bbbff",
             ),
         )
         duty_log = " ".join(
@@ -701,10 +701,9 @@ class ServiceJunctionTerminalTests(unittest.TestCase):
         for phrase in (
             "PRESSURE-LOCK STATION",
             "ARCHIVED DUTY LOG",
-            "Command line: no response.",
-            "Pressure lock: sealed.",
-            "Release authorization: pending.",
-            "personnel still in the vestibule.",
+            "Lock: sealed.",
+            "Command won't answer.",
+            "still in the vestibule.",
         ):
             self.assertIn(phrase, duty_log)
 

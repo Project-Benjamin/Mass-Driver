@@ -32,7 +32,9 @@ class ProjectRegistryTests(unittest.TestCase):
         (self.root / "project.py").write_text("# fixture entrypoint\n")
         (self.root / "work").mkdir()
         (self.root / "Xenoiso.exe").write_bytes(b"fixture-tool")
-        self.document["tools"] = {"input_root": "work", "xenoiso": "Xenoiso.exe"}
+        self.document["tools"] = {"input_root": "work", "xenoiso": "Xenoiso.exe",
+                                  "duckstation": None, "duckstation_soylent": None,
+                                  "duckstation_campaign": None}
         for source_id, source in self.document["sources"].items():
             filename = f"{source_id}.bin"
             payload = source_id.encode("ascii")
@@ -64,10 +66,35 @@ class ProjectRegistryTests(unittest.TestCase):
         self.assertIn("--rico-disc1", combined["command"])
         source_index = soylent["command"].index("--source-disc") + 1
         self.assertEqual(soylent["command"][source_index], str(self.root / "mass_driver_base.bin"))
+        retail_index = soylent["command"].index("--retail-disc2") + 1
+        self.assertEqual(soylent["command"][retail_index], str(self.root / "retail_disc2.bin"))
+        self.assertEqual(set(soylent["source_ids"]), {"pw_disc1", "mass_driver_base", "retail_disc2"})
+        self.assertNotIn("--retail-disc2", combined["command"])
+        self.assertNotIn("retail_disc2", combined["source_ids"])
         self.assertIn("--prepare-only", rico["command"])
         stage_index = rico["command"].index("--stage-directory") + 1
         self.assertEqual(rico["command"][stage_index], "stage")
         self.assertFalse((self.root / "builds").exists())
+
+    def test_soylent_native_title_requires_fingerprinted_retail_source(self):
+        document = registry.load_registry(self.root)
+        self.assertIn("retail_disc2", document["modules"]["soylent_system"]["source_ids"])
+        sources, warnings = registry.inspect_sources(self.root, document,
+            document["profiles"]["soylent_system"]["source_ids"])
+        self.assertEqual(warnings, [])
+        self.assertEqual(sources["retail_disc2"]["sha256"],
+                         hashlib.sha256(b"retail_disc2").hexdigest())
+        for prepare_only in (True, False):
+            plan = registry.build_plan(self.root, document, "soylent_system", prepare_only=prepare_only)
+            self.assertEqual(plan["command"].count("--retail-disc2"), 1)
+        missing = deepcopy(document)
+        missing["profiles"]["soylent_system"]["source_ids"].remove("retail_disc2")
+        with self.assertRaisesRegex(registry.ProjectError, "omits adapter sources"):
+            registry.validate_registry(self.root, missing)
+        (self.root / "retail_disc2.bin").write_bytes(b"wrong physical disc")
+        with self.assertRaisesRegex(registry.ProjectError, "SHA-256 mismatch"):
+            registry.inspect_sources(self.root, document,
+                document["profiles"]["soylent_system"]["source_ids"])
 
     def test_local_overrides_legacy_and_source_hashes_are_checked(self):
         (self.root / "config.local.json").write_text(json.dumps({"disc2_source": "wrong.bin"}))
@@ -93,7 +120,7 @@ class ProjectRegistryTests(unittest.TestCase):
         plan = registry.build_plan(self.root, document, 'definitive',
                                    patch_options='modules/definitive/content/chosen.json')
         self.assertEqual(plan['modules'], ['definitive'])
-        self.assertEqual(plan['build_dependency_modules'], [])
+        self.assertEqual(plan['build_dependency_modules'], ['mass_driver', 'soylent_system'])
         self.assertEqual(plan['source_ids'], ['retail_disc1', 'retail_disc2'])
         self.assertIsNone(plan['disc_output'])
         command = plan['command']
@@ -103,6 +130,35 @@ class ProjectRegistryTests(unittest.TestCase):
             registry.build_plan(self.root, document, 'rico', patch_options='modules/definitive/content/chosen.json')
         with self.assertRaises(registry.ProjectError):
             registry.build_plan(self.root, document, 'definitive', patch_options='modules/rico/content/manifest.json')
+
+    def test_campaign_preserves_native_two_disc_boot_and_explicit_chapter_provenance(self):
+        document = registry.load_registry(self.root)
+        plan = registry.build_plan(self.root, document, 'campaign', prepare_only=True)
+        self.assertEqual(plan['modules'], ['definitive', 'mass_driver', 'soylent_system'])
+        self.assertEqual(set(plan['source_ids']),
+                         {'retail_disc1', 'retail_disc2', 'pw_disc2', 'pw_disc1', 'mass_driver_base'})
+        self.assertIsNone(plan['disc_output'])
+        command = plan['command']
+        self.assertEqual(command[command.index('--options') + 1],
+                         str(self.root / 'modules/definitive/content/campaign_options.json'))
+        self.assertEqual(command[command.index('--dialogue-root') + 1],
+                         str(self.root / 'modules/mass_driver/content'))
+        self.assertIn('--prepare-only', command)
+        self.assertEqual(command[command.index('--soylent-donor') + 1],
+                         str(self.root / document['sources']['pw_disc1']['path']))
+        self.assertEqual(command[command.index('--soylent-base') + 1],
+                         str(self.root / document['sources']['mass_driver_base']['path']))
+        self.assertEqual(command[command.index('--nisan-donor') + 1],
+                         str(self.root / document['sources']['retail_disc1']['path']))
+        self.assertNotIn('--story-manifest', command)
+        missing = deepcopy(document)
+        missing['profiles']['campaign']['source_ids'].remove('pw_disc2')
+        with self.assertRaisesRegex(registry.ProjectError, 'omits adapter sources'):
+            registry.validate_registry(self.root, missing)
+        missing = deepcopy(document)
+        missing['profiles']['campaign']['modules'].remove('mass_driver')
+        with self.assertRaisesRegex(registry.ProjectError, 'disagrees'):
+            registry.validate_registry(self.root, missing)
 
     def test_registry_rejects_unknown_sources_disabled_modules_and_bad_hashes(self):
         for change, message in (
@@ -235,6 +291,29 @@ class ProjectRegistryTests(unittest.TestCase):
         self.assertEqual(len(replaced), 1)
         self.assertEqual((replaced[0] / "project-build.json").read_bytes(), old_manifest)
 
+    def test_soylent_receipt_records_native_title_disc_and_detects_mid_build_change(self):
+        plan = registry.build_plan(self.root, self.document, "soylent_system", prepare_only=True)
+        with patch.object(registry.subprocess, "run", side_effect=self.fake_completed_builder):
+            registry.execute_build(self.root, self.document, plan)
+        manifest = json.loads((Path(plan["output"]) / "project-build.json").read_text())
+        self.assertEqual(set(manifest["sources"]), {"pw_disc1", "mass_driver_base", "retail_disc2"})
+        self.assertEqual(manifest["sources"]["retail_disc2"]["sha256"],
+                         hashlib.sha256(b"retail_disc2").hexdigest())
+        soylent = manifest["source_snapshot"]["modules"]["soylent_system"]
+        self.assertIn("retail_disc2", soylent["declared_donor_source_ids"])
+        self.assertIn("retail_disc2", soylent["donor_source_ids"])
+        next_plan = registry.build_plan(self.root, self.document, "soylent_system",
+                                        release="changed-title", prepare_only=True)
+        def changing_builder(*args, **kwargs):
+            result = self.fake_completed_builder(*args, **kwargs)
+            (self.root / "retail_disc2.bin").write_bytes(b"changed title disc during build")
+            return result
+        with patch.object(registry.subprocess, "run", side_effect=changing_builder):
+            with self.assertRaisesRegex(registry.ProjectError, "Source disc retail_disc2 changed"):
+                registry.execute_build(self.root, self.document, next_plan)
+        failed = json.loads((Path(next_plan["output"]) / "project-build.json").read_text())
+        self.assertEqual(failed["status"], "failed")
+
     def test_full_build_records_native_tool_and_rejects_changes_during_execution(self):
         executable = self.root / "Xenoiso.exe"
         identity = {"path": str(executable), "size": len(b"fixture-tool"),
@@ -330,6 +409,65 @@ class ProjectRegistryTests(unittest.TestCase):
             spawn.assert_not_called()
             check.assert_called_once_with(self.root, self.document, "rico", None, allow_stale=False)
         self.assertEqual(plan["command"], [str(executable), "-batch", "-fastboot", "--", str(media)])
+
+    def test_profile_emulator_selector_is_declared_and_validated(self):
+        self.assertEqual(self.document["profiles"]["soylent_system"]["emulator_tool"], "duckstation_soylent")
+        self.assertNotIn("emulator_tool", self.document["profiles"]["mass_driver"])
+        for value, message in ((None, "declared tool name"), ("../duckstation", "declared tool name"),
+                               ("unknown_tool", "unknown emulator tool")):
+            document = deepcopy(self.document)
+            document["profiles"]["soylent_system"]["emulator_tool"] = value
+            with self.subTest(value=value), self.assertRaisesRegex(registry.ProjectError, message):
+                registry.validate_registry(self.root, document)
+        document = deepcopy(self.document)
+        document["tools"]["duckstation_soylent"] = ["program.exe", "extra-argument"]
+        with self.assertRaisesRegex(registry.ProjectError, "path string or null"):
+            registry.validate_registry(self.root, document)
+
+    def test_soylent_launch_is_isolated_while_default_launches_are_unchanged(self):
+        default = self.root / "Mass Driver Emulator" / "duckstation.exe"
+        soylent = self.root / "Soylent Emulator" / "duckstation.exe"
+        for path in (default, soylent):
+            path.parent.mkdir()
+            path.write_bytes(b"fixture-runtime")
+            (path.parent / "settings.ini").write_bytes(b"existing settings sentinel")
+            (path.parent / "memcards").mkdir()
+            (path.parent / "memcards" / "card.mcd").write_bytes(b"existing card sentinel")
+            (path.parent / "savestates").mkdir()
+            (path.parent / "savestates" / "resume.sav").write_bytes(b"existing state sentinel")
+        self.document["tools"].update(duckstation=str(default), duckstation_soylent=str(soylent))
+        self.save()
+        document = registry.load_registry(self.root)
+        before = {path.relative_to(self.root): path.read_bytes() for path in self.root.rglob("*") if path.is_file()}
+        for profile, executable, tool in (("soylent_system", soylent, "duckstation_soylent"),
+                                          ("mass_driver", default, "duckstation"), ("rico", default, "duckstation")):
+            media = self.root / f"{profile}.cue"
+            verified = {"profile": profile, "release": "checked", "media": str(media)}
+            with self.subTest(profile=profile), patch("shared.project_releases.play_plan", return_value=verified), \
+                    patch.object(registry.subprocess, "Popen") as spawn, redirect_stdout(io.StringIO()):
+                plan = registry.play_release(self.root, document, profile, check_only=True)
+                spawn.assert_not_called()
+                self.assertEqual(plan["emulator_tool"], tool)
+                self.assertEqual(plan["command"], [str(executable), "-batch", "-fastboot", "--", str(media)])
+        self.assertEqual(before, {path.relative_to(self.root): path.read_bytes()
+                                 for path in self.root.rglob("*") if path.is_file()})
+        with patch("shared.project_releases.play_plan", return_value={"release": "checked", "media": "soylent.cue"}), \
+                patch.object(registry.subprocess, "Popen") as spawn, redirect_stdout(io.StringIO()):
+            registry.play_release(self.root, document, "soylent_system")
+            spawn.assert_called_once_with([str(soylent), "-batch", "-fastboot", "--", "soylent.cue"], cwd=self.root)
+
+    def test_missing_soylent_runtime_never_falls_back_to_mass_driver(self):
+        default = self.root / "duckstation.exe"
+        default.write_bytes(b"fixture-runtime")
+        self.document["tools"]["duckstation"] = str(default)
+        with patch("shared.project_releases.play_plan", return_value={"media": "verified.cue"}), \
+                patch.object(registry.subprocess, "Popen") as spawn:
+            with self.assertRaisesRegex(registry.ProjectError, "tools.duckstation_soylent"):
+                registry.play_release(self.root, self.document, "soylent_system", check_only=True)
+            self.document["tools"]["duckstation_soylent"] = "missing/duckstation.exe"
+            with self.assertRaisesRegex(registry.ProjectError, "Configured DuckStation is missing"):
+                registry.play_release(self.root, self.document, "soylent_system", check_only=True)
+            spawn.assert_not_called()
 
     def test_cli_rejects_stale_default_launch_and_prepared_activation(self):
         with redirect_stderr(io.StringIO()), patch.object(registry.subprocess, "Popen") as spawn:

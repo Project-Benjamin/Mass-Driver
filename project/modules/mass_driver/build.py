@@ -95,12 +95,17 @@ from shared.tools.xgfield import (
     parse_field,
 )
 from modules.mass_driver.tools.xgguardian import (
+    BARRAGE_TURN as GUARDIAN_BARRAGE_TURN,
+    CHARGE_TURN as GUARDIAN_CHARGE_TURN,
     GUARDIAN_HP,
     GUARDIAN_MODEL_CANONICAL_ID,
     GUARDIAN_STATS_CANONICAL_ID,
     GuardianResourceError,
     PEDESTAL_MODEL_CANONICAL_ID,
     PEDESTAL_STATS_CANONICAL_ID,
+    REPAIR_AMOUNT as GUARDIAN_REPAIR_AMOUNT,
+    REPAIR_CHARGES as GUARDIAN_REPAIR_CHARGES,
+    REPAIR_THRESHOLD as GUARDIAN_REPAIR_THRESHOLD,
     build_isolated_guardian_resources,
 )
 from shared.tools.xgscript import AtelScript as ScriptEditor
@@ -686,13 +691,17 @@ CENTRAL_CONTROL_FINALE_DIALOGUE_IDS = (
     11,
 )
 CENTRAL_CONTROL_KEYPAD_REMARK_TEXT = "<Elly>\n\"This one... It doesn't look\nlike the other terminals.\"<Close>"
-CENTRAL_CONTROL_AUTHORED_DIALOGUE_SIZE = 8731
+# V177 dialogue redraft re-pinned this file for live blocks 12 (capsule
+# connected) and 35 (Citan's launch); V178's lore pass changes block 35 again
+# (program check, Citan's pause, Elly's closing narration). Protected blocks
+# 21-34 and 36 keep their separately pinned hash.
+CENTRAL_CONTROL_AUTHORED_DIALOGUE_SIZE = 9140
 CENTRAL_CONTROL_AUTHORED_DIALOGUE_SHA256 = (
-    "9e9814b54d42540e45d508b84c4fd39947845294267ca3c7765259068fd14ae2"
+    "41a5ef02f85e5cac50f905579bcefe0a5cd623abf2584754106fecfe427c8f37"
 )
-CENTRAL_CONTROL_DIALOGUE_SIZE = 4107
+CENTRAL_CONTROL_DIALOGUE_SIZE = 4451
 CENTRAL_CONTROL_DIALOGUE_SHA256 = (
-    "2c28e8663703d7a4d696e9bac893621ab074bddf996a69c5a67cdcdbfe2fabf3"
+    "bd9a943c34931118d1c75ae6c3af8cc7cf2cd65316446b7bbcdf35e2793fcc56"
 )
 CENTRAL_CONTROL_SCRIPT_SIZE = 3593
 CENTRAL_CONTROL_SCRIPT_SHA256 = (
@@ -731,9 +740,12 @@ CENTRAL_CONTROL_FINALE_ACTION_SHA256 = (
 )
 # Deterministic field-728 finale bundle with native component-04 sprite entries
 # and field 361's compact standing keypad at the captured east-wall marker.
-CENTRAL_CONTROL_BUNDLE_SIZE = 126004
+# V177 and V178 re-pins: only the dialogue component changed (see
+# work/mass-driver-dialogue-20261207/component-audit.json and the V178 stage
+# comparison in modules/mass_driver/docs/finishing-status.md).
+CENTRAL_CONTROL_BUNDLE_SIZE = 126392
 CENTRAL_CONTROL_BUNDLE_SHA256 = (
-    "588a6c55249532794abaf4f1e5dd0f3aaf7212cfa5c3027c2d19c177806a7b85"
+    "8538748cf8fa8e119aead66390801fb5730321fbe805857c3c90ae28bd0a6e29"
 )
 KRELIAN_PRIVATE_LAB_HEADER_SHA256 = (
     "40fdd50a8b2f2b74153832a159442ff7841f30bfca0e39165ee3180f0db4139e"
@@ -1900,6 +1912,13 @@ TITLE_MENU_SHARED_PATCHED_SIZE = 65528
 # The standalone profile keeps the original three native title actions. Legacy
 # label/overlay defaults above remain available to the checked Soylent callers.
 NATIVE_TITLE_MENU_LABELS = ("New Game", "Continue", "Sound")
+# December 8, 2026: the user chose the three-destination title (as in
+# V169-V173) for the standalone profile while content is being tested:
+# Mass-Driver is selectable, the other two destinations are shown disabled,
+# and Continue is intentionally absent.  True restores V174-V180's native
+# New Game / Continue / Sound title.
+STANDALONE_NATIVE_TITLE = False
+TITLE_MENU_ENABLED_LABELS = ("Mass-Driver",)
 NATIVE_TITLE_MENU_SHARED_SIZE = 65564
 NATIVE_TITLE_MENU_SHARED_SHA256 = (
     "eaffb76f83f29365b2c5c7946cafb1148bd702e02d6a04a026988372f0b6a604"
@@ -4427,6 +4446,31 @@ DEBUG_ROOM_TARGETS = frozenset(range(720, 730))
 ETHOS_DUMMY_TARGETS: frozenset[int] = frozenset({360, 361, 362, 363, 364})
 SIDE_ROOM_DUMMY_TARGETS: frozenset[int] = frozenset(range(365, 372))
 ZEBOIM_DUMMY_TARGETS: frozenset[int] = frozenset({372, 375, 387})
+
+# V178 reconnects the retail stairwell contamination scan (Deep Sea Girl,
+# stairwell 1356) on the upper door, entity 13 script 2, of both source-375
+# connectors. The retail entry stays at 0x00F1. Three size-preserving patches
+# make the scan stateless: it skips the retail game-progress test, skips the
+# retail "reset at a terminal" lock (dialogue 0), and turns a completed scan
+# into the existing hardened door-open branch at 0x0107 instead of writing
+# retail story word 0x014E. Cancelling shows dialogue 4 and returns control.
+# No persistent state is allocated, so the scan runs on each upward passage.
+STAIRWELL_SAFETY_SCAN_EDITS: tuple[ByteEdit, ...] = (
+    # IF_GAMEPROGRESS_EQUAL 0x80A5 else 0x016C -> JUMP 0x011E (START_CINEMATIC).
+    ByteEdit(0x00F1, bytes.fromhex("86 A5 80 6C 01"), bytes.fromhex("01 1E 01 00 00")),
+    # JUMP_IF 0x014E bit 0x10 (retail terminal lock) -> JUMP 0x0132 (scan).
+    ByteEdit(
+        0x0120,
+        bytes.fromhex("02 4E 01 10 00 46 32 01"),
+        bytes.fromhex("01 32 01 00 00 00 00 00"),
+    ),
+    # SET_VARBIT_TRUE 0x014E; JUMP 0x0164 -> ENABLE_PLAYER_CONTROLS; JUMP 0x0107.
+    ByteEdit(
+        0x014B,
+        bytes.fromhex("3A 4E 01 04 00 40 01 64 01"),
+        bytes.fromhex("FE 53 01 07 01 00 00 00 00"),
+    ),
+)
 POST_GATE_DUMMY_TARGETS: frozenset[int] = frozenset(
     (*range(376, 380), *range(382, 388))
 )
@@ -5931,7 +5975,7 @@ _CLONE_SPECS: tuple[CloneSpec, ...] = (
             TransitionEdit(0x0116, 376, 0, 726, 8),
             TransitionEdit(0x017B, 376, 0, 726, 8),
         ),
-        pointer_edits=(PointerEdit(13, 2, 0x00F1, 0x0107),),
+        byte_edits=STAIRWELL_SAFETY_SCAN_EDITS,
         encounter_initializer_pc=0x0017,
     ),
     CloneSpec(
@@ -5955,7 +5999,7 @@ _CLONE_SPECS: tuple[CloneSpec, ...] = (
             TransitionEdit(0x0116, 376, 0, 726, 2),
             TransitionEdit(0x017B, 376, 0, 726, 2),
         ),
-        pointer_edits=(PointerEdit(13, 2, 0x00F1, 0x0107),),
+        byte_edits=STAIRWELL_SAFETY_SCAN_EDITS,
         encounter_initializer_pc=0x0017,
     ),
     CloneSpec(
@@ -26174,26 +26218,48 @@ def _patch_menu_shop_catalogs(
     return patched
 
 
-def _prepare_menu_shop_catalogs(input_root: Path) -> PreparedReplacement:
+def _prepare_menu_shop_catalogs(
+    input_root: Path,
+    *,
+    native_title: bool = True,
+) -> PreparedReplacement:
     source = (input_root / "shop_menu_data" / "2593.bin").resolve()
     if not source.is_file():
         raise DungeonBuildError(
             f"Retail menu shop-catalog resource is missing: {source}; extract "
             f"Disc 2 canonical file {MENU_SHOP_CATALOG_CANONICAL_ID}"
         )
-    patched = _patch_menu_shop_catalogs(source.read_bytes(), native_title=True)
+    patched = _patch_menu_shop_catalogs(
+        source.read_bytes(), native_title=native_title
+    )
+    title_notes = (
+        (
+            "Standalone native-title mode preserves the original New Game, "
+            "Continue and Sound font records and image streams exactly.",
+            "New Game starts Mass Driver; Continue uses the native memory-card "
+            "loader and saved-field return without entering the bootstrap.",
+        )
+        if native_title
+        else (
+            "The title menu displays Mass-Driver, Surface Soylent System, and "
+            "Mahanon in three checked one-polygon rows.",
+            "Only Mass-Driver uses the active palette; both future "
+            "destinations use the checked disabled palette.",
+        )
+    )
     return PreparedReplacement(
-        "Native New Game/Continue/Sound title and Repair Bot shop catalogs",
+        (
+            "Native New Game/Continue/Sound title and Repair Bot shop catalogs"
+            if native_title
+            else "Custom title labels and Repair Bot shop catalogs"
+        ),
         None,
         source.parent,
         MENU_SHOP_CATALOG_CANONICAL_ID,
         patched,
         (),
         notes=(
-            "Standalone native-title mode preserves the original New Game, "
-            "Continue and Sound font records and image streams exactly.",
-            "New Game starts Mass Driver; Continue uses the native memory-card "
-            "loader and saved-field return without entering the bootstrap.",
+            *title_notes,
             f"Unused normal shop ID {ITEM_SHOP_ID} now contains "
             f"{len(ITEM_SHOP_EXPANDED_IDS)} entries.",
             f"Unused Gear shop ID {GEAR_SHOP_ID} now contains "
@@ -26291,14 +26357,43 @@ def _patch_title_menu_overlay(
     return result
 
 
-def _prepare_title_menu_overlay(input_root: Path) -> PreparedReplacement:
+def _prepare_title_menu_overlay(
+    input_root: Path,
+    *,
+    native_title: bool = True,
+) -> PreparedReplacement:
     source = (input_root / "shop_menu_data" / "2599.bin").resolve()
     if not source.is_file():
         raise DungeonBuildError(
             f"Title-menu overlay is missing: {source}; extract Disc 2 canonical "
             f"file {TITLE_MENU_OVERLAY_CANONICAL_ID}"
         )
-    patched = _patch_title_menu_overlay(source.read_bytes(), native_title=True)
+    patched = _patch_title_menu_overlay(
+        source.read_bytes(), native_title=native_title
+    )
+    if not native_title:
+        return PreparedReplacement(
+            "Title menu: Mass-Driver-only selection",
+            None,
+            source.parent,
+            TITLE_MENU_OVERLAY_CANONICAL_ID,
+            patched,
+            (),
+            notes=(
+                "The initial cursor is fixed to internal row 2, the visual top row.",
+                "Up and Down play native unavailable-choice sound effect 4 and "
+                "return without moving, so Surface Soylent System and Mahanon "
+                "cannot receive focus or dispatch.",
+                "The title-only direction gate replaces competing cursor sound "
+                "effect 1 in the same native dispatch, so each blocked attempt "
+                "emits one clear cue; other menu movement sounds remain native.",
+                "Confirm plays native sound effect 2 exactly once and retains "
+                "retail case 9/loadInitialGameState; Continue and Sound remain "
+                "structurally unreachable.",
+                "The New Game disc gate expects Disc 2, matching this package, "
+                "so Mass-Driver does not request Disc 1 before loading.",
+            ),
+        )
     return PreparedReplacement(
         "Title menu: native New Game, Continue and Sound",
         None,
@@ -32121,8 +32216,13 @@ def _prepare_normal_combat_resources(
                 ),
                 (
                     f"Guardian current and maximum Gear HP are both "
-                    f"{GUARDIAN_HP}; native Pedestal AI and offense remain "
-                    "unchanged."
+                    f"{GUARDIAN_HP}. Its battle script keeps the retail "
+                    "Pedestal attacks and adds self-repair (up to "
+                    f"{GUARDIAN_REPAIR_CHARGES} x {GUARDIAN_REPAIR_AMOUNT} HP "
+                    f"after a round of {GUARDIAN_REPAIR_THRESHOLD} damage or "
+                    f"less) and a rail countdown (idle on turn "
+                    f"{GUARDIAN_CHARGE_TURN}, four-attack barrage on turn "
+                    f"{GUARDIAN_BARRAGE_TURN}, repeating)."
                 )
                 if canonical_id == GUARDIAN_STATS_CANONICAL_ID
                 else (
@@ -33803,9 +33903,13 @@ def prepare_all(
         _prepare_worldmap(source),
         _prepare_title_menu_field(source),
         _prepare_title_menu_graphics(source),
-        _prepare_title_menu_overlay(source),
+        _prepare_title_menu_overlay(
+            source, native_title=STANDALONE_NATIVE_TITLE
+        ),
         _prepare_initial_gamestate(source),
-        _prepare_menu_shop_catalogs(source),
+        _prepare_menu_shop_catalogs(
+            source, native_title=STANDALONE_NATIVE_TITLE
+        ),
         _prepare_facility_video_item_name(source),
         _prepare_facility_video_item_description(source),
     ]
@@ -34079,23 +34183,51 @@ def materialize(
             "title_menu_shared_canonical_id": MENU_SHOP_CATALOG_CANONICAL_ID,
             "title_menu_overlay_canonical_id": TITLE_MENU_OVERLAY_CANONICAL_ID,
             "title_menu_disc_index": 1,
-            "title_menu_mode": "native_new_game_continue_sound",
-            "title_menu_labels": list(NATIVE_TITLE_MENU_LABELS),
-            "enabled_title_menu_rows": list(NATIVE_TITLE_MENU_LABELS),
-            "disabled_title_menu_rows": [],
-            "new_game_bootstrap_only": True,
-            "continue_uses_saved_gamestate_and_field": True,
-            "title_menu_sounds": {
-                "confirm": {
-                    "native_sound_id": TITLE_MENU_CONFIRM_SOUND_ID,
-                    "native_dispatch_count": 1,
-                },
-                "navigation": {
-                    "native_sound_id": TITLE_MENU_MOVE_SOUND_ID,
-                    "focus_changes": True,
-                    "retail_dispatch_preserved": True,
-                },
-            },
+            **(
+                {
+                    "title_menu_mode": "native_new_game_continue_sound",
+                    "title_menu_labels": list(NATIVE_TITLE_MENU_LABELS),
+                    "enabled_title_menu_rows": list(NATIVE_TITLE_MENU_LABELS),
+                    "disabled_title_menu_rows": [],
+                    "new_game_bootstrap_only": True,
+                    "continue_uses_saved_gamestate_and_field": True,
+                    "title_menu_sounds": {
+                        "confirm": {
+                            "native_sound_id": TITLE_MENU_CONFIRM_SOUND_ID,
+                            "native_dispatch_count": 1,
+                        },
+                        "navigation": {
+                            "native_sound_id": TITLE_MENU_MOVE_SOUND_ID,
+                            "focus_changes": True,
+                            "retail_dispatch_preserved": True,
+                        },
+                    },
+                }
+                if STANDALONE_NATIVE_TITLE
+                else {
+                    "title_menu_mode": "destination_labels_mass_driver_only",
+                    "title_menu_labels": list(TITLE_MENU_LABELS),
+                    "enabled_title_menu_rows": list(TITLE_MENU_ENABLED_LABELS),
+                    "disabled_title_menu_rows": [
+                        label
+                        for label in TITLE_MENU_LABELS
+                        if label not in TITLE_MENU_ENABLED_LABELS
+                    ],
+                    "continue_available": False,
+                    "title_menu_sounds": {
+                        "confirm": {
+                            "native_sound_id": TITLE_MENU_CONFIRM_SOUND_ID,
+                            "native_dispatch_count": 1,
+                        },
+                        "disabled_navigation": {
+                            "native_sound_id": TITLE_MENU_DISABLED_SOUND_ID,
+                            "focus_changes": False,
+                            "competing_move_sound_id": TITLE_MENU_MOVE_SOUND_ID,
+                            "competing_move_sound_suppressed": True,
+                        },
+                    },
+                }
+            ),
             "title_branding": {
                 "removed_raster": "Perfect Works 0.10.2",
                 "framebuffer_rectangle": list(TITLE_MENU_BRANDING_RECT),
@@ -34130,6 +34262,22 @@ def materialize(
                 "model_canonical_id": GUARDIAN_MODEL_CANONICAL_ID,
                 "current_and_maximum_hp": GUARDIAN_HP,
                 "base_ai_and_model": "retail mechanical Pedestal",
+                "battle_mechanics": {
+                    "self_repair": {
+                        "threshold_damage_per_round": GUARDIAN_REPAIR_THRESHOLD,
+                        "repair_hp": GUARDIAN_REPAIR_AMOUNT,
+                        "charges": GUARDIAN_REPAIR_CHARGES,
+                    },
+                    "rail_countdown": {
+                        "idle_warning_turn": GUARDIAN_CHARGE_TURN,
+                        "barrage_turn": GUARDIAN_BARRAGE_TURN,
+                        "barrage_attacks": 4,
+                    },
+                    "verified": (
+                        "retail AI interpreter under emulation only; "
+                        "not yet played in an emulator"
+                    ),
+                },
                 "retail_pedestal_resources_unchanged": True,
             },
             "player_gamestate_balance": (

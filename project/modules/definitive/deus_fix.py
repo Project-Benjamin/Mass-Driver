@@ -58,13 +58,14 @@ def _decode(source: bytes) -> bytes:
 
 
 def patch_decoded_battle(decoded: bytes) -> bytes:
-    """Allow only retail plus the two separately audited mechanics words."""
+    """Allow only retail plus the separately audited mechanics spans."""
     normalized = bytearray(decoded)
     for fix in mechanics.BATTLE_FIXES:
-        word = decoded[fix.offset:fix.offset + 4]
-        if word not in (fix.before, fix.after):
+        end = fix.offset + len(fix.before)
+        span = decoded[fix.offset:end]
+        if span not in (fix.before, fix.after):
             raise DeusPatchError(f"Unsupported battle modification at {fix.id}")
-        normalized[fix.offset:fix.offset + 4] = fix.before
+        normalized[fix.offset:end] = fix.before
     if len(decoded) != mechanics.BATTLE_DECODED_SIZE or _sha(normalized) != mechanics.BATTLE_DECODED_SHA256:
         raise DeusPatchError("Retail battle plus only the known mechanics fixes is required")
     if decoded[SCRATCH_OFFSET - 8:SCRATCH_OFFSET + 4] != bytes.fromhex("0800e0030000000000000000"):

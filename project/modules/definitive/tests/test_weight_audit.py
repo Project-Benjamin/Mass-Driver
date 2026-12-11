@@ -86,6 +86,16 @@ class NativeWeightTests(unittest.TestCase):
         self.assertEqual(before["rows"][2]["mutable_after"], 200)
         self.assertEqual(after["rows"][2]["mutable_after"], 229)
 
+    def test_full_weight_audit_cannot_pass_with_the_reproduced_gain_bug(self):
+        self.require_cpu()
+        before = audit.audit_weight(self.reader.read)
+        changes, _ = fix.build_weight_replacements(self.reader.read)
+        after = audit.audit_weight(lambda canonical: changes.get(canonical) or self.reader.read(canonical))
+        self.assertFalse(before["tested_blocks_passed"])
+        self.assertTrue(after["tested_blocks_passed"])
+        self.assertFalse(after["whole_weight_system_certified"])
+        self.assertFalse(after["body_weight_combat_fix_installed"])
+
     def test_native_display_and_save_buffer_round_trip(self):
         self.require_cpu()
         result = audit.body_display_cases(self.menu, self.reader.read(2595))

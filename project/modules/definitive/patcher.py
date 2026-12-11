@@ -106,7 +106,8 @@ class Patcher:
         self.flags = {}
         for index, (key, label) in enumerate((
             ("bug_fixes", "Bug fixes"),
-            ("yellow_names", "Yellow names (partial)"),
+            ("green_names", "Green speaker names"),
+            ("weight_fix", "Body weight in combat"),
             ("double_xp", "Double XP"),
         )):
             variable = tk.BooleanVar(value=defaults[key])
@@ -117,7 +118,7 @@ class Patcher:
         self.encounters = tk.StringVar(value=defaults["encounters"])
         encounter = ttk.Checkbutton(options, text="No random encounters", variable=self.encounters,
                                     onvalue="none", offvalue="normal", command=self.selection_changed)
-        encounter.grid(row=1, column=1, sticky="w", pady=self.px(4))
+        encounter.grid(row=2, column=0, columnspan=2, sticky="w", pady=self.px(4))
         self.controls.append(encounter)
 
         self.divider(self.page)

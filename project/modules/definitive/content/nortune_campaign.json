@@ -1,0 +1,223 @@
+{
+  "authorship": "Authored source-conscious reconstruction; not recovered developer content",
+  "disc": 2,
+  "state": {
+    "word": "03CC",
+    "odd_alias": "03CD",
+    "bits": {
+      "0": "Approach entered",
+      "1": "Ship boarded",
+      "2": "Native operation committed; never victory"
+    }
+  },
+  "owned_resources": [
+    834,
+    835,
+    836,
+    837,
+    1842
+  ],
+  "story": {
+    "source": {
+      "resource": 1842,
+      "size": 71412,
+      "sha256": "5f37c668086d6f59339ffeee009e5eb4f56ef0428978130a1831323ef5f3dd44"
+    },
+    "hooks": [
+      {
+        "pc": 1856,
+        "hex": "98c6800880"
+      },
+      {
+        "pc": 3524,
+        "hex": "98c6800880"
+      }
+    ],
+    "allowed_prior_variants": [
+      {
+        "kind": "native",
+        "size": 71412,
+        "sha256": "5f37c668086d6f59339ffeee009e5eb4f56ef0428978130a1831323ef5f3dd44"
+      },
+      {
+        "kind": "nisan",
+        "size": 71528,
+        "sha256": "5d14a1afbd2fffc017ef529e30c380d4c5d9d2d52f78a26716ae420c5bef0855"
+      },
+      {
+        "kind": "merkava",
+        "size": 71292,
+        "sha256": "63dee0be884bcce25af003f686f2313cea6a84aed3a436a5271c6ddd57a9020c"
+      },
+      {
+        "kind": "nisan_merkava",
+        "size": 71456,
+        "sha256": "d974f118a7d298888522500a9a88a933c1521a93b2b87edde5b75dd07202d546"
+      }
+    ],
+    "native_save_checkpoint": {
+      "field": 618,
+      "parameter": 11
+    },
+    "native_handoff": {
+      "field": 198,
+      "parameter": 8,
+      "battle": 8,
+      "return_field": 618,
+      "return_parameter": 0
+    }
+  },
+  "fields": [
+    {
+      "source_field": 195,
+      "target_field": 114,
+      "source_bundle": {
+        "resource": 996,
+        "size": 151372,
+        "sha256": "dd2e009c5b2d415bc4257691ae59f421dc73245052715f791175b16c6fbd851e"
+      },
+      "source_graphics": {
+        "resource": 997,
+        "size": 436224,
+        "sha256": "4eeabd6d7a22cfc4d43b7c1d4f4445cb4674d4a7aee3483e7d4dbcb50bcc5b36"
+      },
+      "target_bundle": {
+        "resource": 834,
+        "size": 24,
+        "sha256": "aafefb97ceb8e4667c719b99c4250b286e03087315b61848d196300140a95a2c"
+      },
+      "target_graphics": {
+        "resource": 835,
+        "size": 24,
+        "sha256": "aafefb97ceb8e4667c719b99c4250b286e03087315b61848d196300140a95a2c"
+      },
+      "source_disc": 1
+    },
+    {
+      "source_field": 290,
+      "target_field": 115,
+      "source_bundle": {
+        "resource": 1186,
+        "size": 114596,
+        "sha256": "ec2a4cc8e8f056b4344c552493b9f2f6de6323558a330ec08ecdb1a9520b7ec2"
+      },
+      "source_graphics": {
+        "resource": 1187,
+        "size": 505856,
+        "sha256": "f93033e55e7b25cf6e14153c1fb5682b11b1daa2e4470d5407ca5b2be94d506a"
+      },
+      "target_bundle": {
+        "resource": 836,
+        "size": 24,
+        "sha256": "aafefb97ceb8e4667c719b99c4250b286e03087315b61848d196300140a95a2c"
+      },
+      "target_graphics": {
+        "resource": 837,
+        "size": 24,
+        "sha256": "aafefb97ceb8e4667c719b99c4250b286e03087315b61848d196300140a95a2c"
+      },
+      "source_disc": 2
+    }
+  ],
+  "protected_original_resources": [
+    {
+      "resource": 996,
+      "size": 24,
+      "sha256": "aafefb97ceb8e4667c719b99c4250b286e03087315b61848d196300140a95a2c"
+    },
+    {
+      "resource": 997,
+      "size": 24,
+      "sha256": "aafefb97ceb8e4667c719b99c4250b286e03087315b61848d196300140a95a2c"
+    },
+    {
+      "resource": 1002,
+      "size": 63360,
+      "sha256": "cc08315d5d0fab091c45dd53adbe9801aa11172057dcb8cf9c5e227cb0d72150"
+    },
+    {
+      "resource": 1003,
+      "size": 475136,
+      "sha256": "64fa16fd97fee5b486cb05ee36f5898b38f45dde77425a1588547a242dd1ea54"
+    },
+    {
+      "resource": 1186,
+      "size": 114596,
+      "sha256": "ec2a4cc8e8f056b4344c552493b9f2f6de6323558a330ec08ecdb1a9520b7ec2"
+    },
+    {
+      "resource": 1187,
+      "size": 505856,
+      "sha256": "f93033e55e7b25cf6e14153c1fb5682b11b1daa2e4470d5407ca5b2be94d506a"
+    }
+  ],
+  "format": "xenogears-nortune-campaign-contract-v2",
+  "native_encounter_initialization": "f700800080",
+  "city_camera": {
+    "source_field": 195,
+    "source_pc": 92,
+    "source_hex": "9d009600",
+    "source_distance": 5632,
+    "screen_geometry_hex": "a0018023800084",
+    "entry_camera_byte": 4,
+    "basis": "Native195 distance/focal retained; r12 eight-angle ordinary-pad matrix qualifies entry camera4 at arrival, full short street and exact bridge return. Camera1 roof occlusion is preserved as failed evidence.",
+    "runtime_status": "Manual native camera4 and route pass on r12; automatic entries on new r13 pending"
+  },
+  "original_character_gear_inventory_records_imported": false,
+  "new_save_cube": false,
+  "donor_disc_sha256": "39c547a9afc6da15d847ef81a2c6cea1a6516bdfa562cf13b0999b04e8598bda",
+  "street_layout": {
+    "source_entry0": [
+      -757,
+      795,
+      0,
+      255,
+      255
+    ],
+    "source_entry1": [
+      -216,
+      -1164,
+      0,
+      255,
+      255
+    ],
+    "arrival": [
+      -25,
+      -1160,
+      0,
+      4,
+      0
+    ],
+    "bridge_return": [
+      -25,
+      -1810,
+      0,
+      4,
+      0
+    ],
+    "guard_bank": 5,
+    "guard_packet": {
+      "size": 1892,
+      "sha256": "77ba12d66f7165fc5c2d5f4862351e8e8190de1d15e8c2770526e31d20687f3f"
+    },
+    "boarding_guard": [
+      -25,
+      -2062
+    ],
+    "boarding_approach": [
+      -25,
+      -1970
+    ],
+    "guide_guard": [
+      -140,
+      -1130
+    ],
+    "guide_approach": [
+      -60,
+      -1130
+    ],
+    "boarding_fade_hex": "b40180261e80",
+    "source_fei_init_pc": 215,
+    "source_fei_init_hex": "160080fe0d008021c08000"
+  }
+}

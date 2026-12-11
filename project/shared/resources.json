@@ -1,6 +1,6 @@
 {
   "format": "xenogears-resource-ledger-v1",
-  "scope": "Current standalone modules and the combined Disc 2 composition",
+  "scope": "Standalone chapters, combined anthology and the original two-disc campaign composition",
   "authority": {
     "purpose": "Index field ownership, shared-resource merge rules, and state reuse before adding another module.",
     "enforcement": "The canonical builders and their identity/compatibility checks enforce these contracts. This ledger does not allocate resources by itself.",
@@ -219,6 +219,144 @@
         "bar": 78,
         "street": 79
       }
+    },
+    {
+    "owner": "definitive",
+    "profile": "campaign",
+    "disc": 2,
+    "fields": [108, 109, 110, 111, 112, 113],
+    "bundle_ids": [822, 824, 826, 828, 830, 832],
+    "graphics_ids": [823, 825, 827, 829, 831, 833],
+    "source_fields": [703, 704, 705, 706, 707, 708],
+    "purpose": "First-Merkava playable infiltration at original618/4 before original709 core; six exact24-byte Disc2 dummy pairs, no new FAT files",
+    "preservation": "Disc1 target maps and original Disc2 final maze702..719 remain unchanged; no worldmap destination uses these Disc2 slots",
+    "evidence": ["modules/definitive/merkava_campaign.py", "modules/definitive/content/merkava_campaign.json", "modules/definitive/tests/test_merkava_campaign.py"]
+    },
+    {
+    "owner": "definitive",
+    "profile": "campaign",
+    "disc": 2,
+    "fields": [114, 115],
+    "bundle_ids": [834, 836],
+    "graphics_ids": [835, 837],
+    "source_fields": [195, 290],
+    "source_discs": {"195": 1, "290": 2},
+    "purpose": "Short human-scale Nortune A Block street approach and explicit escort travel to Yggdrasil bridge before unchanged original198/8 transformation and battle8; four exact24-byte unique-sector Disc2 dummy files",
+    "preservation": "All Disc1 maps including195 and114/115, Disc2 dummy195 and original Disc2 source198/290 remain unchanged; no native Disc2 or worldmap incoming routes use the two targets",
+    "evidence": ["modules/definitive/nortune_campaign.py", "modules/definitive/content/nortune_campaign.json", "modules/definitive/tests/test_nortune_campaign.py"]
+    },
+    {
+    "owner": "definitive",
+    "profile": "campaign",
+    "disc": 2,
+    "fields": [116, 117],
+    "bundle_ids": [838, 840],
+    "graphics_ids": [839, 841],
+    "source_fields": [93, 87],
+    "source_disc": 1,
+    "purpose": "Authored Nisan first-response incident after complete native618 mutation narration/cleanup, before original273/9; four exact24-byte unique-sector Disc2 dummy files",
+    "preservation": "Original Disc1 maps116/117 and donors93/87 remain unchanged; both-disc worldmaps and all205 native Disc2 transition/preload/battle-return graphs have no incoming links to the targets",
+    "evidence": ["modules/definitive/mutation_campaign.py", "modules/definitive/content/mutation_campaign.json", "work/campaign-20261023/mutation-boundary-review/qualified-mutation-allocations.json"]
+    },
+    {
+    "owner": "definitive",
+    "profile": "campaign",
+    "disc": 2,
+    "fields": [118],
+    "bundle_ids": [842],
+    "graphics_ids": [843],
+    "source_fields": [465],
+    "source_disc": 1,
+    "purpose": "Reserved for two authored Shevat historian visits between original Anima clues and unchanged native628/641 preparation; distinct exact24-byte Disc2 dummy pair",
+    "preservation": "Disc1 field118 and donor465 remain unchanged; both-disc field/preload/menu-return and worldmap scans qualify no native Disc2 incoming link. No new FAT entries or worldmap destination.",
+    "evidence": ["work/campaign-20261023/anima-search-design/qualified-anima-allocations.json", "work/campaign-20261023/anima-search-design/native-ownership-crosscheck.json", "work/campaign-20261023/anima-search-design/qualification-review.md"]
+    },
+    {
+    "owner": "definitive",
+    "profile": "campaign",
+    "disc": 2,
+    "fields": [119],
+    "bundle_ids": [844],
+    "graphics_ids": [845],
+    "source_fields": [93],
+    "source_disc": 1,
+    "purpose": "Bounded Elly civilian evacuation on the native Nisan lower road during original617/3, between the two Anima expeditions; exact unique24-byte Disc2 dummy pair",
+    "preservation": "Disc1 target119 and donor93, all worldmap exits and original617 entry0..7/tail/cleanup remain intact. FE65 sound119 is a separate namespace. No new FAT files or worldmap destination.",
+    "evidence": ["work/campaign-20261023/nisan-evacuation-source/candidate-allocation-qualification.json", "work/campaign-20261023/nisan-evacuation-source/qualified-candidate-native-ownership.json", "work/campaign-20261023/nisan-evacuation-source/private-prototype-freeze.json"]
+    },
+    {
+    "owner": "definitive", "profile": "campaign", "disc": 2,
+    "fields": [120], "bundle_ids": [846], "graphics_ids": [847], "source_fields": [437], "source_disc": 1,
+    "purpose": "Elly's playable Shevat dock departure after original617/5 farewell and before unchanged657 flyover/rescue; unique24-byte D2 dummy pair",
+    "preservation": "D1 target120/donor437 and D2/worldmap routes remain intact. No new FAT entry, persistent word or Save alias; only postreturned61709D0 changes.",
+    "evidence": ["modules/definitive/content/golgoda_departure.json", "work/campaign-20261023/golgoda-departure-design/private-prototype-freeze.json", "work/campaign-20261023/golgoda-departure-root-review/candidate-field120-scan.json"]
+    },
+    {
+    "owner": "definitive", "profile": "campaign", "disc": 2,
+    "fields": [121], "bundle_ids": [848], "graphics_ids": [849], "source_fields": [290], "source_disc": 2,
+    "purpose": "Final search report/Merkava departure on Yggdrasil after complete Wiseman/account41 and original phase update; unique24-byte D2 dummy pair",
+    "preservation": "D1 target121/D2 donor290 and worldmaps remain intact. No new FAT entry, persistent word, roster/Gear write or Save alias. Only postreturned6180AD6 changes; return618/4 retains Elements and first-Merkava course.",
+    "evidence": ["modules/definitive/content/merkava_search.json", "work/campaign-20261023/merkava-search-design/candidate-field121-scan.json", "work/campaign-20261023/merkava-search-independent-review/independent-review.json"]
+    },
+    {
+    "owner": "definitive", "profile": "campaign", "disc": 2,
+    "fields": [122], "bundle_ids": [850], "graphics_ids": [851], "source_fields": [686], "source_disc": 2,
+    "purpose": "Citan's optional civilian refuge check after the complete original618/5 or earned618/13 council and before unchanged698 carbonite scene; unique24-byte D2 dummy pair",
+    "preservation": "D1 target122 and D2 donor686 remain intact. Native party loading temporarily selects Citan9 and restores original Fei0 before698, without an awake Fei actor in the refuge. No persistent word, heal, reward or Save alias; original49..80 and cleanup are retained.",
+    "evidence": ["modules/definitive/content/refuge_response.json", "work/campaign-20261023/devastation-response-design/private-prototype-freeze.json", "work/campaign-20261023/devastation-response-design/candidate122-allocation-scan.json"]
+    },
+    {
+      "owner": "definitive",
+      "profile": "campaign",
+      "disc": 2,
+      "fields": [
+        123,
+        124
+      ],
+      "bundle_ids": [
+        852,
+        854
+      ],
+      "graphics_ids": [
+        853,
+        855
+      ],
+      "source_fields": [
+        384,
+        377
+      ],
+      "source_disc": 2,
+      "purpose": "Authored late Mass Driver rocket recovery after complete669 genesis scene and before original294 coalition briefing; four distinct24-byte Disc2 dummy resources",
+      "preservation": "All33 existing Mass Driver fields, protected728, original294 briefing and composed618/7 movies/upgrades remain exact. No new FAT entry, worldmap destination, reward, heal or Save alias.",
+      "evidence": [
+        "modules/definitive/content/assault_preparation.json",
+        "work/campaign-20261023/assault-preparation-design/classified-candidate-fields-state-768-r19.json",
+        "work/campaign-20261023/assault-independent-review/independent-review.json"
+      ]
+    },
+    {
+      "owner": "definitive",
+      "profile": "campaign",
+      "disc": 2,
+      "fields": [
+        126
+      ],
+      "bundle_ids": [
+        858
+      ],
+      "graphics_ids": [
+        859
+      ],
+      "source_fields": [
+        290
+      ],
+      "source_disc": 2,
+      "purpose": "Authored Seraph screen after original618/7 mobilization/account83 and before its unchanged assault movies.",
+      "preservation": "No new global word/FAT entry; retain original294/669, all unowned resources, native Gear records/AI/rewards and protected Miang728. Native upgrade timing composes only after the existing assault owner.",
+      "evidence": [
+        "modules/definitive/content/assault_screening.json",
+        "work/campaign-20261023/remaining-assault-agency-v2/candidate126127-fullscan-corrected.json"
+      ]
     }
   ],
   "field_resource_addressing": {
@@ -616,6 +754,17 @@
       "new_fields": [],
       "new_global_records": [],
       "new_state_words": [],
+      "optional_body_weight": {
+        "owner": "definitive",
+        "canonical_resource": 38,
+        "hooks_decoded": ["0x275D8", "0x29134"],
+        "compacted_initializer_decoded": ["0x2B750", "0x2B97C"],
+        "helper_and_baselines_decoded": ["0x2B878", "0x2B97C"],
+        "allocation": "Remove only audited redundant initializer instructions; preserve initializer semantics and every following address",
+        "state": "Read existing per-character saved weight; no new persistent or transient state",
+        "policy": "Authored per-character-neutral Attack/readiness rule, independently selected by weight_fix; do not change legacy chapter weight helper outputs",
+        "evidence": "modules/definitive/body_weight.py"
+      },
       "transient_overlay_bytes": [
         {
           "owner": "definitive",
@@ -629,8 +778,249 @@
           "evidence": "docs/definitive/deus-fix-verification.md"
         }
       ],
+      "optional_battle_speaker_names": {"canonical_resource": 3088, "purpose": "Green existing speaker rows in native battle-event dialogue", "preservation": "All48 event scripts, ordinary text, controls and seven empty placeholders; no overlay38 change", "evidence": "modules/definitive/battle_dialogue.py"},
       "policy": "Standalone original retail campaign. Existing resource edits are option-selected and recorded in definitive-build-manifest.json. Never merge these replacements into chapter profiles or alter their donors.",
       "module_manifest": "modules/definitive/module.json"
+    },
+    "campaign": {
+      "sources": ["retail_disc1", "retail_disc2", "pw_disc2", "pw_disc1", "mass_driver_base"],
+      "modules": ["definitive", "mass_driver", "soylent_system"],
+      "composition_model": "Original two-disc campaign with in-story Mass Driver and Soylent missions; no anthology selector or standalone New Game state",
+      "field_owner": "mass_driver",
+      "fields": [360, 361, 362, 363, 364, 366, 367, 368, 369, 370, 371, 372, 375, 376, 377, 378, 379, 382, 383, 384, 385, 386, 387, 720, 721, 722, 723, 724, 725, 726, 727, 728, 729],
+      "retail_story_hook": {"field": 617, "canonical_id": 1840, "context": "Native Mass Driver prelaunch branch; retained original postlaunch branch resumes after Gear recovery"},
+      "empty_resource_allocations": {"canonical_range": [2553, 2561], "purpose": "Relocated nine optional Mass Driver TIM resources; retain original retail TIMs2468..2476", "guard": "Exact empty retail FAT slots only; independent primary/EXE mirror/sector verification"},
+      "shared_records": [
+        {"canonical_id": 29, "purpose": "Only the previously unused Video Disk item name"},
+        {"canonical_id": 2593, "purpose": "Only audited unused Mass Driver shop records"},
+        {"canonical_id": 2594, "purpose": "Only the Video Disk description; compose all original-campaign tooltip repairs"},
+        {"canonical_ids": [2650, 2651], "purpose": "Guardian enemy set16 and its graphics, unreferenced by original Disc2 formations"}
+      ],
+      "persistent_state": [
+        {"operand": "0x03E8", "purpose": "Mission/recovery/completed phase"},
+        {"operand": "0x03EA", "purpose": "Isolated chapter mirror of original0x014C"},
+        {"operand": "0x03EC", "purpose": "Isolated chapter mirror of original0x0162"},
+        {"operand": "0x03EE", "purpose": "Isolated chapter mirror of original0x0164"},
+        {"range": ["0x03F0", "0x03FE"], "stride": 2, "purpose": "Existing Mass Driver mission and optional-game state"}
+      ],
+      "state_policy": "Reserve only within campaign profile. Keep original0x014C/0x0162/0x0164 untouched. Initialize mission state once, preserve it on native Save/Continue, and do not compose standalone Soylent/Rico reset policies into this profile.",
+      "soylent": {
+        "owner": "soylent_system",
+        "fields": [549, 550, 565, 567, 588, 589, 590, 591, 592, 593, 594, 620, 621, 622, 623, 624, 625, 626],
+        "donor_graphics_fields": [549, 550, 565, 567, 588, 589, 590, 591, 592, 593, 594],
+        "retail_story_hook": {"field": 673, "canonical_id": 1952, "pc": "0x0237", "context": "Original facility transition after the private Krelian/Gazel scene"},
+        "retail_return": {"field": 618, "parameter": 1, "game_progress": "0x0107", "context": "Original treatment/Sophia aftermath, native healing and party cleanup"},
+        "persistent_state": [
+          {"operand": "0x03DA", "purpose": "Campaign Soylent phase"},
+          {"operand": "0x03DC", "purpose": "Isolated chapter mirror of0x03FA"},
+          {"operand": "0x03DE", "purpose": "Isolated chapter mirror of0x03EE"},
+          {"operand": "0x03E0", "purpose": "Isolated chapter mirror of0x021A"},
+          {"operand": "0x03E2", "purpose": "Isolated chapter mirror of0x021C"},
+          {"operand": "0x03E4", "purpose": "Isolated chapter mirror of0x021E"},
+          {"operand": "0x03E6", "purpose": "Isolated chapter mirror of0x0222"}
+        ],
+        "party_policy": "Keep native Fei0/Elly1/Sword Citan9 records and abilities; native existing entry/aftermath establish the roster. Never copy captured standalone character, Gear or inventory records.",
+        "resource_policy": "All22 annex files replace exact unique-sector retail dummy files. Seven native facility graphics and all four normal clinic battle/arena resources remain byte-retail. Canonical normalized V166 donor contract stays pinned.",
+        "state_policy": "Do not reset or write Mass Driver0x03E8..0x03FE or original chapter story words. Private state initializes once; native saves persist it.",
+        "evidence": ["modules/definitive/soylent_campaign.py", "work/campaign-soylent-research-20261023/integration-design.md"],
+        "runtime_status": "Development adapter; native campaign acceptance remains separate"
+      },
+      "nisan": {
+        "owner": "definitive",
+        "fields": [95, 97, 98, 99, 100],
+        "canonical_resources": [796, 797, 800, 801, 802, 803, 804, 805, 806, 807, 1842],
+        "source": "Checked clean USA retail Disc1 cathedral maps; original field385 Cube actor/palette/sheet bank1",
+        "retail_story_hook": {"field": 618, "canonical_id": 1842, "recap_call_pc": "0x077C", "entry_hook_pc": "0x07AC", "context": "Replace the treatment retrospective with playable care after native healing, cleanup and Fei0/Sword Citan9/Elly1 setup"},
+        "retail_return": {"field": 273, "parameter": 10, "context": "Preserve private Gazel scene and its original return to618/2"},
+        "persistent_state": [{"operand": "0x03D8", "bits": {"0": "Hub entered", "1": "Care worker heard", "2": "Patient aided", "3": "Departed for original private scene"}}],
+        "state_policy": "Reserve only within campaign. No original0128/012C/0102 writes or new floor-state mirror; native entry records and both original stairs own the physical layers. MD03E8..FE and Soylent03DA..E6 remain untouched. Correct packed aliases and both initial states audited.",
+        "party_policy": "Preserve live0/9/1 records and original618 heals/Gears; temporarily restrict selectable frames to the mission cast, restore native all-frame/unlocked outcome before273/10 without changing availability or roster",
+        "resource_policy": "Ten exact24-byte Disc2 dummy files only; no FAT allocation. Geometry, other native fields/global assets and original stored dialogue remain. Retired95 Margie bank1 becomes same-slot nativeCube1; all other banks and VRAM mappings remain unchanged.",
+        "evidence": ["modules/definitive/nisan_campaign.py", "modules/definitive/content/nisan_campaign.json", "modules/definitive/docs/nisan-campaign.md"],
+        "runtime_status": "Source and focused tests only; exact-media native playthrough pending"
+      },
+      "mahanon": {
+        "owner": "definitive",
+        "fields": [653, 655],
+        "canonical_resources": [1912, 1916],
+        "source": "Only the two checked native USA Disc2 wreck/Razael bundles; no donor or graphics transplant",
+        "native_boss_boundaries": {"deus": {"field": 654, "battle": 12}, "grahf": {"field": 655, "battle": 13, "return": [656, 0]}},
+        "persistent_state": [{"operand": "0x03D6", "bits": {"0": "Wreck assessed", "1": "Native Razael entry heals and Citan withdrawal performed", "2": "Systems record read", "3": "Original interruption and capture committed"}}],
+        "state_policy": "Both-disc typed/raw/packed references including odd03D7 alias and both initial states audited independently. Keep all Nisan03D8, Soylent03DA..E6 and MD03E8..FE words unchanged; no player-record or inventory reset.",
+        "party_policy": "Live exploration slots; preserve original prep/member-selection menu and immediate Gear-mode654 handoff. Razael retains native entry heals and SwordCitan9 withdrawal once, then original PC/operator restaging before the unchanged interruption.",
+        "resource_policy": "Geometry, all graphics/actor/sprite banks, stored original dialogue and all original bosses/private scenes preserved. No additional battle floor or random encounter in Razael; no FAT allocation or standalone initialization.",
+        "evidence": ["modules/definitive/mahanon_campaign.py", "modules/definitive/content/mahanon_campaign.json", "modules/definitive/docs/mahanon-campaign.md"],
+        "runtime_status": "Bounded r5 native story/boss/records/downstream route and r6 first/cold/member entrance framing passed; future candidate acceptance remains separate"
+      },
+      "merkava": {
+        "owner": "definitive",
+        "disc": 2,
+        "fields": [108, 109, 110, 111, 112, 113],
+        "canonical_resources": [822, 823, 824, 825, 826, 827, 828, 829, 830, 831, 832, 833, 1842],
+        "source": "Only checked clean retail Disc2 native703..708 bundles/graphics; no standalone or donor overlays",
+        "retail_story_hook": {"field": 618, "parameter": 4, "entry_hook_pc": "0x0A75", "recap_call_pc": "0x1EDB", "context": "Retain complete41 and actualElements42..47; replace retrospective48 with brief regeneration fact, then playable course"},
+        "retail_return": {"field": 709, "parameter": 0, "context": "Original core/Cube and Ramsus, Miang, private revelations and first-Merkava retreat remain native"},
+        "persistent_state": [
+          {"operand": "0x03D0", "purpose": "Isolated early-visit mirror of original0x00E6; first-story0068 deploys native bridge groupsB0/B2/B3"},
+          {"operand": "0x03D2", "purpose": "Isolated early-visit mirror of original0x00E8"},
+          {"operand": "0x03D4", "bits": {"0": "Infiltration begun", "1": "Native entrance landing completed", "2": "Original core reached"}}
+        ],
+        "state_policy": "Both-disc typed/raw/packed audits include odd aliases03D1/3/5 and native CPU packing proof. Initialize privateD0=0068/D2=0 once; preserve both on resume; leave originalE6/E8, MahanonD6, NisanD8, SoylentDA..E6 and MD03E8..FE untouched.",
+        "party_policy": "Live native campaign Gear roster and all52 model dispatch arms; Save-disabled entrance menu, native member return0 and existing CubeSave2, no stats, equipment, inventory or availability import",
+        "resource_policy": "Keep original final maze, rewards, all combat/AI and private scenes; clone native laser damage, lifts, geometry and encounters. Retire cloned unique treasure entities95/96 and whole703 item0062/GP015E branch.",
+        "evidence": ["modules/definitive/merkava_campaign.py", "modules/definitive/content/merkava_campaign.json", "modules/definitive/docs/merkava-campaign.md"],
+        "runtime_status": "Historical r9 full configured course, normal encounters/healing, both nativeCube saves/cold Continues, both normal bosses and original aftermath Save/cold Continue pass. Two trailingGear bytes differ on final coldload; first0xA0 and all character/inventory/chapter records exact. Historical r13 genuineCubeSave/coldContinue, normalencounters, optionalgallery112/lifts, repair94, reentry/repeat pass. Only12 HP/fuel bytes change on repair, zero on repeat; gold/characters/weights/inventory/protectedbanks exact. Not a whole-game pass."
+      },
+      "nortune": {
+        "owner": "definitive",
+        "disc": 2,
+        "fields": [114, 115],
+        "canonical_resources": [834, 835, 836, 837, 1842],
+        "source": "Checked clean USA Disc1 Nortune civilian A Block street195 (996/997), plus native Disc2 Yggdrasil bridge290. Exact whole Disc1 SHA and both source pairs required; no donor overlays or global asset import",
+        "retail_story_hooks": {"field": 618, "entry_hook_pcs": ["0x0740", "0x0DC4"], "context": "Both ordinary and genuine native Save11 preparation paths; retain defense narration and original0248 setup"},
+        "retail_return": {"field": 198, "parameter": 8, "battle": 8, "context": "Original Roni Fatima facts, transformation, Bart/Gear18/ability setup, battle outcomes and618/0 aftermath remain native"},
+        "persistent_state": [{"operand": "0x03CC", "bits": {"0": "Approach entered", "1": "Ship boarded", "2": "Native operation committed; not battle victory"}}],
+        "state_policy": "Both-disc typed/raw/packed scans include odd03CD alias and both initial0000 words. Explicit episode writes only03CC. Native FE42 slot0 staging also updates existing representation words002A/2C/2E; no new story outcome or other chapter bank is changed.",
+        "party_policy": "Preserve incoming live Fei-only roster and all combat records. Native foot staging clears current-slot0 on-Gear flag plus its field-return coordinates. Original198 owns Bart-only loading, Gear18 and ability0400. Native618 sets GP0102 and first assigns BartGear10 at0679; its later actor30/script5 assigns BartGear12 at22C6 before06D9. Preserve both native writes without another restoration.",
+        "save_policy": "Retain original genuine preparation Save11. Both cold and first-story paths enter the approach; new map menus disable Save and install no Cube or fabricated save alias.",
+        "resource_policy": "Only scripts and appended dialogue change in clones; header model nodes, graphics, sprites, walkmeshes and encounter components remain exact. Native F7(0,0) clears scheduler timer/count; original battle8 remains unchanged.",
+        "evidence": ["modules/definitive/nortune_campaign.py", "modules/definitive/content/nortune_campaign.json", "modules/definitive/docs/nortune-campaign.md"],
+        "camera_policy": "Use native195 normal street A0 orientation1/DIP35/focal0x400(1024) and9D distance0x1600(5632) unchanged, explicit entry camera4. Short authored ordinary-floor arrival(-25,-1160), north guard(-25,-2062), bridge return(-25,-1810); preserve model/header flags and exact walkmesh. Escort uses native black fade before bridge travel.",
+        "runtime_status": "R12 full originalNo06 and genuinepostMD routes pass normalbattle/cleanup/response/private/Soylent but automaticcamera1 fails; separate genuine725 nativeMD continuation proves distinct firststory0740 caller. R13 camera-only delta verified across265 preparedresources; own genuineSave11 run passes automatic114/0 and114/1 camera4, boarding/bridge return, walking/menu with exact records/banks and no camera input. No deliberateloss matrix or complete finalcampaign pass."
+      },
+      "mutation": {
+        "owner": "definitive",
+        "disc": 2,
+        "fields": [116, 117],
+        "canonical_resources": [838, 839, 840, 841, 1842],
+        "source": "Checked clean retail Disc1 Nisan93 streets and87 inn; authored temporary aid location, not an originally established party location",
+        "retail_story_hook": {"field": 618, "canonical_id": 1842, "entry_hook_pc": "0x06D9", "expected_hex": "9811810980", "context": "After complete actor29/script5 narration and native06B5..06D2 cleanup; no blocked caller or repeated cleanup wrapper"},
+        "retail_return": {"field": 273, "parameter": 9, "context": "Original private Gazel/Krelian673/1 chain and existing Soylent lead-in remain native; never return618/0"},
+        "persistent_state": [{"operand": "0x03CE", "odd_alias": "0x03CF", "bits": {"0": "Initial local incident briefing seen", "1": "Patient agreed/help requested", "2": "Transport committed to inn", "3": "Attendant handoff and witness lead heard", "4": "Departed to original273/9"}}],
+        "state_policy": "Both-disc730/205 typed/raw/packed scans and initial0000 states qualified. Preserve upperbits; no whole-word reset, original story writes or other chapter-bank writes. Field692FE68 raw03CF is literal975, confirmed by actual native operand-helper CPU proof.",
+        "party_policy": "Preserve incoming live0/9/1 and all character/Gear stats, equipment, abilities, weight, inventory and availability. Native618 already owns GP0102, BartGear12, SwordCitanGear11 and0248bit2 cleanup. No heal, party reconstruction, captured-record import or invented cure.",
+        "resource_policy": "Four exact24-byte unique-sector Disc2 dummy targets only. Retain donor geometry/graphics/model and sprite banks, original stored dialogue, native93-to87 door and87-to93 return geometry. Retire cloned old plot/reward/healing/shop/camera directors. No forced battle, additional music asset or fabricated save alias.",
+        "evidence": ["modules/definitive/mutation_campaign.py", "modules/definitive/content/mutation_campaign.json", "modules/definitive/docs/mutation-campaign.md", "work/campaign-20261023/mutation-boundary-review/mutation-safe-boundary-source.json"],
+        "camera_policy": "Field116 retains camera4. Native r12 eight-angle matrices at117 entry, patient, attendant and exit qualify camera6; only its single entry-camera byte changes. Preserve native projection, geometry, positions and all script logic.",
+        "runtime_status": "R12 originalNo06 and genuinepostMD Save11 complete normalbattle/cleanup, assistance/transport/handoff, Stay/reentry, original2739/6731 and Soylent623 with exact records/banks. R13 originalNo06 passes normalbattle/fullcleanup, automatic117 first/reentry camera6, optionalpatient/menu/attendant/Stay/Yes2739; no L1/R1 anywhere and complete records/banks preserved. Bounded episode checks, not whole-game acceptance."
+      },
+      "anima": {
+        "owner": "definitive",
+        "disc": 2,
+        "fields": [118],
+        "canonical_resources": [842, 843, 1842],
+        "source": "Checked clean retailDisc1 Shevat historian room465/1536–1537; three original anonymous scholars and native party actors, authored record/site consultations",
+        "retail_story_hooks": {"field": 618, "actor29_script_headers": [7, 9], "handoff_pcs": ["0x08A7", "0x09BC"], "context": "Preserve09 blocking calls086C/097B and all original stored narration; shorten called intros via appended routines, divert only two FE CF handoffs"},
+        "retail_returns": [{"archive_entry": 2, "field": 628, "parameter": 0}, {"archive_entry": 3, "field": 641, "parameter": 0}],
+        "persistent_state": [{"operand": "0x03C8", "odd_alias": "0x03C9", "bits": {"0": "First account read", "1": "First site read", "2": "First arrival seen", "3": "First native departure requested, not dungeon completion", "4": "Second account read", "5": "Second site read", "6": "Second arrival seen", "7": "Second native departure requested, not dungeon completion"}}],
+        "state_policy": "Reserved only for campaign. Both initialwords zero;730/205 field scans, all77/20 raw aliases, packed aliases, kernel/native/worldmap ownership qualified. Preserve upperbits and every other chapter bank; no wholeword reset, originalGP/0248, alignment, equipment, inventory or roster write.",
+        "menu_policy": "Original FE CF628/0 and641/0 remain the departure consumers. Exact matching archiveentries2/3 preserve old menucontext. Explicit native membermenu may return118/2 or118/3. Never assign word0054; original628/641 own nativeCube savedreturn2/3. Ordinary menus use checked Save-disabled eligibility; no archiveCube or Save alias.",
+        "resource_policy": "Keep original donor geometry/graphics/model/sprite banks and stored dialogue. Retire native451 palace exit and old plot actors; no worldmap, rewards, healing, encounters, extra dungeon or imported actor records. Only four existing1842 edits across16 exact canonical priorcompositions; original273/11/private scenes and both realAnima dungeons/services/bosses/alignment outcomes stay native.",
+        "evidence": ["work/campaign-20261023/anima-search-design/qualification-review.md", "work/campaign-20261023/anima-search-design/native-menu-context-cpu.json", "work/campaign-20261023/anima-search-design/native-archive-member-reload-cpu.json", "work/campaign-20261023/anima-search-design/guarded-story-composition.json"],
+        "runtime_status": "R14 failedautomaticcamera/choicelabels retained. Exactr15 firstarchive automaticcamera2/memberreload/all3visiblechoiceoutcomes/records/menus/native628handoff/CubeSave/coldContinue boundedPASS,33captures/2cleanSonyboots. All11chars/20Gears/inventory/28chapterwords exactcold; noL1/R1 orCPUimports. Fulloriginaldungeonroutes andsecondarchive pending. NativeFE18 clearsfreshslotGearflags; no duplicate representation patch."
+      },
+      "evacuation": {
+        "owner": "definitive",
+        "disc": 2,
+        "fields": [119],
+        "canonical_resources": [844, 845, 1840],
+        "source": "Checked cleanDisc1 Nisan93/792-793 lower-road clone; nativeEllyactor3, two ordinary residents and a road guide. Authored civilian assistance, not recovered developer content.",
+        "retail_story_hooks": {"field": 617, "parameter": 3, "child": [31, 12], "blocking_call_pc": "0x0890", "post_child_hook_pc": "0x0893", "context": "Original273/11→164/0→272/0→617/3 remains intact. ChildSTOP releases caller before newfield handoff; rebuild presentation and retain original18B9..1B14tail/cleanup→273/12→618/3."},
+        "persistent_state": [{"operand": "0x03CA", "odd_alias": "0x03CB", "bits": {"0": "Original intro completed", "1": "ResidentA guided", "2": "ResidentB guided", "3": "Native return requested", "4": "Original confrontation completed", "5": "Street arrival seen"}}],
+        "state_policy": "Bothinitialwords zero;730/205field scans/raw/packedodd aliases, worldmap and12native-resource ownership checks qualified. Preserve highbits and every other chapterbank. Clear only known assistance/arrival subprogress bits on firstepisode; no wholeword reset or inferred legacy completion.",
+        "initialization_policy": "Original first/unrelated/completed617loads retain79/7A/FEA4. Strictactive617/3 reentry skips only repeated healing via appendedBCwrapper; entry0..7exact. Original freshElly slot0/foot dispatch and postscene roster/availability/CitanGear11 helpers remain native; no duplicate FE18/FE42 or record import.",
+        "menu_policy": "Native ordinary Status/Items, Save-disabled FE9901. No Cube, member selector,0054 write or fabricated Continue alias. Original earlier/later checkpoints remain authoritative.",
+        "resource_policy": "Exactretail orcanonicalMassDriver1840 preimages only; native09 and original tail/storedtext/non-script assets preserved. Source93 geometry/graphics/models/banks exact. Helped residents stay visible at qualified road endpoints. No battle, reward, cure, item, shop or healing grant.",
+        "evidence": ["work/campaign-20261023/nisan-evacuation-source/private-prototype-review.md", "work/campaign-20261023/nisan-evacuation-source/supplement-native-init-gate.json", "work/campaign-20261023/nisan-evacuation-source/original-incoming-Elly-foot-cpu.json"],
+        "runtime_status": "Historical R16 automatic arrival, ordinary control/menus and records pass, but B stalls on its second blocking walk. Reviewed correction uses one walk per resident to(-174,1700)/(174,1700), including reconstructed spawns; source/VM/output proofs pass. Fresh A/B clearance, unlock, original confrontation and second archive/native641 Save/cold remain pending; no ordinary room reentry is claimed."
+      },
+      "golgoda": {
+        "owner": "definitive", "disc": 2, "fields": [120], "canonical_resources": [846, 847, 1840],
+        "source": "Checked D1 Shevat dock437/1480-1481, native Elly and static platform; no loaded Gear or added character.",
+        "story": "Complete617/5 farewell returns at09C1; only09D0→120/0 changes. Newdeparture returns657/0, retaining original flyover/rescue/capture.",
+        "persistent_state": [], "menu_policy": "Ordinary menu, Save disabled; no Cube/member selector/reload alias/second617 load.",
+        "runtime_status": "Historical R17 bounded native PASS: normalDeus40000-to0/all3alive, scriptedGrahfloss, completependant/617farewell, automatic120 arrival/walking/menuSaveoff/repeatedNotyet/Yes, unchanged657/619rescue/capture, genuine619Save/freshSony6196 all11chars/20Gears/300inventorybytes/32chapterwords EXACT. Receipt native-r17-golgoda-course-progress.json:47checks/30captures. Latest-composition regression remains pending; no whole-game acceptance."
+      },
+      "merkava_search": {
+        "owner": "definitive", "disc": 2, "fields": [121], "canonical_resources": [848, 849, 1842],
+        "source": "D2 Yggdrasil290/1186-1187 clone; Sigurd, unnamed operator and original Fei-only foot context.",
+        "story": "Complete Wiseman/account41 STOP1E04 returns0AC1; retain0248 update0ACF, change only0AD6→121/0. Return618/4 retains Elements and first-Merkava.",
+        "persistent_state": [], "transient_local_report": "0x0400", "menu_policy": "Ordinary menu, Save disabled; no Cube/member selector/reload alias/extra healing.",
+        "runtime_status": "Historical R17 partial native observations: automatic121 arrival/walking/FileSaveoff/Sigurdfirstreport/firstNotyet/Yes through originalElements to108; complete records exact across27comparedscenes. SecondNotyet attempt selectedYes; operatorfirst/repeatedNotyet/physicaldoor remain pending at native-r17-golgoda-course-progress.json. ActualSigurdportraitFAIL: FC15 report/choices overwriteNPC12portrait; correction underreview, no finalpresentation acceptance. Separate reverseorder follow-up outcomes remain pending."
+      },
+      "refuge": {
+        "owner": "definitive", "disc": 2, "fields": [122], "canonical_resources": [850, 851, 1842],
+        "source": "D2 refuge686/1978-1979; native Citan9, sister and children, ordinary connected floor and original poses.",
+        "story": "First-story618/5 child49..80 returns0B67; earnedContinue13 calls the same child at0E61 and returns0E64. Both original cleanups establish Fei alone before0B82/0E7F; both checked outgoing698/0 instructions share one native Citan-only wrapper. Restore original Fei0 before unchanged698/0. No retrieval reenactment or replayed618 load.",
+        "persistent_state": [], "menu_policy": "Ordinary menu, Save disabled; optional repeatable conversations and repeated Not yet, no task/reward/heal.",
+        "runtime_status": "R19 earned genuine618/13 coldroute boundedPASS: completeoriginal49..80/council/movie6 and ownE7Fcleanup, automatic122 Citan9/camera4/walking, all6NPCorders, Status/Items/Gear/FileSaveoff,3Notyet/Yes to unchanged698. All11chars/20Gears/inventory/32chapterwords byteexact across49snapshots; privatecardunchanged. Independentlyrerun receipt native-r19-refuge-live/earned-cold13-refuge-native-verification.json:350checks/48captures, SHAc729412778508613ae2bf8fda1084efe8a57f79166a88921d49de3d0f61a0328. One choicepanelcapture discrepancy retained; separate firststoryB82 course pending latestcandidate. Private homogeneous07FF was low11bits only; actualnative fullframewordF7FF preservesupperF000. Strong canonicalfixtures separately qualify literalcharacter-bit consumers, not arbitrary private-fixture masks."
+      },
+      "assault_preparation": {
+        "owner": "definitive",
+        "disc": 2,
+        "fields": [
+          123,
+          124
+        ],
+        "canonical_resources": [
+          852,
+          853,
+          854,
+          855,
+          1944
+        ],
+        "source": "Canonical Mass Driver384 hall and377 magazine, checked through owning module helpers; existing finned rocket meshes and texture-free console appended to preserved hall geometry.",
+        "story": "Complete669 revelation returns both native children; only0055 outgoing handoff changes. Native Bart3/Citan9 on foot recover the rockets before unchanged294 briefing; unchanged618/7 owns all movies, upgrades, availability and final roster.",
+        "persistent_state": [
+          {
+            "operand": "0x03C6",
+            "odd_alias": "0x03C7",
+            "mask": "0x000F",
+            "bits": {
+              "0": "Arrival briefing seen",
+              "1": "Loading passage prepared",
+              "2": "Reserve stock checked",
+              "3": "Rockets dispatched"
+            }
+          }
+        ],
+        "state_policy": "Campaign-only low4bits; both native initial words zero and both-disc/all768 currentR19 field/native/worldmap/packed aliases classified. Preserve high12bits and all prior chapter banks. Native Save preserves progress; completed669 bypass does not repeat party staging. No standalone reset or migration.",
+        "combat": "Ordinary foot random encounters in123, quiet magazine124; exact original403F1 Shellbelle enemy/layout/AI/rewards. Explicit flag40 disables CallGear, Escape remains; arena17 existing MD foot environment. Original optional encounter is later GP>153, so earlier GP14A use is authored and balance remains native pending.",
+        "menu_policy": "Ordinary Status/Items/equipment, Save disabled; no Cube, member selector or Continue alias. No repeated FE18/FE42 on room/menu/battle reentry.",
+        "runtime_status": "Independent source/geometry/nativeCPU/guard review passed; canonical integration pending immutable build and native authentic669 traversal, cameras, props, doors, combat/escape, original294/618 continuation and genuine surrounding Save/cold checks.",
+        "evidence": [
+          "modules/definitive/assault_preparation.py",
+          "modules/definitive/docs/assault-preparation.md",
+          "work/campaign-20261023/assault-independent-review/revised/revised-review-freeze.json"
+        ]
+      },
+      "assault_screening": {
+        "owner": "definitive",
+        "disc": 2,
+        "fields": [
+          126
+        ],
+        "canonical_resources": [
+          858,
+          859,
+          1842
+        ],
+        "option": "assault_screening",
+        "source": "Retail290 Yggdrasil bridge and native613 arena46; exact original707 Earth formation with onlyarena/CallGear flags adapted.",
+        "story": "Original618/7 restore and full83 precede exact native Gear completion, bridge preparation and one normal interception. Owned126/1 plus existing0046=0 resumes all original movies and secondary-explosion/retreat aftermath.",
+        "persistent_state": [],
+        "state_policy": "Native Bart character3 A0 record4->12 guards consumed completion; local04F0 is temporary. Existing0046 is only read. No03C4/C5 allocation or global chapter-bank merge.",
+        "combat": "Two untouched bank72 Earth5000HP, ordinary Gear combat/Escape; native FE41 slots0/1/2, exact source positions1/2, arena46 source/native placement and both target paths qualified; native art/balance pending.",
+        "menu_policy": "Native paid Gear menu16 and ordinary menu with Save disabled; no Cube or member selector. Original687 Save remains downstream.",
+        "runtime_status": "SOURCE_CPU_ONLY_FRESH_NATIVE_PENDING",
+        "evidence": [
+          "modules/definitive/assault_screening.py",
+          "modules/definitive/docs/assault-screening.md"
+        ]
+      },
+      "preservation": "Original title, initial GameState, field/world/battle overlays and worldmap resources remain retail except selected independent bug fixes, body-weight combat and name renderer. Protected Central Control scene is preserved; global green-name markers change presentation only.",
+      "evidence": ["modules/definitive/mass_driver_campaign.py", "modules/definitive/content/mass_driver_campaign.json", "docs/campaign-restoration.md"],
+      "runtime_status": "Native campaign integration acceptance recorded separately; this allocation record is not a playthrough"
     }
   }
 }

@@ -17,8 +17,8 @@
   "patch": {
     "relative_path": "MassDriverData/patches/Mass_Driver.xdelta",
     "encoding": "Plain VCDIFF with no secondary compression and no application header",
-    "size": 8587839,
-    "sha256": "aa395181d96d919fda65bc4f4ee04ee0a5f8587a41596d0a2161d51b70b6a3e4"
+    "size": 8229205,
+    "sha256": "ceeb62047a76bd315759ed894ce467bbfad9bff9d1200067371ecd3283b3608d"
   },
   "decoder": {
     "name": "Integrated xdelta3 decoder core",
@@ -32,10 +32,47 @@
   },
   "output": {
     "bin_name": "Xenogears_Mass_Driver.bin",
-    "bin_size": 696130848,
-    "bin_sha256": "626810870e8db833c33f29d9e0923c43d19129f7c900615b7eab5e3940371aec",
+    "bin_size": 696133200,
+    "bin_sha256": "fa66c0a57901a2629cbec58fb16c71d5c3050c7f8e318987bcd15077d5a79527",
     "cue_name": "Xenogears_Mass_Driver.cue",
     "cue_size": 84,
     "cue_sha256": "bec6ef641e9529bbee486b77e2c4ef02815318b181d9c44a22b455c9daa3c0e4"
-  }
+  },
+  "compiler_runtime_license": {
+    "relative_path": "MassDriverData/licenses/llvm-mingw-LICENSE.txt",
+    "size": 15141,
+    "sha256": "8d85c1057d742e597985c7d4e6320b015a9139385cff4cbae06ffc0ebe89afee"
+  },
+  "compiler_runtime_notices": [
+    {
+      "relative_path": "MassDriverData/licenses/mingw-w64-COPYING.txt",
+      "source_name": "COPYING",
+      "size": 2326,
+      "sha256": "99a69660981156c21336fdb5661f89341b013c94e4bf9e1c7467b4745718397f"
+    },
+    {
+      "relative_path": "MassDriverData/licenses/mingw-w64-COPYING.MinGW-w64.txt",
+      "source_name": "COPYING.MinGW-w64.txt",
+      "size": 5905,
+      "sha256": "f38e6194bd3bfa1b654f118e5acefe0aead437bbe669eee43957ccc65a7127f1"
+    },
+    {
+      "relative_path": "MassDriverData/licenses/mingw-w64-COPYING.MinGW-w64-runtime.txt",
+      "source_name": "COPYING.MinGW-w64-runtime.txt",
+      "size": 12155,
+      "sha256": "1db8da07b436c68833c0673ffee3d9fcb2526047f3820b81661865dfedc79a1f"
+    },
+    {
+      "relative_path": "MassDriverData/licenses/mingw-w64-COPYING.winpthreads.txt",
+      "source_name": "COPYING.winpthreads.txt",
+      "size": 2883,
+      "sha256": "63263614cdd29f2f93cba85e992f041b31f9fc7b4033692f31269489a8a1b177"
+    },
+    {
+      "relative_path": "MassDriverData/licenses/mingw-w64-COPYING.winstorecompat.txt",
+      "source_name": "COPYING.winstorecompat.txt",
+      "size": 1099,
+      "sha256": "fa7368d1f93d890c173177475d8ec7aff265a7d08f1f364d66f74d138978ce36"
+    }
+  ]
 }

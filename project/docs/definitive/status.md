@@ -1,5 +1,17 @@
 # Xenogears Definitive development status
 
+Latest QA, 2026-10-24: R22 normal encounter victory, automatic loading-magazine camera, both evacuation orders and surrounding native Save/cold checks pass. The console mesh repair and new assault interception require fresh-media acceptance. The original final dungeon has a verified709 Save/cold; support bosses, Deus and ending remain in progress. See the campaign report and exact native receipts for their coverage limits.
+
+Current work, 2026-10-23: see [original-campaign restoration](../campaign-restoration.md)
+for green speaker names, Billy's ammunition repair, elemental-accessory tooltip
+corrections, the requested body-weight combat rule and the guarded in-story
+Mass Driver adapter. The new `campaign` profile starts from the original two-disc
+game. Native campaign acceptance remains in progress; complete Disc 2 restoration
+and whole-game regression remain unfinished.
+
+The September report below records the earlier repair-only milestone. Its
+feature counts, selected name color and unresolved items describe that snapshot.
+
 Date: 2026-09-07. The objective is the original game with repaired existing
 content and optional presentation/convenience patches. **The whole-game
 definitive version is not finished.** This report separates implemented

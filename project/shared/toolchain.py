@@ -258,8 +258,9 @@ _CAPABILITIES = (
         ("shared/tools/render_xg_field_props.py", ("render_parts",)),
         ("shared/tools/build_field_thumbnail_atlas.py", ("make_page",)),
     )),
-    ("battles", "Edit encounter tables, weight mechanics, and learned deathblows", (
+    ("battles", "Edit encounter tables, enemy AI scripts, weight mechanics, and learned deathblows", (
         ("shared/tools/xgencounter.py", ("EncounterTable",)),
+        ("shared/tools/xgbattleai.py", ("parse_stats_file", "disassemble_stats_file", "build_block", "validate_block")),
         ("shared/tools/xgbattle_weight.py", ("patch_decoded_battle_overlay",)),
         ("shared/tools/xgdeathblows.py", ("grant_all_on_foot_deathblows",)),
     )),

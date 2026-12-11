@@ -7,14 +7,14 @@
       "width": 58,
       "height": 5,
       "manual_wrap": true,
-      "text": "CENTRAL GATE\nOpening inhibited.\nAuxiliary supply unavailable.<New>SUPPLY CONTROL\nControl and Research Annex\nAuxiliary grid floor controls<New>Both the auxiliary supply and\naccelerator power are\nrequired to open this gate.<Close>"
+      "text": "CENTRAL GATE\nOpening inhibited.\nAuxiliary supply: none.<New>Restore it at the Control\nand Research floor controls.\nAccelerator power is also\nrequired.<Close>"
     },
     {
       "id": 1,
       "width": 58,
       "height": 5,
       "manual_wrap": true,
-      "text": "CENTRAL GATE\nOpening inhibited.\nAccelerator supply\nunavailable.<New>SUPPLY CONTROL\nArchive Console D\nAccelerator interlock<New>Both the auxiliary supply and\naccelerator power are\nrequired to open this gate.<Close>"
+      "text": "CENTRAL GATE\nOpening inhibited.\nAccelerator supply: none.<New>Restore it at Archive\nConsole D. Auxiliary power\nis also required.<Close>"
     },
     {
       "id": 2,

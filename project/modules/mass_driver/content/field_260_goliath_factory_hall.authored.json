@@ -28,14 +28,14 @@
       "width": 58,
       "height": 5,
       "manual_wrap": true,
-      "text": "<Elly>\n\"There they are. Citan got\nthem inside.\"<New><Emeralda>\n\"Crescens!\"<New>GUARDIAN CONTROL\nDefense inhibit rejected.\nCustodian frame deploying.<New><Elly>\n\"Emeralda, get to Crescens!\"<New><Emeralda>\n\"Hurry, Elly!\"<New><Elly>\n\"I'm coming!\"<Close>"
+      "text": "<Elly>\n\"Our Gears! Citan got them\nin.\"<New><Emeralda>\n\"Crescens!\"<New>GUARDIAN CONTROL\nPresently: intruders in bay.\nCustodian frame deploying.\nSelf-repair: online.\nRail capacitors: charging.<New><Elly>\n\"It can repair itself.\nWe have to hit hard\nand not let up.\"<New><Emeralda>\n\"Emeralda hears it charging.\nWhen it goes quiet, big\nhit comes!\"<New><Elly>\n\"Emeralda, to Crescens!\nNow!\"<New><Emeralda>\n\"Emeralda first! Hurry,\nElly!\"<Close>"
     },
     {
       "id": 4,
       "width": 58,
       "height": 5,
       "manual_wrap": true,
-      "text": "<Elly>\n\"Emeralda, are you all\nright?\"<New><Emeralda>\n\"I'm all right. Elly?\"<New><Elly>\n\"Yes...\"<New>Custodian core offline.\nWest bulkhead release\nenabled.<New><Elly>\n\"We can open the west\nbulkhead now. The control\npanel is upstairs.\"<New><Elly>\n\"We'll have to leave the\nGears here. They won't fit\nthrough the passage\nupstairs.\"<New><Elly>\n\"We'll come back for them\nafter the launch.\"<Close>"
+      "text": "<Elly>\n\"Emeralda! Are you hurt?\"<New><Emeralda>\n\"Emeralda fine! Told you.\nElly okay?\"<New>Custodian core offline.\nWest bulkhead release\nenabled.<New><Elly>\n\"I'm fine. The bulkhead\ncontrol is upstairs.\"<New><Elly>\n\"The Gears won't fit up\nthere. We'll come back for\nthem after the launch.\"<Close>"
     },
     {
       "id": 5,
@@ -56,7 +56,7 @@
       "width": 58,
       "height": 5,
       "manual_wrap": true,
-      "text": "<Emeralda>\n\"Elly! Emeralda want to tell\nFei!\"<New><Elly>\n\"So do I... Come on. Citan's\ngone on ahead.\"<Close>"
+      "text": "<Emeralda>\n\"Elly! Emeralda want to tell\nFei everything!\"<New><Elly>\n\"Me too. Come on. Citan's\ngone on ahead.\"<Close>"
     }
   ]
 }

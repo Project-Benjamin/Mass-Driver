@@ -166,19 +166,22 @@ def prepare_clinical_discoveries(prepared: base.PreparedDonorField) -> base.Prep
 
 
 def discovery_metadata(prepared):
+    from modules.soylent_system.tools import surface_soylent_canonical_dialogue as wording
+
     scene = prepared.identity.scene
     blocks = parse_dialogue(prepared.components[7]).blocks
     editor = AtelScript(prepared.components[campaign.SCRIPT_INDEX])
     return {
         "field": scene, "optional": True, "writes_state": False,
         "terminal_entities": list(exam.TERMINAL_ENTITIES),
-        "menu_dialogue_id": next(block.block_id for block in blocks if block.text == MENU_TEXT),
+        "menu_dialogue_id": wording.dialogue_id_for_text(scene, blocks, MENU_TEXT),
         "choices": ["Patient record", "Staff memorandum", "Leave", "Current status"],
         "menu_height": MENU_HEIGHT,
-        "memorandum": MEMORANDA[scene],
+        "memorandum": wording.installed_text(scene, blocks, MEMORANDA[scene]),
         "memorandum_available_after_shutdown": True,
-        "current_status": {"active": ACTIVE_REPORT, "secured": HALTED_REPORT},
-        "care_handoff": CARE_HANDOFF if scene == 591 else None,
+        "current_status": {"active": wording.installed_text(scene, blocks, ACTIVE_REPORT),
+                           "secured": wording.installed_text(scene, blocks, HALTED_REPORT)},
+        "care_handoff": wording.installed_text(scene, blocks, CARE_HANDOFF) if scene == 591 else None,
         "npc_entities": [exam.PATIENT_ENTITY, exam.DOCTOR_ENTITY],
         "npc_action_pcs": [editor.get_script_pointer(entity, 2) for entity in (exam.PATIENT_ENTITY, exam.DOCTOR_ENTITY)],
         "phases": ["native hopeful treatment", "Meld witnessed", "local production secured"],

@@ -83,7 +83,7 @@
       "width": 58,
       "height": 5,
       "manual_wrap": true,
-      "text": "NANOMACHINE CAPSULE SECURED\nLaunch authorization\nconfirmed.\nPayload link established.<New>Guidance power normal.\nMagnetic banks ready.\nAscent path clear.<New><Elly>\n\"The capsule's connected.\nNow, the guidance...\"<New><Emeralda>\n\"Elly?\"<New><Elly>\n\"It keeps drifting. If we\nlaunch like this, we could\nlose the capsule.\"<New><Elly>\n\"Citan should be here soon.\nI'd like him to look at it.\"<Close>"
+      "text": "NANOMACHINE CAPSULE SECURED\nPayload link established.\nMagnetic banks ready.<New><Emeralda>\n\"Little machines in there...\nLike Emeralda?\"<New><Elly>\n\"In a way. These ones will\nfree everyone from the\nLimiter.\"<New><Elly>\n\"But the guidance keeps\ndrifting. If we launch now,\nwe could lose the capsule.\"<New><Elly>\n\"Citan should be here soon.\nLet's wait for him.\"<Close>"
     },
     {
       "id": 13,
@@ -237,7 +237,7 @@
       "width": 58,
       "height": 5,
       "manual_wrap": true,
-      "text": "<Citan>\n\"Elly! You have the capsule\nconnected, then?\"<New><Elly>\n\"Yes. But I can't get the\nguidance to hold steady.\"<New><Citan>\n\"Let me see... I can adjust\nit from here. Will you take\nthe launch controls?\"<New><Elly>\n\"I'm ready.\"<New>LAUNCH SEQUENCE ARMED\nMagnetic banks synchronized.\nCapsule ascent ready.\nAccelerator charging.<New><Citan>\n\"There... The course is\nholding. Elly, now!\"<New><Elly>\n\"Please... let it reach\neveryone.\"<New><Emeralda>\n\"Go!\"<Close>"
+      "text": "<Citan>\n\"My apologies, both of you.\nI came as quickly as I\ncould.\"<New><Elly>\n\"Citan! The capsule's\nconnected, but the guidance\nwon't hold steady.\"<New><Citan>\n\"Let me see... Yes, I can\nadjust it from here.\"<New>CAPSULE PROGRAM CHECK\nRoutines on manifest: 212\nRoutines loaded: 213\nGuidance: corrected.<New><Citan>\n\"...Hm.\"<New><Elly>\n\"Citan? What is it?\"<New><Citan>\n\"...It's nothing. Elly, will\nyou take the launch\ncontrols?\"<New><Elly>\n\"...I'm ready.\"<New>LAUNCH SEQUENCE ARMED\nMagnetic banks synchronized.\nCapsule ascent ready.\nAccelerator charging.<New><Citan>\n\"There. The course is\nholding. Now, Elly!\"<New><Elly>\n\"Please... let it reach\neveryone.\"<New><Emeralda>\n\"Go! Fly far!\"<New><Elly>\nThe capsule climbed through\nthe clouds above Zeboim, and\nwas gone.<New><Elly>\nSoon the Limiter would fall\naway from everyone on the\nsurface.<New><Elly>\nThat was all we wanted.<Close>"
     },
     {
       "id": 36,

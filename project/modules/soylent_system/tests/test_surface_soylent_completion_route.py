@@ -1,7 +1,9 @@
 """Compiled interaction/state regression, not an emulator playthrough.
 
 The VM models released Cross, successful battle returns and completed actor
-movement. Native resonance input is supplied through its five input-buffer
+movement. Native camera/tint/actor operations and the original blood-mercy
+presentation are checked as command events, without rendering or playback.
+Native resonance input is supplied through its five input-buffer
 words; its comparison branch and award instructions execute unchanged. The
 audited camera command between them is checked and skipped explicitly.
 """
@@ -20,9 +22,49 @@ from modules.soylent_system.tests.test_build_surface_soylent_campaign import (
 )
 from modules.soylent_system.tools import surface_soylent_campaign_blueprint as blueprint
 from modules.soylent_system.tools import surface_soylent_campaign_exam_rooms as exam_rooms
+from modules.soylent_system.tools import surface_soylent_canonical_scene as canonical_scene
 from modules.soylent_system.tools import surface_soylent_completion as completion
 from shared.tools.xgdialog import parse_dialogue
 from shared.tools.xgscript import AtelScript
+
+
+class CanonicalCommandVmTests(unittest.TestCase):
+    def test_camera_release_models_the_native_double_advance_pad(self) -> None:
+        result = _run_appointment_vm(
+            bytes.fromhex("99 9A 00 80 26 02 80 9B 08 80 08 80 00"),
+            start_pc=0, variables={},
+        )
+        self.assertEqual(result["events"],
+                         (("camera_mode", 1), ("camera_mode", 0),
+                          ("camera_rates", 8, 8)))
+        self.assertEqual(result["variables"], {})
+        with self.assertRaisesRegex(AssertionError, "missing camera return pad"):
+            _run_appointment_vm(bytes.fromhex("99 9A 00 80 00 00 00"),
+                                start_pc=0, variables={})
+
+    def test_presentation_completion_requires_the_exact_native_request(self) -> None:
+        result = _run_appointment_vm(
+            bytes.fromhex("FE 60 08 80 00 80 84 83 02 80 FE 61 00"),
+            start_pc=0, variables={},
+        )
+        self.assertEqual(result["events"],
+                         (("presentation_begin", 8, 0, 900, 2),
+                          ("presentation_complete", 8, 0, 900, 2)))
+        self.assertEqual(result["variables"], {})
+        with self.assertRaisesRegex(AssertionError, "without request"):
+            _run_appointment_vm(bytes.fromhex("FE 61 00"), start_pc=0, variables={})
+        with self.assertRaisesRegex(AssertionError, "unsupported or overlapping"):
+            _run_appointment_vm(
+                bytes.fromhex("FE 60 07 80 00 80 84 83 02 80 FE 61 00"),
+                start_pc=0, variables={},
+            )
+
+    def test_unmodeled_commands_still_fail_closed(self) -> None:
+        for code in (bytes.fromhex("F2 00"), bytes.fromhex("FE FF 00")):
+            with self.subTest(code=code.hex()), self.assertRaisesRegex(
+                AssertionError, "unexpected appointment"
+            ):
+                _run_appointment_vm(code, start_pc=0, variables={})
 
 
 class SurfaceSoylentCompletionRouteTests(unittest.TestCase):
@@ -213,14 +255,82 @@ class SurfaceSoylentCompletionRouteTests(unittest.TestCase):
             block.block_id for block in parse_dialogue(self.rooms[622].components[7]).blocks
             if "Confront the Sufal Mass" in block.text
         )
+        scene = canonical_scene.scene_metadata(self.rooms[622])
+        opening = tuple(item["block"] for item in scene["opening_windows"])
+        closing = tuple(item["block"] for item in scene["closing_windows"])
+        editor = self.editors[622]
+        confirmation = editor.get_script_pointer(29, 2)
+        self.assertEqual(editor.bytecode[confirmation + 8], 0x01)
+        boss_pc = struct.unpack_from("<H", editor.bytecode, confirmation + 9)[0]
+        commit = editor.bytecode.index(
+            campaign._set_bit(campaign.STATE_OPERAND, campaign.SECURED_BIT_INDEX),
+            boss_pc,
+        )
+        # Reach the final commit using the actual earned route state. Stopping
+        # at the instruction boundary cannot grant completion: the full human
+        # exchange and local shutdown receipt must have closed first.
+        before_commit = _run_appointment_vm(
+            editor.bytecode, start_pc=confirmation, variables=self.values,
+            menu_choices={boss_menu: 1}, stop_pcs=(commit,),
+        )
+        self.assertEqual(before_commit["reason"], "target")
+        self.assertFalse(before_commit["variables"][campaign.STATE_OPERAND] & campaign.SECURED_BIT_MASK)
+        self.assertTrue(before_commit["variables"][campaign.STATE_OPERAND] & campaign.FINALE_EPILOGUE_PENDING_BIT_MASK)
+        self.assertEqual(before_commit["dialogue_ids"],
+                         (boss_menu, *opening, *range(7, 18), *closing))
+        self.assertEqual(before_commit["events"][-1], ("portrait", 0xFC))
+        self.assertEqual(before_commit["control_restores"], 0)
+
         boss = self.run_action(622, 29, menu_choices={boss_menu: 1})
         self.assertEqual(boss["battle_ids"], (9,))
         self.assertEqual(boss["battle_syncs"], 1)
+        self.assertEqual(boss["dialogue_ids"], before_commit["dialogue_ids"])
+        events = boss["events"]
+        self.assertEqual(
+            tuple((event[1], event[2]) for event in events
+                  if event[0] == "dialogue" and event[2] is not None),
+            ((opening[1], 3), (opening[2], 2),
+             (7, 3), (8, 3), (9, 3), (10, 6), (11, 3), (12, 6),
+             (13, 2), (14, 3), (15, 2), (16, 3), (17, 2),
+             (closing[0], 4), (closing[1], 3), (closing[2], 2)),
+        )
+        self.assertEqual(boss["presentation_requests"], ((8, 0, 900, 2),))
+        presentation = events.index(("presentation_begin", 8, 0, 900, 2))
+        presentation_done = events.index(("presentation_complete", 8, 0, 900, 2))
+        self.assertLess(events.index(("battle", 9)), events.index(("dialogue", 7, 3)))
+        self.assertLess(events.index(("dialogue", 7, 3)), presentation)
+        self.assertEqual(events[presentation_done + 1], ("control_suspend",))
+        self.assertLess(presentation_done, events.index(("dialogue", 8, 3)))
+        self.assertEqual(
+            tuple(event[2] for event in events
+                  if event[:2] == ("variable", canonical_scene.PHASE)),
+            (1, 2, 3, 4, 0),
+        )
+        self.assertEqual(sum(event[0] == "camera_complete" for event in events), 4)
+        self.assertIn(("actor_visibility", 6, True), events)
+        self.assertIn(("actor_visibility", 3, False), events)
+        self.assertLess(events.index(("dialogue_complete", closing[-1])),
+                        events.index(("bit_set", campaign.STATE_OPERAND, campaign.SECURED_BIT_INDEX)))
+        self.assertEqual(events[-1], ("control_restore",))
+        # A genuine interrupted victory resumes from the earned pending state,
+        # without another confirmation or another Sufal battle.
+        resumed = _run_appointment_vm(
+            editor.bytecode, start_pc=confirmation,
+            variables=before_commit["variables"],
+        )
+        self.assertEqual(resumed["battle_ids"], ())
+        self.assertEqual(resumed["dialogue_ids"], (*range(7, 18), *closing))
+        self.assertEqual(resumed["presentation_requests"], ((8, 0, 900, 2),))
+        self.assertTrue(resumed["variables"][campaign.STATE_OPERAND] & campaign.SECURED_BIT_MASK)
+        self.assertFalse(resumed["variables"][campaign.STATE_OPERAND] & campaign.FINALE_EPILOGUE_PENDING_BIT_MASK)
         self.assertIn("facility_secured", self.flags())
         self.assertFalse(self.values[campaign.STATE_OPERAND] & campaign.FINALE_EPILOGUE_PENDING_BIT_MASK)
         self.assert_transition(self.run_action(622, 26), (623, 0))
         self.assert_transition(self.run_action(623, 38), (622, 1))
-        self.assertEqual(self.run_action(622, 29)["battle_ids"], ())
+        revisited = self.run_action(622, 29)
+        self.assertEqual(revisited["battle_ids"], ())
+        self.assertEqual(revisited["presentation_requests"], ())
+        self.assertEqual(revisited["dialogue_ids"], (41,))
         self.assertEqual(self.executed_writers, blueprint.ACTIVE_FLAG_KEYS)
 
 

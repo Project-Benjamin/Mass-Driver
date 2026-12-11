@@ -7,9 +7,9 @@ import unittest
 from modules.definitive.build import RetailDisc
 from modules.definitive.item_spell_audit import (
     AuditError, archive_members, decode_member, indexed_strings, inventory,
-    native_food_validation, record_rows,
+    native_food_validation, native_element_accessory_validation, record_rows,
 )
-from modules.definitive.description_fixes import build_description_replacements
+from modules.definitive.description_fixes import ACCESSORY_CORRECTIONS, build_description_replacements
 
 ROOT = Path(__file__).resolve().parents[3]
 
@@ -85,7 +85,7 @@ class RetailTests(unittest.TestCase):
                 self.assertFalse(report["battle_item_filter_cases"][58]["available"])
                 self.assertFalse(report["battle_item_filter_cases"][59]["available"])
 
-    def test_description_fix_changes_only_four_fixed_length_strings(self):
+    def test_description_fix_preserves_all_unselected_strings_and_effect_records(self):
         for disc in self.discs:
             replacements, receipt = build_description_replacements(disc.read)
             self.assertEqual(set(replacements), {2594})
@@ -93,19 +93,34 @@ class RetailTests(unittest.TestCase):
             before = archive_members(disc.read(2594), 56)
             after = archive_members(replacements[2594], 56)
             for member in range(56):
-                if member not in (14, 41):
+                if member not in (14, 40, 41):
                     self.assertEqual(before[member], after[member])
                     continue
                 old, new = decode_member(before[member]), decode_member(after[member])
                 old_rows, new_rows = indexed_strings(old), indexed_strings(new)
-                self.assertEqual(new_rows[58]["text"], "Restores HP (100) Non-battle")
-                self.assertEqual(new_rows[59]["text"], "Restores HP (150) Non-battle")
+                expected = ({item: text[1].strip() for item, text in ACCESSORY_CORRECTIONS.items()}
+                            if member == 40 else {58: "Restores HP (100) Non-battle",
+                                                  59: "Restores HP (150) Non-battle"})
                 allowed = set()
-                for i in (58, 59):
-                    off = old_rows[i]["decoded_offset"] + len("Restores HP (")
-                    allowed.update(range(off, off + 3))
+                for i, text in expected.items():
+                    self.assertEqual(new_rows[i]["text"], text)
+                    off = old_rows[i]["decoded_offset"]
+                    allowed.update(range(off, off + len(bytes.fromhex(old_rows[i]["raw_hex"]))))
                     self.assertEqual(old_rows[i]["width"], new_rows[i]["width"])
+                    self.assertEqual(old_rows[i]["height"], new_rows[i]["height"])
                     self.assertEqual(old_rows[i]["decoded_offset"], new_rows[i]["decoded_offset"])
+                for i in range(len(old_rows)):
+                    if i not in expected:
+                        if i == len(old_rows) - 1:
+                            self.assertEqual({k: v for k, v in new_rows[i].items() if k != "raw_hex"},
+                                             {k: v for k, v in old_rows[i].items() if k != "raw_hex"})
+                            prior = bytes.fromhex(old_rows[i]["raw_hex"])
+                            current = bytes.fromhex(new_rows[i]["raw_hex"])
+                            self.assertTrue(current.startswith(prior))
+                            self.assertLessEqual(len(current) - len(prior), 7)
+                            self.assertFalse(any(current[len(prior):]))
+                        else:
+                            self.assertEqual(new_rows[i], old_rows[i])
                 self.assertTrue(all(a == b or i in allowed for i, (a, b) in enumerate(zip(old, new))))
                 self.assertLessEqual(len(new) - len(old), 7)
             patched_inventory = inventory(lambda cid: replacements.get(cid) or disc.read(cid))
@@ -116,11 +131,30 @@ class RetailTests(unittest.TestCase):
         replacements, _ = build_description_replacements(disc.read)
         with self.assertRaises(AuditError):
             build_description_replacements(lambda cid: replacements.get(cid) or disc.read(cid))
-        for cid, offset in ((2594, 100), (2599, 0x1E234), (2615, 0xD80)):
+        for cid, offset in ((2594, 100), (2599, 0x1E234), (2615, 0xD80),
+                            (2599, 0x1E76C), (2599, 0x21C), (38, 0)):
             changed = bytearray(disc.read(cid))
             changed[offset] ^= 1
             with self.subTest(cid=cid), self.assertRaises(AuditError):
                 build_description_replacements(lambda request: bytes(changed) if request == cid else disc.read(request))
+
+    @unittest.skipUnless(find_spec("unicorn"), "optional native CPU audit requires requirements-audit.txt")
+    def test_rings_and_ether_veiler_native_effects_on_both_discs(self):
+        for disc in self.discs:
+            with self.subTest(disc=disc.disc):
+                changes, _ = build_description_replacements(disc.read)
+                result = native_element_accessory_validation(lambda cid: changes.get(cid) or disc.read(cid))
+                self.assertTrue(result["passed"])
+                self.assertEqual(len(result["equipment_cases"]), 49)
+                self.assertEqual(len(result["element_cases"]), 216)
+                cases = result["element_cases"]
+                wind = [row for row in cases if row["ring_id"] == 128 and row["ether_attack"]]
+                self.assertEqual(sorted(row["actual_attack_operand"] for row in wind
+                                        if row["attack_element"] == 4), [400, 400, 700, 700])
+                self.assertTrue(all(row["actual_attack_operand"] == 1300 for row in wind
+                                    if row["attack_element"] == 8))
+                self.assertTrue(all(row["actual_attack_operand"] == 1000 for row in cases
+                                    if row["ring_id"] is None))
 
 
 if __name__ == "__main__":

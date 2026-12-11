@@ -8,7 +8,7 @@
     "retail_disc1",
     "retail_disc2"
   ],
-  "build_dependencies": [],
+  "build_dependencies": ["mass_driver", "soylent_system"],
   "resource_claims": [
     {
       "profile": "definitive",
@@ -21,11 +21,14 @@
         2594,
         2597,
         2599,
+        2600,
         2602,
         2603,
-        2746
+        2614,
+        2746,
+        3088
       ],
-      "purpose": "Optional renderer, random-encounter suppression and isolated retail bug fixes"
+      "purpose": "Optional renderer, body-weight combat, random-encounter suppression and isolated retail bug fixes"
     },
     {
       "profile": "definitive",

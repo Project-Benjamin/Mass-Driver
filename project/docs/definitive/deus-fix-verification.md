@@ -5,7 +5,7 @@ Mahanon, when its HP-halving move can hang from a side camera angle.
 This is not a patch to the final Deus encounter.
 
 `modules/definitive/deus_fix.py` implements a guarded, isolated correction.
-**Binary and bounded CPU checks pass; emulator gameplay remains untested.**
+**Binary/CPU checks and a bounded native r5 HP-halving/victory check pass.**
 The patch suppresses the problematic camera sequence for that one move. It
 does not change HP-halving damage, enemy stats, AI choices, rewards, other
 battle scripts, or the final fight.
@@ -35,8 +35,8 @@ Canonical 2746 offset `0xC25` changes from `00` to `01` within the command
 
 The API is `build_deus_replacements(read_canonical, replacements)`. It
 composes after the existing mechanics corrections and before XP changes.
-Only the two known mechanics instruction differences are allowed in the
-incoming battle overlay; normalization must recover the complete retail
+Only the reviewed Charger, Def Up and Billy battle-repair spans are allowed in
+the incoming battle overlay; normalization must recover the complete retail
 hash. Unknown modifications, a second application, changes to the marked
 enemy resource, or foreign retail inputs fail closed. Unrelated existing
 replacements are retained without mutation. Double XP preserves the marked
@@ -110,10 +110,17 @@ PlayStation: these checks do not exercise rendering, the GPU, an actual boss
 save, HP processing, timing, or a complete battle. R3000 load-delay spacing
 is checked separately because a MIPS32 engine alone cannot certify it.
 
-Gameplay acceptance remains: start from a preserved copy of a pre-Mahanon
-memory card, identify exact built media with `project.py play --check-only`,
-exercise the first Deus HP-halving move at front and side angles repeatedly,
-confirm all targets lose the expected HP, complete the battle, and continue
-into the following scene. Record other normal Gear battles before and after
-to cover camera-state reset. No gameplay pass is claimed until those cases
-have actual results.
+On October23, a fresh Sony r5 Continue from a genuine native pre-Deus Save
+reached the original battle with live records. Ordinary Charge allowed native
+self-halving40000→20000→10000→5000 without a hang; normal System Id and an
+executed attack then won the fight. The
+[native victory frame](../../work/campaign-20261023/native-r5-mahanon-live/native-qa/mahanon-live-r5-deus-retry/frame-39249.png)
+and adjacent RAM probe preserve that observation. An earlier failed combat
+strategy remains recorded; this is not a first-attempt-victory claim.
+
+This is bounded HP-halving playback and battle-completion evidence on exact
+historical r5. A systematic front/side-angle matrix and other normal Gear
+battles around it remain separate acceptance cases. Mahanon's downstream route
+checks are ongoing, and r6 visual/arrival fixes require their own native pass.
+See the [campaign acceptance record](../campaign-native-acceptance.md); no
+whole-game pass or receipt-runtime-status change is implied.

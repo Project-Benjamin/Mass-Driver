@@ -1,4 +1,9 @@
-# Restoration verification â€” September 7, 2026
+# Restoration verification
+
+Updated October 24, 2026. The September artifact below is historical; the
+current campaign's bounded native results are recorded in
+[campaign native acceptance](../campaign-native-acceptance.md). Neither record
+certifies every bug, item, spell or Disc 2 mission.
 
 The patcher's existing **Bug fixes** option now composes these original-content
 corrections on both USA retail discs:
@@ -14,9 +19,27 @@ corrections on both USA retail discs:
   weight-loss items and save format are retained.
 - Existing Def Up, Charger multiplier and Gear-shop Ether-amplifier corrections
   remain installed and pass native CPU regression checks.
+- Billy's ordinary Ether shots refresh their active element after ammunition
+  changes. Both-disc native CPU cases reproduce the stale retail element.
+- Names ending in lowercase `s` retain their final letters. A one-byte naming
+  delimiter correction passes1,768 native instruction cases across both discs;
+  [naming-screen and save acceptance](naming-verification.md) remain pending.
+- Four ring descriptions and Ether Veiler's conditional description match
+  inspected native behavior; their effects and statistics are unchanged.
+- Physimentsol cures both native PHY and MNT groups while retaining its
+  battle-only restriction. Goddess Robe/Mermaid Ring tooltips identify Ether
+  Defense, and Life Stone specifies battle HP recovery. These source changes
+  postdate r6; [native CPU checks](consumable-verification.md) pass. Exact r8
+  verifies normal purchase, targeting and consumption; no active ailment was
+  present for the Physimentsol use.
+- Igissol/Aegissol now select their native protection branches, and Aegissol
+  writes the mental-immunity word. The two tables, complete battle consumer,
+  status rejection gates and working Play Dead controls pass bounded CPU
+  regressions. Exact r8 verifies both immunity grants in an ordinary on-foot
+  battle. Live enemy status rejection remains a separate check.
 
-The minimal patcher layout is unchanged. Yellow-name selection is retained in
-the active candidate; double XP and no encounters remain independently optional.
+The historical September candidate used yellow speaker names. Current campaign
+speaker labels use green; optional gameplay selections remain independent.
 
 ## Evidence and limits
 
@@ -33,26 +56,33 @@ It executes 36 recovery and 150 battle-availability cases per disc. Only the
 documented description corrections are semantically certified by those cases.
 
 Weight checks cover consumables, display conversion, save-buffer copies,
-Gear accessory load penalties and the battle agility/ATB consumers. They do
-not prove actual card I/O or every food event. An original body-weight combat
-formula has not been established, so no new balance curve is installed.
+Gear accessory-load penalties and the battle agility/ATB consumers. The
+separately selected [body-weight design](body-weight-design.md) is an authored
+gameplay feature, not a recovered developer formula. A legitimate meal, Status
+display, native Save/cold Continue and a post-meal battle have passed; native
+use of the four weight items and controlled damage/ATB comparisons remain open.
 
-**Not a whole-game bug certification.** Billy ammunition, broader status
-behavior and all remaining spell/item semantics still require work. Actual
-Deus battle playback, New Game/Continue, menus, real save/load, disc change and
-the full campaign remain gameplay-untested. A normal pre-Mahanon-Deus save is
-needed for the targeted emulator regression.
+**Not a whole-game bug certification.** Fresh Sony New Game/Continue, sampled
+green field/battle speaker labels, ordinary menus and combat, genuine card
+Save/cold Continue, the tested Mass Driver and Soylent routes, and bounded
+first-Deus HP-halving playback/victory now have exact-image native evidence.
+Historical r5 evidence does not validate pending r6 visual/arrival changes.
+Controlled native Billy ammo transitions, the Charger/Def Up/Gear-shop matrix,
+broader status/item/spell semantics, disc change and a whole-game playthrough
+remain separate work. See [current acceptance limits](../campaign-native-acceptance.md).
 
-Detailed evidence: [Deus](deus-fix-verification.md),
+Detailed evidence: [Deus](deus-fix-verification.md), [Billy](billy-ammo-verification.md),
 [items/spells](item-spell-verification.md), [weight](weight-verification.md),
 [remaining known bugs](remaining-bug-verification.md).
 
-## Installed release
+## Historical September artifact
 
-Active/current release: [deus-restoration-v2](../../builds/definitive/deus-restoration-v2/Xenogears_Definitive.m3u).
-Use [PATCH_XENOGEARS_DEFINITIVE.cmd](../../PATCH_XENOGEARS_DEFINITIVE.cmd) to
-build another option selection, or [PLAY_DEFINITIVE.cmd](../../PLAY_DEFINITIVE.cmd)
-to launch this checked release.
+`deus-restoration-v2` was the September verification artifact. Its old receipt
+contains paths from the previous PC and must not be treated as proof of a usable
+or active local build. Run `python project.py status definitive --verify` to
+inspect its present state. No activation or publication is asserted here.
+
+The following are retained historical observations, not newly rerun checks:
 
 - Full profile suite: **287 tests run, one skipped; passed**.
 - Both discs: all 3,710 ordinary resources plus native directory/FAT/boot tables
@@ -62,20 +92,19 @@ to launch this checked release.
 - Actual-disc CPU checks pass for the older fixes, corrected food descriptions
   and native weight paths. The gain-cap regression is explicitly absent, and
   all four menu copies agree.
-- `status definitive --verify` reports current. `play --check-only` verifies the
-  paired-disc launch identity without opening the emulator.
+- The then-current status and paired-disc launch identity checks passed.
 
-The CPU audits name `deus-restoration-v1`. The final `deus-restoration-v2` changes only an optional
-audit-test dependency guard; both complete BIN hashes match the audited v1
+The CPU audits name `deus-restoration-v1`. The historical `deus-restoration-v2` changed only an optional
+audit-test dependency guard; both complete BIN hashes matched the audited v1
 images. The [verification record](restoration-verification.json) asserts those
 identities and links the exact reports. No CPU result is relabeled as a gameplay pass.
 
-| Media | SHA-256 |
+| Historical media | SHA-256 |
 | --- | --- |
 | Disc 1 | `f0276e623432d2eaf71123754fe5c58ea70ab568f20dbc2091de83be1bce963c` |
 | Disc 2 | `cb01f4d5cf72681ae1f7f9c2898ce03122b90eff13102aef060f53f1345f6a9d` |
 
-[Build receipt](../../builds/definitive/deus-restoration-v2/project-build.json),
+Historical records: [build receipt](../../builds/definitive/deus-restoration-v2/project-build.json),
 [installed-byte audit](../../output/definitive/verification/deus-restoration-v2-installed.json),
 [test log](../../output/definitive/verification/deus-restoration-v2-tests.log).
 

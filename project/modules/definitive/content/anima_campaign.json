@@ -1,0 +1,321 @@
+{
+  "format": "xenogears-anima-campaign-contract-v1",
+  "authorship": "Authored playable archival visits derived from original618:15\u201320, not recovered developer material.",
+  "donor_disc_sha256": "39c547a9afc6da15d847ef81a2c6cea1a6516bdfa562cf13b0999b04e8598bda",
+  "owned_resources": [
+    842,
+    843,
+    1842
+  ],
+  "state": {
+    "word": "03C8",
+    "odd_alias": "03C9",
+    "bits": {
+      "0": "first account read",
+      "1": "first site read",
+      "2": "first arrival briefing seen",
+      "3": "first native departure requested, not dungeon completion",
+      "4": "second account read",
+      "5": "second site read",
+      "6": "second arrival briefing seen",
+      "7": "second native departure requested, not dungeon completion",
+      "8\u201315": "preserve"
+    },
+    "policy": "Never initialize or clear a whole word. Preserve highbits and other banks; departed means request, never alignment/completion."
+  },
+  "field": {
+    "source_field": 465,
+    "target_field": 118,
+    "source_disc": 1,
+    "target_disc": 2,
+    "source_bundle": {
+      "resource": 1536,
+      "size": 24820,
+      "sha256": "3e3a55692bff1e366f7c400c7050cc5d6a21fbd065b35b61ab84170ced9bfaac"
+    },
+    "source_graphics": {
+      "resource": 1537,
+      "size": 245760,
+      "sha256": "1c2d87e54a67431c4c8bf215d9c4fc268b9ffe2c3b6286c53d426774531f5ecf"
+    },
+    "target_bundle": {
+      "resource": 842,
+      "size": 24,
+      "sha256": "aafefb97ceb8e4667c719b99c4250b286e03087315b61848d196300140a95a2c"
+    },
+    "target_graphics": {
+      "resource": 843,
+      "size": 24,
+      "sha256": "aafefb97ceb8e4667c719b99c4250b286e03087315b61848d196300140a95a2c"
+    },
+    "preserved_components": [
+      {
+        "index": 0,
+        "size": 4,
+        "sha256": "df3f619804a92fdb4057192dc43dd748ea778adc52bc498ce80524c014b81119"
+      },
+      {
+        "index": 1,
+        "size": 2920,
+        "sha256": "3bf68b05ca6e43bcbe81556a53ce741a1cd434d64898f6af8182ec01820571f1"
+      },
+      {
+        "index": 2,
+        "size": 24208,
+        "sha256": "6cfc7afbae424004c706dc98d1eb848fd4500723fb9521bfca13a45d3cd1d769"
+      },
+      {
+        "index": 3,
+        "size": 6228,
+        "sha256": "23ab9d8b46d3c08330c8f5d36540aca817d5909f8bccde86fcb18e0d30998ce1"
+      },
+      {
+        "index": 4,
+        "size": 4,
+        "sha256": "df3f619804a92fdb4057192dc43dd748ea778adc52bc498ce80524c014b81119"
+      },
+      {
+        "index": 6,
+        "size": 528,
+        "sha256": "54325752ea0b7e2c679501792acf113e86495454e3a238acdaf63eaa7db06e16"
+      },
+      {
+        "index": 8,
+        "size": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    ],
+    "source_arrival": {
+      "x": -205,
+      "z": 0,
+      "walkmesh": 0,
+      "camera": 255,
+      "actor_direction": 2
+    },
+    "authored_arrival": {
+      "x": -205,
+      "z": 0,
+      "walkmesh": 0,
+      "camera": 2,
+      "actor_direction": 2
+    },
+    "supported_entries": [
+      2,
+      3
+    ],
+    "reserved_unsupported_entries": [
+      0,
+      1
+    ],
+    "camera_acceptance": "r14 manual view2 and approaches qualified; rebuilt automatic entries2/3 pending"
+  },
+  "story": {
+    "source": {
+      "resource": 1842,
+      "size": 71412,
+      "sha256": "5f37c668086d6f59339ffeee009e5eb4f56ef0428978130a1831323ef5f3dd44"
+    },
+    "allowed_prior_variants": [
+      {
+        "kind": "native",
+        "size": 71412,
+        "sha256": "5f37c668086d6f59339ffeee009e5eb4f56ef0428978130a1831323ef5f3dd44"
+      },
+      {
+        "kind": "nisan",
+        "size": 71528,
+        "sha256": "5d14a1afbd2fffc017ef529e30c380d4c5d9d2d52f78a26716ae420c5bef0855"
+      },
+      {
+        "kind": "merkava",
+        "size": 71292,
+        "sha256": "63dee0be884bcce25af003f686f2313cea6a84aed3a436a5271c6ddd57a9020c"
+      },
+      {
+        "kind": "nisan_merkava",
+        "size": 71456,
+        "sha256": "d974f118a7d298888522500a9a88a933c1521a93b2b87edde5b75dd07202d546"
+      },
+      {
+        "kind": "native_nortune",
+        "size": 71404,
+        "sha256": "adcdffa98583459cbcf3885a4ef1eb13e117d5e058b628a48baa0f3727d464b5"
+      },
+      {
+        "kind": "nisan_nortune",
+        "size": 71568,
+        "sha256": "1238193287ed781be55e05d4ec14375d8b0b785e8fada35f8ea36146ea354d5d"
+      },
+      {
+        "kind": "merkava_nortune",
+        "size": 71332,
+        "sha256": "1aec1d256fe096cb5ca71127ffd98b3af6c8bb767b2a0408df8f5d1685994e44"
+      },
+      {
+        "kind": "nisan_merkava_nortune",
+        "size": 71488,
+        "sha256": "3880c17435c58f019c1689daa77c40f80d4f749a8b58a5a30b7cc25c9cf5c03f"
+      },
+      {
+        "kind": "native_mutation",
+        "size": 71404,
+        "sha256": "b0a42b7440d79c857767a53d53774a8ea976df0c24a1dd4a273f9e534a5fdbde"
+      },
+      {
+        "kind": "nisan_mutation",
+        "size": 71568,
+        "sha256": "1b0d0ecc397f4f3b76ee3bcf573cb37d699993b8877d43c5307270bc6a6e1b3e"
+      },
+      {
+        "kind": "merkava_mutation",
+        "size": 71324,
+        "sha256": "c10cc685d7c9348a1a68e84633f7c7bfcf2cc6fa71be7b01e16183828b432a3f"
+      },
+      {
+        "kind": "nisan_merkava_mutation",
+        "size": 71488,
+        "sha256": "fb0be0699c245f3be9ff0f71b2463211aa92c01190388d8fdcdd91dacd7ca006"
+      },
+      {
+        "kind": "native_nortune_mutation",
+        "size": 71436,
+        "sha256": "2b0e078e5bcf084849bd724125202849fe413a38adff7e311e222ff15e0c3f62"
+      },
+      {
+        "kind": "nisan_nortune_mutation",
+        "size": 71592,
+        "sha256": "767c5995bafc2b7f63e6b8d0cbc940b89b93400e84309f027b32ecaa25192994"
+      },
+      {
+        "kind": "merkava_nortune_mutation",
+        "size": 71356,
+        "sha256": "0c48bb2076c1931bc079ac58c177a6815715ee89ff219c4fea5e0239e72a1f60"
+      },
+      {
+        "kind": "nisan_merkava_nortune_mutation",
+        "size": 71520,
+        "sha256": "5396a7db726eccb8cf69fa1151e396dbda0446a572715491794e532a42d1db13"
+      }
+    ],
+    "native_handoffs": {
+      "2": "fecf74820080",
+      "3": "fecf81820080"
+    },
+    "source_dialogue": [
+      {
+        "block": 15,
+        "payload_sha256": "612a839f02a33e6e538d96876756da68b2cc7d70f11cb52f39aff86b12a1a5ca",
+        "width": 56,
+        "height": 10,
+        "text": "Although the initial impact\nof being released from the\n-Limiter- seal caused some\nmomentary chaos, everything\nslowly began to settle down.<New>We then began to search for\nthe 'Anima Relics'<Delay:5>...<Delay:5>\nthe catalyst to transform\nGears into Omnigears.<Delay:30>\n \nIn the past, ten Relics had\nbeen recovered<Delay:5>...<Delay:15>\nIt is said that about half\nof those are in the hands\nof the Ministry.<Close>"
+      },
+      {
+        "block": 16,
+        "payload_sha256": "6032d5abbc0184def8fdfe628de49c7e38db8ed4ff83e03fa23c4479e9c1df29",
+        "width": 58,
+        "height": 11,
+        "text": "According to Zephyr,<Delay:5> there\nshould be several more\nRelics hidden in the land.<Delay:30>\n \nWe knew then that Solaris\nwould most certainly be\nsearching for them.<Delay:5>\n \nThere was no way we could\nallow Solaris to have them.<New>We visited the place where,<Delay:5>\nusing archaic records,<Delay:5> Zephyr\nand her people had been able\nto get clues on the where-\nabouts of the Relics.<Delay:10>\n \nFollowing the information\nwe obtained from there,<Delay:5> we\nheaded towards the ruins of<Delay:5>\nwhat seemed to be<Delay:5> an ancient\ncivilization.<Close>"
+      },
+      {
+        "block": 17,
+        "payload_sha256": "b2e1c4ab02bcccec96138b583d307bace8aa5817a3bded5cb05cc3036a7f47af",
+        "width": 60,
+        "height": 10,
+        "text": "Having fled from the Elements,\nwho tried to take the Relic to\nbe used as a power to fulfill\nRamsus' desires...<Delay:15>\n \nwe once again intiated our\nsearch for information...<Delay:30>\n \non the whereabouts of the\nlast known Relic<Delay:5>...<Close>"
+      },
+      {
+        "block": 18,
+        "payload_sha256": "d7b7f1af7ab0d59051a59626104bddb389f020622397c40657c6176a6fb38108",
+        "width": 60,
+        "height": 9,
+        "text": "Having completed the alignment\nof the first Anima Relic with\nBilly, there was a remarkable\nchange in the appearance and\nstructure of Billy's Gear.<New>They were units that merged\nwith the inorganic<Delay:5>...<Delay:30>\n \nOf course we had no idea what\npurpose these ancient Anima\nRelics were created for.<Delay:5>\nBut the fact that they played\nsome kind of role as weapons\nwas blatantly obvious.<Close>"
+      },
+      {
+        "block": 19,
+        "payload_sha256": "d90f5109aa30e7d63602b02ba4848466290ee9aa841c6b5b393c6c582bb45733",
+        "width": 54,
+        "height": 12,
+        "text": "Eventually their true\npower will be released<Delay:5>...<Delay:15>\nAnd we cannot allow this\npower to fall into the\nhands of evil.<Delay:30>\n \nIn order to obtain the\nfinal Relic,<Delay:5> we headed for\na ruin that is believed to\nbe almost 10,000 years old.<Delay:5>\n...<Delay:5>The remains of the first\ncivilization on our planet.<Close>"
+      },
+      {
+        "block": 20,
+        "payload_sha256": "14fc6675a55ea3562f06b134d7b7dab22ab4386f736521e128c189f027bbb0c0",
+        "width": 44,
+        "height": 4,
+        "text": "And<Delay:5>...<Delay:30>\n \na reunion with an old\n'friend' awaited us<Delay:5>...<Close>"
+      }
+    ],
+    "existing_edit_sites": [
+      "actor29/script7 pointer",
+      "actor29/script9 pointer",
+      "08A7 six-byte handoff",
+      "09BC six-byte handoff"
+    ],
+    "preserve": [
+      "086C/097B native09 calls",
+      "all original stored text/routines",
+      "all other header/script bytes",
+      "GP/0248 cleanup",
+      "273/11 private scene",
+      "628/641 services",
+      "638 Billy13 and640 Rico14 alignment",
+      "650 Hammer outcome"
+    ]
+  },
+  "music_source": {
+    "resource": 1508,
+    "size": 83864,
+    "sha256": "c68b44fc6d57b9a6e74234918168f1410f8efba3b3728d6ad2d8e385ece26dda"
+  },
+  "runtime_resources": [
+    {
+      "resource": 36,
+      "size": 125304,
+      "sha256": "7735f4e2f204b7afd053d95f2812053b56eb03306c7d2de38c08b2d78ba392dd"
+    },
+    {
+      "resource": 39,
+      "size": 70944,
+      "sha256": "f3b8d9516c519ee7b1580716c653c54804f205f43eaef3567355700e45d13261"
+    },
+    {
+      "resource": 492,
+      "size": 4640,
+      "sha256": "79dbb4dc3504c018a4f268bf7bf43f10cc17e8e9b48a811ae42da3974f12ec78"
+    }
+  ],
+  "text": {
+    "2_arrival": "Fei\n\"These are the records\nZephyr told us about?\"<Close>",
+    "2_welcome": "Yes. Please look them\nover before you go.<Close>",
+    "2_account": "These are the records the\nQueen had us examine.<New>They suggest more Anima\nRelics may be hidden\nin the land.<Close>",
+    "2_account_question": "Fei\n\"So there could be one\nin these ruins?\"<Close>",
+    "2_account_answer": "Possibly. We cannot be\ncertain until you go\nthere.<Close>",
+    "2_site": "We compared that account\nwith the records of this\nsite.<New>The ruins you want\nshould be here.<Close>",
+    "2_site_answer": "Fei\n\"All right. We'll have\na look.\"<Close>",
+    "2_account_repeat": "The Queen believes more\nRelics may be hidden\nin the land.<Close>",
+    "2_site_repeat": "This is the site that\nmatches the old account.<Close>",
+    "3_arrival": "Fei\n\"Did you find anything\nabout the last Relic?\"<Close>",
+    "3_welcome": "We've found a record of\nanother ruin. Come,\nhave a look.<Close>",
+    "3_account": "This ruin is believed to\nbe nearly 10,000 years\nold.<New>It may date from the\nfirst civilization.<Close>",
+    "3_account_question": "Fei\n\"And the last Relic\ncould still be there?\"<Close>",
+    "3_account_answer": "That is what the old\naccount suggests.<Close>",
+    "3_site": "We've checked the record\nof the site.<New>This is the last place\nwe've found where a\nRelic may still remain.<Close>",
+    "3_site_answer": "Fei\n\"Then let's make sure\nSolaris doesn't take it.\"<Close>",
+    "3_account_repeat": "The ruin may date from\nthe first civilization.<Close>",
+    "3_site_repeat": "This is the last site\nwe've found in the\nold records.<Close>",
+    "not_ready": "Have you read the old\naccount and the record\nof the site?<Close>",
+    "departure": "Are you ready to leave\nfor the ruins?<Close>",
+    "choice": "\nDepart\nChange members\nNot yet<Close>",
+    "leave": "Fei\n\"Let's go.\"<Close>"
+  },
+  "claim_classification": {
+    "Queen records and Relics hidden in the land": "Source618:16; individual scholars/room are authored staging.",
+    "site/account comparison": "Authored bounded expression of source618:16 information visit; no exact coordinates or inventory map.",
+    "last known Relic": "Exact original618:17 wording; final Relic in618:19. Not pilot prediction.",
+    "nearly10000/firstcivilization": "Original618:19 almost10000 and remains of firstcivilization on ourplanet; retain uncertainty.",
+    "Solaris urgency": "Original618:16; no extra intelligence.",
+    "no Hammer foreshadowing": "Original618:20 retrospective friend remains stored, excluded from new in-world dialogue."
+  },
+  "runtime_acceptance": "untested",
+  "native_menu_policy": "FE4F ordinary Status/Items menu, FE9901 Save eligibility off; explicit member selection is mode1 with118/2or3 return; no54 writes."
+}
